@@ -1,0 +1,128 @@
+{
+  "scenario_id": "s3",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+  "transport": [
+    {
+      "transport_id": "T-ETH-F1",
+      "date": "2027-03-21",
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"]
+    },
+    {
+      "transport_id": "T-ETH-R2",
+      "date": "2027-03-25",
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-21",
+      "check_out": "2027-03-25",
+      "rooms": [
+        { "room_type": "double", "traveler_ids": ["noa", "dana"] }
+      ]
+    },
+    {
+      "hotel_id": "H-ETH-2",
+      "check_in": "2027-03-21",
+      "check_out": "2027-03-25",
+      "rooms": [
+        { "room_type": "double", "traveler_ids": ["itai", "ran"] },
+        { "room_type": "single", "traveler_ids": ["yael"] }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-21",
+      "items": [
+        { "activity_id": "A-ETH-01", "start": "09:30", "end": "12:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "13:00", "end": "14:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-04", "start": "17:00", "end": "19:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-07", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "ran", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "items": [
+        { "activity_id": "A-ETH-02", "start": "08:00", "end": "13:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "13:30", "end": "15:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "items": [
+        { "activity_id": "A-ETH-08", "start": "10:00", "end": "12:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "12:30", "end": "14:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-10", "start": "21:00", "end": "23:30", "traveler_ids": ["itai", "ran", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "items": [
+        { "activity_id": "A-ETH-01", "start": "09:00", "end": "12:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "12:30", "end": "14:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-04", "start": "17:00", "end": "19:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-07", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "ran", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "items": [
+        { "activity_id": "A-ETH-01", "start": "09:00", "end": "12:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "12:30", "end": "14:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+      ]
+    }
+  ],
+  "documents": [],
+  "tradeoffs": [
+    {
+      "traveler_id": "yael",
+      "issue": "הדרכון של יעל פג ב-20 במאי 2027",
+      "decision": "אתונה נפסלה, ונבחרה אילת",
+      "reason": "ביוון הדרכון חייב להיות תקף לפחות 3 חודשים אחרי היציאה (עד 25 ביוני 2027). באילת לא צריך דרכון"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "לונדון אפשרית מבחינת הדרכון, אבל יקרה בהרבה",
+      "decision": "לא נבחרה לונדון",
+      "reason": "הטיסות לבדן עולות לפחות 2,700 ₪ לאדם, ועוד אישור ETA ותחבורה מקומית. באילת נשאר מרווח גדול בתקציב הקבוצה ובתקציב של רן"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "נועה רוצה שקט ואיתי רוצה חיי לילה",
+      "decision": "נועה ודנה במלון השקט על החוף, איתי, רן ויעל במלון בטיילת. ערבי הבילוי רק לאיתי, רן ויעל",
+      "reason": "כל אחד ישן בסביבה שמתאימה לו. הקבוצה מפוצלת בין שני מלונות"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "לא כל הפעילויות שקטות",
+      "decision": "נכללו טיול ג'יפים ומסעדה שאינם מוגדרים שקטים",
+      "reason": "טיול הג'יפים הוא פעילות טבע, והמסעדה הצמחונית מאפשרת לכולם לאכול יחד"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה לא יכולה לעלות יותר מ-10 מדרגות",
+      "decision": "בלי המצפה התת-ימי (40 מדרגות)",
+      "reason": "כל המלונות והפעילויות בתוכנית דורשים 8 מדרגות לכל היותר"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "איתי צמחוני",
+      "decision": "כל הארוחות במסעדה הצמחונית \"הפרדס\"",
+      "reason": "זו המסעדה היחידה באילת בנתונים שמתאימה לצמחונים, ולכן אין גיוון בארוחות"
+    }
+  ],
+  "budget": {
+    "total": 19345,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 8400,
+      "activities": 8145,
+      "documents": 0,
+      "local_transport": 0
+    }
+  }
+}
