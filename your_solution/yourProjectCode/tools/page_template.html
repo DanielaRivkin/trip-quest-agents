@@ -116,7 +116,7 @@ all("[data-person]").forEach(b => b.onclick = () => {
   plan.classList.toggle("picked", !!who);
   all("tr[data-who]", plan).forEach(r => r.classList.toggle("not-mine", !!who && !r.dataset.who.split(" ").includes(who)));
   all("td[data-col]", plan).forEach(c => c.classList.toggle("other", !!who && c.dataset.col !== who));
-  all(".wishes li", plan).forEach(li => { li.hidden = !!who && li.dataset.for !== who; });
+  all(".wishes li", plan).forEach(li => { li.hidden = !!who && !li.dataset.for.split(" ").includes(who); });
   const none = plan.querySelector(".none");
   if (none) none.hidden = !who || all(".wishes li", plan).some(li => !li.hidden);
 });

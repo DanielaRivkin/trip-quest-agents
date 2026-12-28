@@ -1,0 +1,462 @@
+{
+  "scenario_id": "s6",
+  "round": 1,
+  "alternative": null,
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2031-06-01",
+      "max_steps": 5,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "לא יכולה לעלות על יותר מ-5 מדרגות"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": 3300,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני, תקציב אישי מוגבל"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 3600,
+      "wishes": [
+        "שקט"
+      ],
+      "notes": "תקציב אישי מוגבל"
+    }
+  ],
+  "dates": [
+    {
+      "date": "2027-04-15",
+      "weekday": "thu"
+    },
+    {
+      "date": "2027-04-16",
+      "weekday": "fri"
+    },
+    {
+      "date": "2027-04-17",
+      "weekday": "sat"
+    },
+    {
+      "date": "2027-04-18",
+      "weekday": "sun"
+    },
+    {
+      "date": "2027-04-19",
+      "weekday": "mon"
+    }
+  ],
+  "package": {
+    "package_id": "ETH-T3-L4",
+    "destination": "ETH",
+    "hotels": [
+      {
+        "hotel_id": "H-ETH-1",
+        "quiet": true,
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "noa",
+              "yael"
+            ]
+          },
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "dana"
+            ]
+          }
+        ]
+      },
+      {
+        "hotel_id": "H-ETH-3",
+        "quiet": false,
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          }
+        ]
+      }
+    ],
+    "first_activity_from": "08:55",
+    "last_activity_until": "16:00"
+  },
+  "money_left": {
+    "group": 6180,
+    "personal": {
+      "itai": 1980,
+      "yael": 1240
+    }
+  },
+  "activities": [
+    {
+      "activity_id": "A-ETH-01",
+      "name": "שנורקלינג בשמורת חוף האלמוגים",
+      "category": "nature",
+      "quiet": true,
+      "price_pp": 45,
+      "duration_min": 180,
+      "steps": 8,
+      "cannot_join": [
+        "dana"
+      ],
+      "starts_only_at": null,
+      "notes": "פתוח גם בשבת",
+      "open_hours": {
+        "2027-04-15": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-04-16": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-04-17": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-04-18": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-04-19": [
+          "08:30",
+          "17:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-02",
+      "name": "טיול ג'יפים בהרי אילת",
+      "category": "nature",
+      "quiet": false,
+      "price_pp": 220,
+      "duration_min": 300,
+      "steps": 2,
+      "cannot_join": [],
+      "starts_only_at": "08:00",
+      "notes": "יציאה אחת ביום, 08:00",
+      "open_hours": {
+        "2027-04-15": [
+          "08:00",
+          "17:00"
+        ],
+        "2027-04-16": [
+          "08:00",
+          "14:00"
+        ],
+        "2027-04-18": [
+          "08:00",
+          "17:00"
+        ],
+        "2027-04-19": [
+          "08:00",
+          "17:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-03",
+      "name": "המצפה התת-ימי",
+      "category": "culture",
+      "quiet": false,
+      "price_pp": 95,
+      "duration_min": 120,
+      "steps": 40,
+      "cannot_join": [
+        "dana"
+      ],
+      "starts_only_at": null,
+      "notes": "מדרגות ספירלה",
+      "open_hours": {
+        "2027-04-15": [
+          "09:00",
+          "16:00"
+        ],
+        "2027-04-16": [
+          "09:00",
+          "13:00"
+        ],
+        "2027-04-18": [
+          "09:00",
+          "16:00"
+        ],
+        "2027-04-19": [
+          "09:00",
+          "16:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-04",
+      "name": "שייט שקיעה בים סוף",
+      "category": "relax",
+      "quiet": true,
+      "price_pp": 120,
+      "duration_min": 120,
+      "steps": 6,
+      "cannot_join": [
+        "dana"
+      ],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-04-15": [
+          "17:00",
+          "19:00"
+        ],
+        "2027-04-16": [
+          "17:00",
+          "19:00"
+        ],
+        "2027-04-18": [
+          "17:00",
+          "19:00"
+        ],
+        "2027-04-19": [
+          "17:00",
+          "19:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-05",
+      "name": "מסעדת דגים \"הנמל\"",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 180,
+      "duration_min": 90,
+      "steps": 0,
+      "cannot_join": [
+        "itai"
+      ],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-04-15": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-04-16": [
+          "12:00",
+          "15:00"
+        ],
+        "2027-04-18": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-04-19": [
+          "12:00",
+          "23:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-06",
+      "name": "מסעדה צמחונית \"הפרדס\"",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 140,
+      "duration_min": 90,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "סגורה בשבת",
+      "open_hours": {
+        "2027-04-15": [
+          "12:00",
+          "22:00"
+        ],
+        "2027-04-16": [
+          "12:00",
+          "15:00"
+        ],
+        "2027-04-18": [
+          "12:00",
+          "22:00"
+        ],
+        "2027-04-19": [
+          "12:00",
+          "22:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-07",
+      "name": "בר ומועדון \"אלמוג\"",
+      "category": "nightlife",
+      "quiet": false,
+      "price_pp": 90,
+      "duration_min": 180,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "פתוח גם בשבת בערב",
+      "open_hours": {
+        "2027-04-15": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-04-16": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-04-17": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-04-18": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-04-19": [
+          "20:30",
+          "23:30"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-08",
+      "name": "ספא ובריכת מים מינרליים",
+      "category": "relax",
+      "quiet": true,
+      "price_pp": 160,
+      "duration_min": 120,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-04-15": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-04-16": [
+          "10:00",
+          "14:00"
+        ],
+        "2027-04-18": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-04-19": [
+          "10:00",
+          "18:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-09",
+      "name": "מסעדת בשרים \"האש\"",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 220,
+      "duration_min": 90,
+      "steps": 0,
+      "cannot_join": [
+        "itai"
+      ],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-04-15": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-04-16": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-04-18": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-04-19": [
+          "12:00",
+          "23:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-10",
+      "name": "ברים בטיילת - ערב קוקטיילים",
+      "category": "nightlife",
+      "quiet": false,
+      "price_pp": 110,
+      "duration_min": 150,
+      "steps": 2,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-04-15": [
+          "21:00",
+          "23:30"
+        ],
+        "2027-04-16": [
+          "21:00",
+          "23:30"
+        ],
+        "2027-04-17": [
+          "21:00",
+          "23:30"
+        ],
+        "2027-04-18": [
+          "21:00",
+          "23:30"
+        ],
+        "2027-04-19": [
+          "21:00",
+          "23:30"
+        ]
+      }
+    }
+  ],
+  "current_days": [],
+  "current_tradeoffs": [],
+  "previous_issues": []
+}

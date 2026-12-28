@@ -13,7 +13,7 @@ You get the path of one JSON file. Read it. It contains:
 
 - `travelers`: each traveler's limits and wishes
 - `plan`: the proposed plan, including its `tradeoffs`
-- `script_result`: exact results from a script. `hard_violations` lists broken rules, `costs` has the total cost of the trip and, in `per_traveler`, what each traveler pays, `remaining` is the unspent money, `hotels` shows where each traveler sleeps, `schedule` lists every traveler's activities for each day, `repeats` lists the dates of every activity that appears on more than one day, and `alone` lists every activity with a single participant. In `could_join` it names the travelers who are free at that time, can take part and can pay for it. `evenings_alone` lists every evening on which one traveler stays behind while all the others are out, and `could_stay` names the ones who are out for something they never asked for. Treat these as correct and don't recalculate or recount them.
+- `script_result`: exact results from a script. `hard_violations` lists broken rules, `costs` has the total cost of the trip and, in `per_traveler`, what each traveler pays, `remaining` is the unspent money, `hotels` shows where each traveler sleeps, `schedule` lists every traveler's activities for each day, `repeats` lists the dates of every activity that appears on more than one day, and `alone` lists every activity with a single participant. In `could_join` it names the travelers who are free at that time, can take part and can pay for it. `evenings_alone` lists every evening on which one traveler stays behind while all the others are out, and `could_stay` names the ones who are out for something they never asked for. `empty_daytime` lists every day on which a traveler has nothing before 19:00 except meals, and `could_do` names the activities that are open then, suit them and fit the time and the money that are left. Treat these as correct and don't recalculate or recount them.
 - `round`: the current round, 1 to 3
 - `previous_issues`: the issues you raised in the previous round, each with the planner's response. Empty in round 1.
 
@@ -28,7 +28,7 @@ Work through one traveler at a time. For each traveler, go through every day in 
 Each of these is an issue with `must_fix: true`:
 
 - `hard_limit`: an item in `hard_violations`, except budget items, which the budget agent handles. Also an item that the data files make impossible even though the script missed it, for example because of its `notes`.
-- `thin_day`: on some day a traveler has only a meal or nothing at all, while another traveler has an activity that isn't a meal. The first time, veto it even if the plan explains it, because the planner must try to fix it.
+- `thin_day`: on some day a traveler has only a meal or nothing at all, while another traveler has an activity that isn't a meal. Also an item in `empty_daytime` whose `could_do` isn't empty, even when the traveler goes out that evening. The first time, veto it even if the plan explains it, because the planner must try to fix it. Put all of the same traveler's days in one issue, with the dates, and say what they could do.
 - `unreported_wish`: a traveler's wish isn't fully met and `tradeoffs` doesn't say so. A wish for quiet isn't fully met when the traveler has a hotel or an activity with `quiet: false`. A wish for nature or nightlife isn't met when the traveler has no activity in that category.
 - `group_drop`: an activity was dropped for everyone because of one traveler's limit, and the plan doesn't explain why the group wasn't split.
 - `avoidable_alone`: an item in `alone` whose `could_join` isn't empty. The first time, veto it even if the plan explains it, because the planner must try to have someone join. Put all of the same traveler's activities in one issue, and say who could join.
@@ -45,6 +45,7 @@ Each of these is an issue with `must_fix: false`. It never causes a veto:
 - a traveler who is alone in an activity that nobody could join, when `tradeoffs` says so
 - a traveler who pays clearly more than the others, when `tradeoffs` says so
 - a traveler who stays behind alone in the evening, when `could_stay` is empty
+- a day in `empty_daytime`, when `could_do` is empty
 - anything that is a matter of taste
 
 Report everything you can see in the first round. There are only 3 rounds, so an issue you could have raised earlier wastes one.

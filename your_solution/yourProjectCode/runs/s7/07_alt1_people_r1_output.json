@@ -1,0 +1,38 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["H-ATH-2", "A-ATH-05", "A-ATH-06", "A-ATH-10"],
+      "send_to": "budget",
+      "issue": "המשאלה של נועה לשקט לא נענית במלואה בגלל המלון, הסיור בסאוניון, הטברנה וארוחת הגג, והדבר מוסבר בוויתורים."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "yael"],
+      "date": null,
+      "item_ids": ["A-ATH-06", "A-ATH-04", "A-ATH-09", "A-ATH-08"],
+      "send_to": "itinerary",
+      "issue": "יש פעילויות שחוזרות: הטברנה לכל הארבעה, הר ליקבטוס לנועה ולדנה, החמאם לדנה והברים בגזי לאיתי וליעל."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["itai"],
+      "date": "2027-06-10",
+      "item_ids": ["A-ATH-08"],
+      "send_to": "itinerary",
+      "issue": "ביום האחרון אין לאיתי חיי לילה, והדבר מוסבר בוויתורים."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה פעילות בכל יום וטבע בשלושה ימים, והפגיעה בשקט מוסברת." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון עומדים במגבלת המדרגות ויש לה פעילות וחברה בכל יום." },
+    { "traveler_id": "itai", "summary": "הארוחות מתאימות לצמחוני ויש לו חיי לילה בארבעה ערבים בחברת יעל." },
+    { "traveler_id": "yael", "summary": "יש לה תוכנית מלאה בכל יום ואין לה מגבלות או משאלות שנפגעות." }
+  ]
+}

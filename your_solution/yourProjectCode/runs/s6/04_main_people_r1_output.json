@@ -1,0 +1,57 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "thin_day",
+      "must_fix": true,
+      "traveler_ids": ["itai", "ran"],
+      "date": "2027-04-18",
+      "item_ids": ["A-ETH-01"],
+      "send_to": "itinerary",
+      "issue": "ב-18.4 אין לאיתי ולרן שום פעילות לפני 19:00 מלבד ארוחה, אף שכל אחד מהם יכול היה להשתתף בשנורקלינג בשמורת חוף האלמוגים (A-ETH-01)."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["dana"],
+      "date": null,
+      "item_ids": ["A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "ב-17.4 וב-18.4 הפעילות היחידה של דנה מלבד ארוחות היא בערב, ואין פעילות יום שמתאימה לה בזמן ובכסף שנותרו, כפי שמוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "המשאלה לשקט לא מתקיימת במלואה (המסעדה לנועה וליעל, וטיול הג'יפים לנועה), והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-08", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "השנורקלינג, המסעדה הצמחונית, הספא, המועדון והברים בטיילת חוזרים על עצמם ביותר מיום אחד."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["dana", "noa", "yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1", "H-ETH-3"],
+      "send_to": "itinerary",
+      "issue": "הלינה עולה לדנה 2,400 ש\"ח ולנועה וליעל 1,800 ש\"ח לעומת 760 ש\"ח לאיתי ולרן, והדבר מדווח ומוסבר בפשרות."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה טבע ומלון שקט, והחריגות מהשקט מוסברות." },
+    { "traveler_id": "dana", "summary": "מגבלת המדרגות נשמרת ויש לה פעילות בכל יום, אך ב-17.4 וב-18.4 רק בערב מלבד ארוחות." },
+    { "traveler_id": "itai", "summary": "צמחונות, תקציב וחיי לילה נשמרים, אך היום ב-18.4 ריק מלבד ארוחה." },
+    { "traveler_id": "ran", "summary": "משאלת חיי הלילה מתקיימת, אך היום ב-18.4 ריק מלבד ארוחה." },
+    { "traveler_id": "yael", "summary": "תקציב ומלון שקט נשמרים, והחריגה מהשקט במסעדה מוסברת." }
+  ]
+}

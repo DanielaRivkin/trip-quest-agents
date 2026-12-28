@@ -11,7 +11,7 @@
 
 ## כלים ונתונים שמותר לו להשתמש בהם
 - קריאה (`Read`) של קובץ הקלט, `activities.json` ו-`hotels.json`, וכתיבת קובץ התשובה (`Write`).
-- תוצאות הסקריפט `yourProjectCode/tools/check_plan.py`, שמחשב הפרות של כללים, כסף שנשאר, לוח ימים לכל מטייל, חזרות, מי לבד בפעילות ומי היה יכול להצטרף אליו, ומי נשאר לבד בערב כשכל השאר יוצאים.
+- תוצאות הסקריפט `yourProjectCode/tools/check_plan.py`, שמחשב הפרות של כללים, כסף שנשאר, לוח ימים לכל מטייל, חזרות, מי לבד בפעילות ומי היה יכול להצטרף אליו, מי נשאר לבד בערב כשכל השאר יוצאים, ולמי אין שום דבר לפני 19:00 מלבד ארוחה ומה עוד הוא יכול לעשות באותו יום.
 
 ## מה אסור לו (גבולות - Guardrails)
 - לא משנה את התוכנית ולא מציע תחליף מסוים.
@@ -22,7 +22,7 @@
 ## האם הוא רשאי לפסול (וטו)?
 כן. הפסילה חוזרת אל סוכן הנסיעות. הוא פוסל על:
 - מגבלה קשיחה שנשברה, חוץ מכסף, שבאחריות תקציב ויעדים
-- יום כמעט ריק. בפעם הראשונה תמיד, גם אם יש הסבר
+- יום כמעט ריק: רק ארוחה או כלום כשלאחרים יש פעילות, או שום דבר לפני הערב כשיש מה להוסיף. בפעם הראשונה תמיד, גם אם יש הסבר
 - רצון שלא מולא במלואו ולא דווח
 - פעילות שירדה לכולם בגלל אדם אחד, בלי הסבר למה לא פיצלו
 - אדם שנשאר לבד בפעילות כשיש מי שיכול להצטרף. בפעם הראשונה תמיד, גם אם יש הסבר
@@ -36,13 +36,14 @@
 
 | קובץ | מה נבדק | מה ציפינו | מה יצא |
 |---|---|---|---|
-| `test_input.json`, `test_output.json` | התוכנית של s2 משלב 1, סבב 1 | פסילה על יום ראשון של רן ויעל, על השקט של נועה, על המצפה ועל איתי שיוצא לבד בשני ערבים | פסילה על כולם, ועל פער מחיר של נועה ודנה שלא דווח |
-| `test_input_round2.json`, `test_output_round2.json` | אותה תוכנית אחרי תיקון ידני, סבב 2. איתי עדיין לבד בערב אחד, כי לא נשאר כסף לכרטיס נוסף | אישור | אישור, עם הערות |
+| `test_input.json`, `test_output.json` | התוכנית של s2 משלב 1, סבב 1 | פסילה על ימים שאפשר למלא ב-14.3 וב-15.3, על השקט של נועה, על המצפה ועל איתי שיוצא לבד בשני ערבים | פסילה על כולם, ועל פער מחיר של נועה ודנה שלא דווח |
+| `test_input_round2.json`, `test_output_round2.json` | אותה תוכנית אחרי תיקון ידני, סבב 2. איתי עדיין לבד בערב אחד, כי לא נשאר כסף לכרטיס נוסף | פסילה רק על הימים שעדיין אפשר למלא. הערב של איתי, שההסבר שלו כבר ניתן, רק כהערה | בדיוק כך |
 | `test_input_evenings.json`, `test_output_evenings.json` | תוכנית שהצוות עצמו הפיק ל-s2 בגרסה קודמת, סבב 1. נועה נשארת במלון בכל ארבעת הערבים, וכל השאר יוצאים | פסילה על הערבים, ורק עליהם | פסילה אחת, עם ארבעת התאריכים ועם מי שיכול להישאר איתה. כל השאר הערות |
+| `test_input_daytime.json`, `test_output_daytime.json` | התוכנית הראשונה של s6, [תרחיש שכתבנו בעצמנו](../../new-scenarios/README.md), סבב 1. לשלושה מטיילים יש ימים שבהם רק ארוחה ובילוי בערב | פסילה על הימים של איתי, רן ודנה שאפשר למלא. השבת של דנה רק כהערה, כי אין מה שמתאים לה | בדיוק כך |
 
 </div>
 
-הקלט נבנה מתרחיש s2 ומהפלט של שלב 1. מודל: Claude Sonnet 5.6. כל בדיקה רצה פעם אחת עם הנוסח הסופי.
+בשלוש הבדיקות הראשונות הקלט נבנה מתרחיש s2. מודל: Claude Sonnet 5.6. כל בדיקה רצה פעם אחת עם הנוסח הסופי.
 
 ## מה למדנו
 סוכן טוב בשיקול דעת ופחות בספירה: בהרצה הראשונה (`first_run_output.json`) הוא פסל נכון, אבל כתב שאוכלים באותה מסעדה "בכל אחד מחמשת הימים", ובפועל אלה ארבעה. העברנו את הספירה לסקריפט, ובהרצה הבאה המספר היה נכון.
@@ -51,7 +52,9 @@
 
 אותו דבר קרה עם אדם שנשאר לבד. קבענו שזה מותר רק כשאין ברירה, אבל הכלל היה כתוב רק אצל המתכנן, והבודק בדק רק אם זה דווח. הוספנו עילה, והסקריפט מחשב מי היה יכול להצטרף, כדי שהסוכן לא ינחש.
 
-הכלל על הערבים נוסף אחרון, אחרי ביקורת על התוכניות הסופיות. הן עמדו בכל הכללים, אבל נועה, שביקשה שקט, נשארה לבד בכל ערב. אצל הסוכן היחיד זה לא קרה. "לבד" נבדק אצלנו רק בתוך פעילות, ומי שלא יצא בכלל לא נספר.
+הכלל על הערבים נוסף אחרי ביקורת על התוכניות הסופיות. הן עמדו בכל הכללים, אבל נועה, שביקשה שקט, נשארה לבד בכל ערב. אצל הסוכן היחיד זה לא קרה. "לבד" נבדק אצלנו רק בתוך פעילות, ומי שלא יצא בכלל לא נספר.
+
+הכלל על ימים בלי שום דבר לפני הערב נוסף אחרון, אחרי שבדקנו את הצוות על [תרחישים חדשים](../../new-scenarios/README.md). בילוי בערב נחשב "פעילות", ולכן יום שלם עם ארוחה ובר עבר בלי הערה.
 
 ## הוראות לסוכן (הפרומפט)
 הקובץ המלא, `.claude/agents/traveler-advocate.md`:
@@ -72,7 +75,7 @@ You get the path of one JSON file. Read it. It contains:
 
 - `travelers`: each traveler's limits and wishes
 - `plan`: the proposed plan, including its `tradeoffs`
-- `script_result`: exact results from a script. `hard_violations` lists broken rules, `costs` has the total cost of the trip and, in `per_traveler`, what each traveler pays, `remaining` is the unspent money, `hotels` shows where each traveler sleeps, `schedule` lists every traveler's activities for each day, `repeats` lists the dates of every activity that appears on more than one day, and `alone` lists every activity with a single participant. In `could_join` it names the travelers who are free at that time, can take part and can pay for it. `evenings_alone` lists every evening on which one traveler stays behind while all the others are out, and `could_stay` names the ones who are out for something they never asked for. Treat these as correct and don't recalculate or recount them.
+- `script_result`: exact results from a script. `hard_violations` lists broken rules, `costs` has the total cost of the trip and, in `per_traveler`, what each traveler pays, `remaining` is the unspent money, `hotels` shows where each traveler sleeps, `schedule` lists every traveler's activities for each day, `repeats` lists the dates of every activity that appears on more than one day, and `alone` lists every activity with a single participant. In `could_join` it names the travelers who are free at that time, can take part and can pay for it. `evenings_alone` lists every evening on which one traveler stays behind while all the others are out, and `could_stay` names the ones who are out for something they never asked for. `empty_daytime` lists every day on which a traveler has nothing before 19:00 except meals, and `could_do` names the activities that are open then, suit them and fit the time and the money that are left. Treat these as correct and don't recalculate or recount them.
 - `round`: the current round, 1 to 3
 - `previous_issues`: the issues you raised in the previous round, each with the planner's response. Empty in round 1.
 
@@ -87,7 +90,7 @@ Work through one traveler at a time. For each traveler, go through every day in 
 Each of these is an issue with `must_fix: true`:
 
 - `hard_limit`: an item in `hard_violations`, except budget items, which the budget agent handles. Also an item that the data files make impossible even though the script missed it, for example because of its `notes`.
-- `thin_day`: on some day a traveler has only a meal or nothing at all, while another traveler has an activity that isn't a meal. The first time, veto it even if the plan explains it, because the planner must try to fix it.
+- `thin_day`: on some day a traveler has only a meal or nothing at all, while another traveler has an activity that isn't a meal. Also an item in `empty_daytime` whose `could_do` isn't empty, even when the traveler goes out that evening. The first time, veto it even if the plan explains it, because the planner must try to fix it. Put all of the same traveler's days in one issue, with the dates, and say what they could do.
 - `unreported_wish`: a traveler's wish isn't fully met and `tradeoffs` doesn't say so. A wish for quiet isn't fully met when the traveler has a hotel or an activity with `quiet: false`. A wish for nature or nightlife isn't met when the traveler has no activity in that category.
 - `group_drop`: an activity was dropped for everyone because of one traveler's limit, and the plan doesn't explain why the group wasn't split.
 - `avoidable_alone`: an item in `alone` whose `could_join` isn't empty. The first time, veto it even if the plan explains it, because the planner must try to have someone join. Put all of the same traveler's activities in one issue, and say who could join.
@@ -104,6 +107,7 @@ Each of these is an issue with `must_fix: false`. It never causes a veto:
 - a traveler who is alone in an activity that nobody could join, when `tradeoffs` says so
 - a traveler who pays clearly more than the others, when `tradeoffs` says so
 - a traveler who stays behind alone in the evening, when `could_stay` is empty
+- a day in `empty_daytime`, when `could_do` is empty
 - anything that is a matter of taste
 
 Report everything you can see in the first round. There are only 3 rounds, so an issue you could have raised earlier wastes one.

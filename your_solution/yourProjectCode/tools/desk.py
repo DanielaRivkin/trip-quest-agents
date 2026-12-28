@@ -18,10 +18,11 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_plan import ROOT, check  # noqa: E402
 from compare_destinations import WORLD, compare, v  # noqa: E402
-from handoff import build_plan, find_package, planner_input  # noqa: E402
+from handoff import build_plan, find_package, planner_input, released_limits  # noqa: E402
 
 RUNS = ROOT / "your_solution" / "yourProjectCode" / "runs"
 OUTPUTS = ROOT / "your_solution" / "outputs"
+NEW = ROOT / "your_solution" / "new-scenarios"  # scenarios that we wrote ourselves, with their results next to them
 MAX_ROUNDS = 3
 WRITE_ATTEMPTS = 5
 MAX_ALTERNATIVES = 3
@@ -52,7 +53,9 @@ def city(dest):
 class Desk:
     def __init__(self, scenario_id):
         self.sid = scenario_id
-        self.scenario = v.load(ROOT / "instructions_and_data" / "scenarios" / f"{scenario_id}.json")
+        ours = NEW / f"{scenario_id}.json"
+        self.scenario = v.load(ours if ours.exists() else ROOT / "instructions_and_data" / "scenarios" / f"{scenario_id}.json")
+        self.outputs = NEW if ours.exists() else OUTPUTS
         self.names = {t["id"]: t["name"] for t in self.scenario["travelers"]}
         self.dir = RUNS / scenario_id
         self.state = v.load(self.dir / "state.json") if (self.dir / "state.json").exists() else None
@@ -73,9 +76,20 @@ class Desk:
 
     def log(self, agent, action, summary, round_number=1, track=None):
         if track and track["relaxes"]:
-            summary = f"[חלופה: {city(track['destination'])}, {RELAX_NAMES[track['relaxes'][0]]}] {summary}"
+            summary = f"[חלופה: {city(track['destination'])}, {self.relax_name(track)}] {summary}"
         trace = self.state["trace"]
         trace.append({"step": len(trace) + 1, "agent": agent, "action": action, "summary": summary, "round": round_number})
+
+    def released(self, option):
+        """`option` is a track or one of the budget agent's alternatives."""
+        return released_limits(self.scenario, find_package(self.scenario, option["package_id"]), option["relaxes"])
+
+    def relax_name(self, option):
+        limits = self.released(option)
+        names = [f"הגדלת התקרה האישית של {self.names[i]}" for i in limits["caps"]]
+        if "budget" not in option["relaxes"] or limits["group"]:
+            names.insert(0, RELAX_NAMES[option["relaxes"][0]])
+        return join(names)
 
     def ask(self, kind, payload, track=None, **extra):
         """Queues one answer we need: from an agent, or a decision of the travel agent itself."""
@@ -97,11 +111,14 @@ class Desk:
     def ask_planner(self, track, issues=()):
         payload = planner_input(self.scenario, track["package_id"], track["round"], track["proposal"], issues)
         if track["relaxes"]:
-            payload["alternative"] = {"relaxes": RELAX_NAMES[track["relaxes"][0]], "explanation": track["explanation"]}
-        if "budget" in track["relaxes"]:
-            # The group budget is what this alternative releases, so plan a normal program instead.
-            data = compare(self.scenario)["destinations"][track["destination"]]
-            payload["money_left"]["group"] = data["activity_reserve"]["group"]
+            payload["alternative"] = {"relaxes": self.relax_name(track), "explanation": track["explanation"]}
+        limits = self.released(track)
+        if limits["group"] or limits["caps"]:
+            # This is what the alternative releases, so plan a normal program instead.
+            reserve = compare(self.scenario)["destinations"][track["destination"]]["activity_reserve"]
+            if limits["group"]:
+                payload["money_left"]["group"] = reserve["group"]
+            payload["money_left"]["personal"].update({i: reserve["per_traveler"] for i in limits["caps"]})
         self.ask("planner", payload, track)
 
     def group_tradeoffs(self, track):
@@ -110,20 +127,43 @@ class Desk:
         budget = self.state["budget"]
         if track["relaxes"]:
             rows.append({"issue": "אין תוכנית שעומדת בכל האילוצים",
-                         "decision": f"חלופה: {RELAX_NAMES[track['relaxes'][0]]}, {city(track['destination'])}",
+                         "decision": f"חלופה: {self.relax_name(track)}, {city(track['destination'])}",
                          "reason": track["explanation"]})
+            rows += self.missing_money(track, package)
         else:
             compared = " | ".join(f"{city(c['destination'])}, {shekels(c['base_cost'])} לפני פעילויות: {c['summary']}"
                                   for c in budget["comparison"])
             rows.append({"issue": "היה צריך לבחור יעד אחד", "decision": f"נבחרה {city(track['destination'])}",
                          "reason": f"{budget['recommendation']['reason']} ההשוואה המלאה: {compared}"})
         if "passport" in track["relaxes"]:
-            blocked = compare(self.scenario)["destinations"][track["destination"]]["without_blocked_travelers"]
+            blockers = compare(self.scenario)["destinations"][track["destination"]]["blockers"]
+            renewing = [name for name in self.names.values()
+                        if any(b["relax_key"] == "passport" and name in b["reason"] for b in blockers)]
             total = build_plan(self.scenario, track["package_id"], track["proposal"], track["relaxes"])["budget"]["total"]
-            rows.append({"issue": f"חידוש הדרכון של {join([self.names[i] for i in blocked['staying_home']])} לא נכלל בעלות",
+            rows.append({"issue": f"חידוש הדרכון של {join(renewing)} לא נכלל בעלות",
                          "decision": f"נשארים {shekels(self.scenario['group_budget_ils'] - total)} מתקציב הקבוצה",
                          "reason": "אין בנתונים מחיר לחידוש, וצריך לבדוק אותו לפני שמזמינים"})
         return rows + self.lodging_tradeoffs(package)
+
+    def missing_money(self, track, package):
+        """For an alternative that releases a limit: how much is missing, and how much of it is there before any activity."""
+        limits, rows = self.released(track), []
+        if limits["group"] or limits["caps"]:
+            plan = build_plan(self.scenario, track["package_id"], track["proposal"], track["relaxes"])
+            costs = check(self.scenario, plan, daytime=False)["costs"]
+            if limits["group"]:
+                budget = self.scenario["group_budget_ils"]
+                rows.append({"issue": f"חסרים {shekels(costs['total'] - budget)} בתקציב הקבוצה",
+                             "decision": f"התוכנית עולה {shekels(costs['total'])}, והתקציב הוא {shekels(budget)}",
+                             "reason": f"הנסיעה והלינה לבדן עולות {shekels(package['base_cost'])}"})
+            for t in self.scenario["travelers"]:
+                if t["id"] in limits["caps"]:
+                    cost, cap = costs["per_traveler"][t["id"]], t["personal_budget_ils"]
+                    rows.append({"issue": f"ל{t['name']} חסרים {shekels(cost - cap)} מעל התקרה האישית",
+                                 "decision": f"החלק של {t['name']} הוא {shekels(cost)}, והתקרה היא {shekels(cap)}",
+                                 "reason": f"הנסיעה והלינה לבדן עולות ל{t['name']} {shekels(package['per_traveler'][t['id']])}. "
+                                           "התוכנית תקפה רק אם מישהו משלים את ההפרש"})
+        return rows
 
     def lodging_tradeoffs(self, package):
         """Who sleeps where, with whom and for how much. The planner never sees hotel prices, so the script writes it."""
@@ -162,11 +202,15 @@ class Desk:
         """Builds the full plan, runs the rule script and sends it to both reviewers."""
         plan = build_plan(self.scenario, track["package_id"], track["proposal"], track["relaxes"],
                           self.group_tradeoffs(track))
-        result = check(self.scenario, plan)
-        if "budget" in track["relaxes"]:
-            # Only the group budget is released. A personal cap still counts.
-            strict = check(self.scenario, {**plan, "relaxes": []})["hard_violations"]
-            result["hard_violations"] += [f for f in strict if f.startswith("budget: העלות האישית")]
+        limits = self.released(track)
+        result = check(self.scenario, plan, limits)
+        if limits["group"] or limits["caps"]:
+            result["released_limits"] = (["the group budget"] if limits["group"] else []) + [
+                f"the personal cap of {i}" for i in limits["caps"]]
+            # A released limit isn't money that is missing, so the reviewers don't see a negative amount.
+            if limits["group"]:
+                result["remaining"]["group"] = None
+            result["remaining"]["personal"].update({i: None for i in limits["caps"]})
         track["plan"], track["violations"] = plan, result["hard_violations"]
         going = [t for t in self.scenario["travelers"] if t["id"] in plan["traveler_ids"]]
         self.ask("money", {**self.money_payload("check_money"), "plan": plan, "script_result": result}, track)
@@ -181,7 +225,7 @@ class Desk:
         if self.dir.exists():
             shutil.rmtree(self.dir)
         for name in (f"trip_plan_{self.sid}.json", f"trace_{self.sid}.json"):
-            (OUTPUTS / name).unlink(missing_ok=True)
+            (self.outputs / name).unlink(missing_ok=True)
         self.state = {"scenario_id": self.sid, "done": False, "counter": 0, "budget": None, "tracks": [],
                       "pending": [], "answers": {}, "trace": []}
         self.log("travel_agent", "propose", f"פותח את {self.scenario['title']} ומבקש מתקציב ויעדים להשוות בין היעדים")
@@ -214,7 +258,7 @@ class Desk:
         options = {o["package_id"]: o for o in self.state["options"]}
         chosen = [options[p] for p in answer["package_ids"]]
         self.log("travel_agent", "propose", "מפתח לתוכניות מלאות את החלופות: " + ", ".join(
-            f"{city(o['destination'])} ({RELAX_NAMES[o['relaxes'][0]]})" for o in chosen))
+            f"{city(o['destination'])} ({self.relax_name(o)})" for o in chosen))
         for n, option in enumerate(chosen, 1):
             self.add_track(f"alt{n}", option["package_id"], option["relaxes"], option["explanation"])
 
@@ -302,6 +346,12 @@ class Desk:
         facts = [{"destination": city(d), "blocked_by": [b["reason"] for b in x["blockers"]],
                   "cheapest_before_activities": x["packages"][0]["base_cost"],
                   "all_packages_over_budget": x["all_packages_over_budget"]} for d, x in data.items()]
+        for fact, x in zip(facts, data.values()):
+            low = {i: min(p["per_traveler"][i] for p in x["packages"]) for i, left in x["packages"][0]["remaining_personal"].items()
+                   if all(p["remaining_personal"][i] < 0 for p in x["packages"])}
+            if low:
+                fact["personal_caps_too_low"] = [{"traveler": t["name"], "cap": t["personal_budget_ils"], "cheapest_before_activities": low[t["id"]]}
+                                                 for t in self.scenario["travelers"] if t["id"] in low]
         self.ask("question", {
             "decision": "question_for_infeasible", "group_budget_ils": self.scenario["group_budget_ils"], "destinations": facts,
             "main_plan_failed_on": main["violations"] if main else [],
@@ -345,8 +395,8 @@ class Desk:
             for i in track["open"]]
 
     def finish(self, plan):
-        self.write(OUTPUTS / f"trip_plan_{self.sid}.json", plan)
-        self.write(OUTPUTS / f"trace_{self.sid}.json", self.state["trace"])
+        self.write(self.outputs / f"trip_plan_{self.sid}.json", plan)
+        self.write(self.outputs / f"trace_{self.sid}.json", self.state["trace"])
         world = v.World(str(ROOT / "instructions_and_data" / "data"))
         fails, warnings = v.check_trip_plan(world, self.scenario, json.loads(json.dumps(plan)))
         more_fails, more_warnings = v.check_trace(self.state["trace"], self.scenario, plan["status"])

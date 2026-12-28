@@ -170,6 +170,19 @@ def activities(scenario, dest):
             "reserve_pp": round(reserve), "list": rows}
 
 
+def add_plans_without_capped_travelers(scenario, everyone, result):
+    """Nothing is possible. Where a personal cap is lower than every package, price the trip without that traveler too."""
+    for dest, found in result.items():
+        too_low = [t["id"] for t in scenario["travelers"] if t["personal_budget_ils"] is not None
+                   and all(p["remaining_personal"][t["id"]] < 0 for p in found["packages"])]
+        home = set(too_low) | set(found.get("without_blocked_travelers", {}).get("staying_home", []))
+        going = [i for i in everyone if i not in home]
+        if too_low and going:
+            found["without_blocked_travelers"] = {
+                "staying_home": [i for i in everyone if i in home], "relax_key": "everyone_travels",
+                **packages(scenario, dest, going, found["activity_reserve"]["per_traveler"], ["everyone_travels"])}
+
+
 def compare(scenario):
     everyone = [t["id"] for t in scenario["travelers"]]
     result = {}
@@ -190,6 +203,8 @@ def compare(scenario):
                 "staying_home": blocked, "relax_key": "everyone_travels",
                 **packages(scenario, dest, [i for i in everyone if i not in blocked], reserve, ["everyone_travels"])}
         result[dest] = found
+    if not any(x["possible"] for x in result.values()):
+        add_plans_without_capped_travelers(scenario, everyone, result)
     return {"scenario_id": scenario["scenario_id"], "group_budget_ils": scenario["group_budget_ils"], "destinations": result}
 
 

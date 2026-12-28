@@ -1,0 +1,1287 @@
+{
+  "scenario_id": "s5",
+  "task": "check_money",
+  "trip": {
+    "start_date": "2027-05-09",
+    "end_date": "2027-05-13",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+  },
+  "group_budget_ils": 27000,
+  "abroad_only": true,
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2027-07-30",
+      "max_steps": 10,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "תרבות"
+      ],
+      "notes": "לא יכולה לעלות על יותר מ-10 מדרגות. הדרכון פג ב-30 ביולי 2027"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 6000,
+      "wishes": [],
+      "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "צמחונית"
+    }
+  ],
+  "plan": {
+    "scenario_id": "s5",
+    "status": "feasible",
+    "destination": "LON",
+    "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+    ],
+    "transport": [
+      {
+        "transport_id": "T-LON-F1",
+        "date": "2027-05-09",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "transport_id": "T-LON-R2",
+        "date": "2027-05-13",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ],
+    "lodging": [
+      {
+        "hotel_id": "H-LON-3",
+        "check_in": "2027-05-09",
+        "check_out": "2027-05-13",
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          },
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "yael"
+            ]
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-05-09",
+        "items": [
+          {
+            "activity_id": "A-LON-04",
+            "start": "12:00",
+            "end": "15:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "start": "17:30",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "start": "20:00",
+            "end": "22:30",
+            "traveler_ids": [
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-05-10",
+        "items": [
+          {
+            "activity_id": "A-LON-02",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "start": "17:30",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-07",
+            "start": "19:30",
+            "end": "22:30",
+            "traveler_ids": [
+              "itai",
+              "dana"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-05-11",
+        "items": [
+          {
+            "activity_id": "A-LON-01",
+            "start": "11:00",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "start": "17:30",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "start": "20:00",
+            "end": "22:30",
+            "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-05-12",
+        "items": [
+          {
+            "activity_id": "A-LON-10",
+            "start": "11:00",
+            "end": "14:00",
+            "traveler_ids": [
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-LON-04",
+            "start": "11:00",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "start": "17:30",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "start": "20:00",
+            "end": "22:30",
+            "traveler_ids": [
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-05-13",
+        "items": [
+          {
+            "activity_id": "A-LON-01",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-04",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "ran"
+            ]
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "DOC-UK-ETA",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ],
+    "tradeoffs": [
+      {
+        "issue": "היה צריך לבחור יעד אחד",
+        "decision": "נבחרה לונדון",
+        "reason": "לונדון היא היעד היחיד שאינו חסום: אילת נפסלת כי הטיול חייב להיות בחוץ לארץ, ואתונה נפסלת בגלל תוקף הדרכון של דנה. בלונדון רק LON-T2-L1 ו-LON-T1-L1 משאירות מספיק לתוכנית פעילויות סבירה (4940 לקבוצה). בשתיהן כולם באותו מלון ואף אחד לא נמצא לבדו במלון נפרד, ויעל בחדר ליחיד. LON-T2-L1 נבחרה כי היא נותנת יותר זמן ביעד: אפשר להתחיל פעילות ביום הראשון מ-11:45 ולא מ-18:15. היא עולה 21805 לעומת 21305 ומשאירה 5195 לקבוצה ו-1735 לרן. המשאלה של נועה לשקט לא מתקיימת במלון: החבילות עם מלון שקט (L2, L3) לא משאירות מספיק לפעילויות. ההשוואה המלאה: אילת, 12,400 ש\"ח לפני פעילויות: אילת חסומה כי בתרחיש הזה היעד חייב להיות בחוץ לארץ. היא משאירה הרבה כסף ויש בה מלון שקט, אבל פעילות התרבות היחידה ברשימה לא מתאימה לדנה. | אתונה, 13,535 ש\"ח לפני פעילויות: אתונה חסומה כי הדרכון של דנה תקף עד 2027-07-30, ונדרש תוקף עד 2027-08-13 לפחות. היא זולה בהרבה מלונדון, אבל אין בה אפשרות למלון שקט. | לונדון, 21,805 ש\"ח לפני פעילויות: היעד האפשרי היחיד, עם פעילויות טבע, תרבות וחיי לילה. החיסרון: הוא יקר בהרבה מהאחרים והמלון בחבילה הזו אינו שקט."
+      },
+      {
+        "issue": "התרחיש לא אומר מי מעדיף לחלוק חדר עם מי",
+        "decision": "נועה ודנה בחדר זוגי; איתי ורן בחדר זוגי; יעל בחדר ליחיד",
+        "reason": "החדרים חולקו לפי הסדר ברשימת המטיילים. החלפה בין החדרים הזוגיים באותו מלון לא משנה את המחיר"
+      },
+      {
+        "issue": "הלינה לא עולה אותו דבר לכולם",
+        "decision": "נועה 1,040 ש\"ח, דנה 1,040 ש\"ח, איתי 1,040 ש\"ח, רן 1,040 ש\"ח, יעל 1,520 ש\"ח",
+        "reason": "יעל בחדר ליחיד, כי מספר האנשים במלון לא זוגי"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "המלון אינו שקט",
+        "decision": "נשארים במלון שנקבע",
+        "reason": "המלון והחדרים הם חלק מהחבילה ואינם ניתנים לשינוי בתכנון"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "ארוחות הערב המשותפות במסעדה ההודית אינן שקטות",
+        "decision": "נועה משתתפת בארבע הארוחות עם כל הקבוצה",
+        "reason": "זו המסעדה היחידה שמתאימה לכולם, כולל הצמחונים"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "ב-11 במאי אין לנועה פעילות טבע",
+        "decision": "כל הקבוצה מבקרת יחד במוזיאון הבריטי, שהוא שקט",
+        "reason": "יום תרבות משותף לדנה, ולנועה יש טבע בשאר ארבעת הימים"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "לנועה אין אף יציאת ערב מלבד הארוחות, פחות משל אחרים",
+        "decision": "לא שובצה למופע או לבר",
+        "reason": "שתי אפשרויות הבילוי בערב אינן שקטות"
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "ב-9 במאי אין לדנה פעילות תרבות",
+        "decision": "כל הקבוצה מתחילה את הטיול בהייד פארק",
+        "reason": "טבע ושקט לנועה ביום ההגעה. לדנה יש תרבות או מופע בכל שאר הימים"
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "דנה לא יוצאת לבר הקוקטיילים, ולכן יש לה פחות יציאות ערב",
+        "decision": "דנה מצטרפת לאיתי למופע בווסט אנד",
+        "reason": "בבר יש 14 מדרגות והיא יכולה לעלות עד 10. במופע יש 6"
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "בר הקוקטיילים חוזר שלוש פעמים",
+        "decision": "ערב אחד מופע בווסט אנד ושלושה ערבים בבר, כל פעם עם מלווה",
+        "reason": "אלה שתי אפשרויות חיי הלילה היחידות, והמופע יקר מדי לחזרה במסגרת התקציב"
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "המסעדה ההודית חוזרת בכל ארבעת ערבי הארוחות",
+        "decision": "ארוחה משותפת שם בכל אחד מהימים 9 עד 12 במאי. ב-13 במאי אין ארוחה",
+        "reason": "הסטייקהאוס לא מתאים לאיתי וליעל הצמחונים. ביום האחרון ארוחה של 90 דקות לא מסתיימת עד 13:15"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "הייד פארק חוזר לנועה שלוש פעמים",
+        "decision": "נועה חוזרת לפארק ב-12 וב-13 במאי, בזמן שאחרים בשוק קמדן או במוזיאון",
+        "reason": "זו פעילות טבע שקטה וללא עלות. שוק קמדן אינו שקט, והתקציב אחרי הארוחות וחיי הלילה לא מאפשר לחזור לגני קיו"
+      },
+      {
+        "traveler_id": "yael",
+        "issue": "חזרות ליעל: הייד פארק ב-12 במאי והמוזיאון הבריטי ב-13 במאי",
+        "decision": "יעל מצטרפת לנועה בפארק ולדנה ולאיתי במוזיאון",
+        "reason": "כך אף אחד לא נשאר לבד. שייט בתמזה ומגדל לונדון לא שובצו כדי להשאיר תקציב לבקשות של שאר הנוסעים"
+      },
+      {
+        "traveler_id": "ran",
+        "issue": "רן יוצא רק לערב בילוי אחד, פחות מאיתי ומיעל",
+        "decision": "רן מצטרף לאיתי לבר ב-11 במאי",
+        "reason": "רן לא ביקש חיי לילה, והתקציב האישי והקבוצתי מוגבלים"
+      }
+    ],
+    "budget": {
+      "total": 26900,
+      "by_category": {
+        "transport": 14000,
+        "lodging": 5680,
+        "activities": 5095,
+        "documents": 375,
+        "local_transport": 1750
+      }
+    }
+  },
+  "script_result": {
+    "hard_violations": [],
+    "costs": {
+      "total": 26900,
+      "by_category": {
+        "transport": 14000,
+        "lodging": 5680,
+        "activities": 5095,
+        "documents": 375,
+        "local_transport": 1750
+      },
+      "per_traveler": {
+        "noa": 4960,
+        "dana": 5380,
+        "itai": 5770,
+        "ran": 5090,
+        "yael": 5700
+      }
+    },
+    "remaining": {
+      "group": 100,
+      "personal": {
+        "ran": 910
+      }
+    },
+    "hotels": {
+      "noa": [
+        {
+          "hotel_id": "H-LON-3",
+          "quiet": false,
+          "steps": 6,
+          "room_type": "double",
+          "with": [
+            "dana"
+          ]
+        }
+      ],
+      "dana": [
+        {
+          "hotel_id": "H-LON-3",
+          "quiet": false,
+          "steps": 6,
+          "room_type": "double",
+          "with": [
+            "noa"
+          ]
+        }
+      ],
+      "itai": [
+        {
+          "hotel_id": "H-LON-3",
+          "quiet": false,
+          "steps": 6,
+          "room_type": "double",
+          "with": [
+            "ran"
+          ]
+        }
+      ],
+      "ran": [
+        {
+          "hotel_id": "H-LON-3",
+          "quiet": false,
+          "steps": 6,
+          "room_type": "double",
+          "with": [
+            "itai"
+          ]
+        }
+      ],
+      "yael": [
+        {
+          "hotel_id": "H-LON-3",
+          "quiet": false,
+          "steps": 6,
+          "room_type": "single",
+          "with": []
+        }
+      ]
+    },
+    "schedule": {
+      "noa": {
+        "2027-05-09": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "12:00",
+            "end": "15:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-10": [
+          {
+            "activity_id": "A-LON-02",
+            "name": "גני קיו",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-11": [
+          {
+            "activity_id": "A-LON-01",
+            "name": "המוזיאון הבריטי",
+            "category": "culture",
+            "quiet": true,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-12": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-13": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "ran"
+            ]
+          }
+        ]
+      },
+      "dana": {
+        "2027-05-09": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "12:00",
+            "end": "15:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-10": [
+          {
+            "activity_id": "A-LON-02",
+            "name": "גני קיו",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-07",
+            "name": "מופע בווסט אנד",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "19:30",
+            "end": "22:30",
+            "with": [
+              "itai"
+            ]
+          }
+        ],
+        "2027-05-11": [
+          {
+            "activity_id": "A-LON-01",
+            "name": "המוזיאון הבריטי",
+            "category": "culture",
+            "quiet": true,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-12": [
+          {
+            "activity_id": "A-LON-10",
+            "name": "שוק קמדן",
+            "category": "culture",
+            "quiet": false,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-13": [
+          {
+            "activity_id": "A-LON-01",
+            "name": "המוזיאון הבריטי",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "itai": {
+        "2027-05-09": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "12:00",
+            "end": "15:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "name": "בר קוקטיילים בסוהו",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:00",
+            "end": "22:30",
+            "with": [
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-10": [
+          {
+            "activity_id": "A-LON-02",
+            "name": "גני קיו",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-07",
+            "name": "מופע בווסט אנד",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "19:30",
+            "end": "22:30",
+            "with": [
+              "dana"
+            ]
+          }
+        ],
+        "2027-05-11": [
+          {
+            "activity_id": "A-LON-01",
+            "name": "המוזיאון הבריטי",
+            "category": "culture",
+            "quiet": true,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "name": "בר קוקטיילים בסוהו",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:00",
+            "end": "22:30",
+            "with": [
+              "ran"
+            ]
+          }
+        ],
+        "2027-05-12": [
+          {
+            "activity_id": "A-LON-10",
+            "name": "שוק קמדן",
+            "category": "culture",
+            "quiet": false,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "dana",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "name": "בר קוקטיילים בסוהו",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:00",
+            "end": "22:30",
+            "with": [
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-13": [
+          {
+            "activity_id": "A-LON-01",
+            "name": "המוזיאון הבריטי",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "dana",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "ran": {
+        "2027-05-09": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "12:00",
+            "end": "15:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-10": [
+          {
+            "activity_id": "A-LON-02",
+            "name": "גני קיו",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-11": [
+          {
+            "activity_id": "A-LON-01",
+            "name": "המוזיאון הבריטי",
+            "category": "culture",
+            "quiet": true,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "name": "בר קוקטיילים בסוהו",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:00",
+            "end": "22:30",
+            "with": [
+              "itai"
+            ]
+          }
+        ],
+        "2027-05-12": [
+          {
+            "activity_id": "A-LON-10",
+            "name": "שוק קמדן",
+            "category": "culture",
+            "quiet": false,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "dana",
+              "itai"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-05-13": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa"
+            ]
+          }
+        ]
+      },
+      "yael": {
+        "2027-05-09": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "12:00",
+            "end": "15:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "name": "בר קוקטיילים בסוהו",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:00",
+            "end": "22:30",
+            "with": [
+              "itai"
+            ]
+          }
+        ],
+        "2027-05-10": [
+          {
+            "activity_id": "A-LON-02",
+            "name": "גני קיו",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          }
+        ],
+        "2027-05-11": [
+          {
+            "activity_id": "A-LON-01",
+            "name": "המוזיאון הבריטי",
+            "category": "culture",
+            "quiet": true,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          }
+        ],
+        "2027-05-12": [
+          {
+            "activity_id": "A-LON-04",
+            "name": "הייד פארק וגני קנסינגטון",
+            "category": "nature",
+            "quiet": true,
+            "start": "11:00",
+            "end": "14:00",
+            "with": [
+              "noa"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "name": "מסעדה הודית צמחונית",
+            "category": "food",
+            "quiet": false,
+            "start": "17:30",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-LON-08",
+            "name": "בר קוקטיילים בסוהו",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:00",
+            "end": "22:30",
+            "with": [
+              "itai"
+            ]
+          }
+        ],
+        "2027-05-13": [
+          {
+            "activity_id": "A-LON-01",
+            "name": "המוזיאון הבריטי",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "dana",
+              "itai"
+            ]
+          }
+        ]
+      }
+    },
+    "repeats": {
+      "A-LON-04": [
+        "2027-05-09",
+        "2027-05-12",
+        "2027-05-13"
+      ],
+      "A-LON-05": [
+        "2027-05-09",
+        "2027-05-10",
+        "2027-05-11",
+        "2027-05-12"
+      ],
+      "A-LON-08": [
+        "2027-05-09",
+        "2027-05-11",
+        "2027-05-12"
+      ],
+      "A-LON-01": [
+        "2027-05-11",
+        "2027-05-13"
+      ]
+    },
+    "alone": [],
+    "evenings_alone": []
+  }
+}

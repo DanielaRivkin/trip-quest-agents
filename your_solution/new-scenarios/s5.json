@@ -1,0 +1,79 @@
+{
+  "scenario_id": "s5",
+  "title": "תרחיש 5: רק לונדון נשארה",
+  "story": "ההנהלה רוצה טיול בחו\"ל. הדרכון של דנה פג בסוף יולי, יש שני צמחונים, ודנה מבקשת תרבות.",
+  "today": "2026-12-20",
+  "trip": {
+    "start_date": "2027-05-09",
+    "end_date": "2027-05-13",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+  },
+  "group_budget_ils": 27000,
+  "abroad_only": true,
+  "currency": "ILS",
+  "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+  ],
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2027-07-30",
+      "max_steps": 10,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "תרבות"
+      ],
+      "notes": "לא יכולה לעלות על יותר מ-10 מדרגות. הדרכון פג ב-30 ביולי 2027"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 6000,
+      "wishes": [],
+      "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "צמחונית"
+    }
+  ]
+}

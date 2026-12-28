@@ -1,0 +1,48 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "הבקשה לשקט לא מתמלאת במלואה, כי המסעדה הצמחונית אינה שקטה לנועה וליעל וטיול הג'יפים ב-16.4 אינו שקט לנועה, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["dana"],
+      "date": null,
+      "item_ids": ["A-ETH-07"],
+      "send_to": "itinerary",
+      "issue": "ב-17.4 וב-18.4 הפעילות היחידה של דנה מלבד ארוחה היא בילוי ערב ואין פעילות יום שאפשר להוסיף לה, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-08"],
+      "send_to": "itinerary",
+      "issue": "השנורקלינג, המסעדה הצמחונית, המועדון והספא חוזרים על עצמם ביותר מיום אחד."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["dana", "noa", "yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1", "H-ETH-3"],
+      "send_to": "itinerary",
+      "issue": "על הלינה דנה משלמת 2,400 ש\"ח ונועה ויעל 1,800 ש\"ח כל אחת, לעומת 760 ש\"ח לאיתי ולרן, והדבר מפורט בפשרות."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה טבע בארבעה ימים ומלון שקט, והחריגות מהשקט מוסברות." },
+    { "traveler_id": "dana", "summary": "מגבלת המדרגות נשמרת, ובשני ימים יש לה רק ארוחה ובילוי ערב או בילוי ערב בלבד, בלי אפשרות אחרת ביום." },
+    { "traveler_id": "itai", "summary": "יש לו אוכל צמחוני, חיי לילה בארבעה ערבים, ופעילות יום גם ב-18.4 אחרי התיקון, בתוך התקציב האישי." },
+    { "traveler_id": "ran", "summary": "יש לו חיי לילה בארבעה ערבים ופעילות בכל יום, כולל שנורקלינג ב-18.4 אחרי התיקון." },
+    { "traveler_id": "yael", "summary": "יש לה מלון שקט ופעילויות שקטות בתוך התקציב האישי, והחריגה במסעדה מוסברת." }
+  ]
+}

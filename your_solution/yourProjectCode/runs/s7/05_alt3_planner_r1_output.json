@@ -1,0 +1,100 @@
+{
+  "days": [
+    {
+      "date": "2027-06-06",
+      "items": [
+        { "activity_id": "A-ATH-02", "start": "10:30", "end": "12:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ATH-06", "start": "13:00", "end": "14:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ATH-03", "start": "15:00", "end": "17:30", "traveler_ids": ["itai", "ran", "yael"] },
+        { "activity_id": "A-ATH-08", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-06-07",
+      "items": [
+        { "activity_id": "A-ATH-05", "start": "10:00", "end": "15:00", "traveler_ids": ["noa", "itai", "yael"] },
+        { "activity_id": "A-ATH-04", "start": "11:00", "end": "13:00", "traveler_ids": ["dana", "ran"] },
+        { "activity_id": "A-ATH-10", "start": "18:00", "end": "19:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ATH-08", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "dana"] }
+      ]
+    },
+    {
+      "date": "2027-06-08",
+      "items": [
+        { "activity_id": "A-ATH-01", "start": "09:00", "end": "12:00", "traveler_ids": ["itai", "ran", "yael"] },
+        { "activity_id": "A-ATH-09", "start": "10:00", "end": "12:00", "traveler_ids": ["noa", "dana"] },
+        { "activity_id": "A-ATH-06", "start": "13:00", "end": "14:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ATH-08", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-06-09",
+      "items": [
+        { "activity_id": "A-ATH-04", "start": "15:00", "end": "17:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ATH-10", "start": "18:00", "end": "19:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ATH-08", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "dana"] }
+      ]
+    },
+    {
+      "date": "2027-06-10",
+      "items": []
+    }
+  ],
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "ביקשה שקט, והמלון אינו שקט",
+      "decision": "המלון נשאר כפי שנקבע",
+      "reason": "המלון הוא חלק מהחבילה שכבר הוחלטה"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "הסיור בסאוניון וכל הארוחות המשותפות (הטברנה וארוחת הגג) אינם שקטים",
+      "decision": "נועה משתתפת בהם, ובשאר הפעילויות שלה יש שקט. היא לא משובצת לברים ולסיור בפלאקה",
+      "reason": "סאוניון ממלא את הבקשה לטבע, ואין מסעדה שקטה ביעד"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "יש לה טבע רק ב-7 וב-9 ביוני",
+      "decision": "ב-6 ביוני היא במוזיאון האקרופוליס וב-8 ביוני בחמאם",
+      "reason": "יש רק שתי פעילויות טבע ביעד, ולכן במקום לחזור עליהן שובצו פעילויות שקטות"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "לא משתתפת באקרופוליס, בסיור בפלאקה ובסאוניון",
+      "decision": "הקבוצה מתפצלת: ב-7 וב-8 ביוני דנה בפעילות אחרת עם בן או בת זוג, וב-6 ביוני אחר הצהריים יש לה זמן חופשי יחד עם נועה",
+      "reason": "הפעילויות האלה אינן מתאימות למגבלה של 10 מדרגות"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "הר ליקבטוס חוזר אצלה פעמיים, ב-7 וב-9 ביוני",
+      "decision": "ב-7 ביוני היא עולה להר עם רן, וב-9 ביוני עם כל הקבוצה",
+      "reason": "מבחר הפעילויות היומיות שמתאימות לדנה קטן, וב-9 ביוני העדפנו פעילות משותפת לכולם"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "יש לו פחות מאחרים: בלי סאוניון, בלי חמאם ובלי ברים. הר ליקבטוס חוזר אצלו פעמיים",
+      "decision": "שובצו לו פעילויות זולות יותר, ובכל יום פעילות מלאה יש לו לפחות פעילות אחת מלבד הארוחה",
+      "reason": "התקציב האישי שלו מוגבל, והוא גם מצטרף לדנה כדי שלא תהיה לבד"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "הברים בגזי חוזרים בכל ארבעת הערבים",
+      "decision": "איתי יוצא בכל ערב, ובכל פעם מצטרפת אליו יעל או דנה",
+      "reason": "זו פעילות חיי הלילה היחידה ביעד"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "הטברנה וארוחת הגג חוזרות פעמיים כל אחת, אצל כל הקבוצה",
+      "decision": "הן מתחלפות מיום ליום",
+      "reason": "רק שתי המסעדות האלה מתאימות לכולם"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "גריל הסוולקי לא משובץ לאף אחד כי הוא לא מתאים לאיתי",
+      "decision": "לא פיצלנו את הקבוצה לארוחה",
+      "reason": "העדפנו ארוחה משותפת אחת ביום במסעדה שמתאימה לכולם"
+    }
+  ],
+  "issue_responses": []
+}

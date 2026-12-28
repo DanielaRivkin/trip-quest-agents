@@ -1,0 +1,81 @@
+{
+  "scenario_id": "s6",
+  "title": "תרחיש 6: שניים רוצים שקט, שניים רוצים לבלות",
+  "story": "סוף שבוע שכולל שבת, בתקציב צמוד. נועה ויעל רוצות שקט, איתי ורן רוצים לבלות, ולשניים יש תקרה אישית.",
+  "today": "2026-12-20",
+  "trip": {
+    "start_date": "2027-04-15",
+    "end_date": "2027-04-19",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+  },
+  "group_budget_ils": 16500,
+  "abroad_only": false,
+  "currency": "ILS",
+  "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+  ],
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2031-06-01",
+      "max_steps": 5,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "לא יכולה לעלות על יותר מ-5 מדרגות"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": 3300,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני, תקציב אישי מוגבל"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 3600,
+      "wishes": [
+        "שקט"
+      ],
+      "notes": "תקציב אישי מוגבל"
+    }
+  ]
+}

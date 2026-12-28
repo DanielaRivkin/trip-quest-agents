@@ -114,12 +114,14 @@ def tradeoffs(plan, names):
     first, rest = [], []
     for t in plan["tradeoffs"]:
         reason, _, comparison = t["reason"].partition("ההשוואה המלאה:")
-        who = t.get("traveler_id") or ""
+        who = t.get("traveler_ids") or [t["traveler_id"]] if t.get("traveler_id") or t.get("traveler_ids") else []
+        title = " ו".join(names[i] for i in who[-2:]) if who else "כל הקבוצה"
+        title = ", ".join([*(names[i] for i in who[:-2]), title])
         if comparison:
             items = "".join(f"<li>{clean(c.strip())}</li>" for c in comparison.split(" | "))
             first.append(f'<h3>איך נבחר היעד</h3><p>{clean(reason.strip())}</p><ul>{items}</ul>')
             continue
-        rest.append(f'<li data-for="{who}"><b>{names.get(who, "כל הקבוצה")}:</b> {clean(t["issue"])}. '
+        rest.append(f'<li data-for="{" ".join(who)}"><b>{title}:</b> {clean(t["issue"])}. '
                     f'{clean(t["decision"])}.<span class="why">{clean(t["reason"])}</span></li>')
     return (f'<h3>על מה ויתרנו, ולמה</h3><ul class="wishes">{"".join(rest)}</ul>'
             '<p class="none" hidden>אין ויתור שרשום על שם המטייל הזה.</p>' + "".join(first))

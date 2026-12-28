@@ -1,0 +1,1482 @@
+{
+  "scenario_id": "s7",
+  "task": "compare",
+  "trip": {
+    "start_date": "2027-06-06",
+    "end_date": "2027-06-10",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+  },
+  "group_budget_ils": 18000,
+  "abroad_only": true,
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2031-06-01",
+      "max_steps": 10,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 1900,
+      "wishes": [],
+      "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": ""
+    }
+  ],
+  "comparison": {
+    "scenario_id": "s7",
+    "group_budget_ils": 18000,
+    "destinations": {
+      "ATH": {
+        "name": "אתונה",
+        "possible": false,
+        "all_packages_over_budget": true,
+        "activity_reserve": {
+          "per_traveler": 1270,
+          "group": 6350
+        },
+        "blockers": [],
+        "transport_options": {
+          "T1": {
+            "price_pp": 1300,
+            "first_activity_from": "10:15",
+            "last_activity_until": "06:30",
+            "transport": [
+              {
+                "transport_id": "T-ATH-F1",
+                "date": "2027-06-06",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "transport_id": "T-ATH-R1",
+                "date": "2027-06-10",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          "T2": {
+            "price_pp": 1350,
+            "first_activity_from": "10:15",
+            "last_activity_until": "15:30",
+            "transport": [
+              {
+                "transport_id": "T-ATH-F1",
+                "date": "2027-06-06",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "transport_id": "T-ATH-R2",
+                "date": "2027-06-10",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        },
+        "lodging_options": {
+          "L1": {
+            "goals": [
+              "cheapest"
+            ],
+            "lodging": [
+              {
+                "hotel_id": "H-ATH-2",
+                "check_in": "2027-06-06",
+                "check_out": "2027-06-10",
+                "rooms": [
+                  {
+                    "room_type": "single",
+                    "traveler_ids": [
+                      "dana"
+                    ]
+                  }
+                ]
+              },
+              {
+                "hotel_id": "H-ATH-3",
+                "check_in": "2027-06-06",
+                "check_out": "2027-06-10",
+                "rooms": [
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "noa",
+                      "itai"
+                    ]
+                  },
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "ran",
+                      "yael"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "alone_in_hotel": [
+              "dana"
+            ],
+            "quiet_wish_met": false
+          },
+          "L2": {
+            "goals": [
+              "cheapest_one_hotel"
+            ],
+            "lodging": [
+              {
+                "hotel_id": "H-ATH-2",
+                "check_in": "2027-06-06",
+                "check_out": "2027-06-10",
+                "rooms": [
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "noa",
+                      "dana"
+                    ]
+                  },
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "itai",
+                      "ran"
+                    ]
+                  },
+                  {
+                    "room_type": "single",
+                    "traveler_ids": [
+                      "yael"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "alone_in_hotel": [],
+            "quiet_wish_met": false
+          }
+        },
+        "documents": [],
+        "packages": [
+          {
+            "package_id": "ATH-T1-L1",
+            "base_cost": 11205,
+            "by_category": {
+              "transport": 6500,
+              "lodging": 4080,
+              "activities": 0,
+              "documents": 0,
+              "local_transport": 625
+            },
+            "remaining_group": 6795,
+            "remaining_personal": {
+              "ran": -125
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 2025,
+              "dana": 3105,
+              "itai": 2025,
+              "ran": 2025,
+              "yael": 2025
+            },
+            "over_budget": [
+              "budget: העלות האישית של רן (2025) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          },
+          {
+            "package_id": "ATH-T2-L1",
+            "base_cost": 11455,
+            "by_category": {
+              "transport": 6750,
+              "lodging": 4080,
+              "activities": 0,
+              "documents": 0,
+              "local_transport": 625
+            },
+            "remaining_group": 6545,
+            "remaining_personal": {
+              "ran": -175
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 2075,
+              "dana": 3155,
+              "itai": 2075,
+              "ran": 2075,
+              "yael": 2075
+            },
+            "over_budget": [
+              "budget: העלות האישית של רן (2075) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          },
+          {
+            "package_id": "ATH-T1-L2",
+            "base_cost": 13285,
+            "by_category": {
+              "transport": 6500,
+              "lodging": 6160,
+              "activities": 0,
+              "documents": 0,
+              "local_transport": 625
+            },
+            "remaining_group": 4715,
+            "remaining_personal": {
+              "ran": -645
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 2545,
+              "dana": 2545,
+              "itai": 2545,
+              "ran": 2545,
+              "yael": 3105
+            },
+            "over_budget": [
+              "budget: העלות האישית של רן (2545) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          },
+          {
+            "package_id": "ATH-T2-L2",
+            "base_cost": 13535,
+            "by_category": {
+              "transport": 6750,
+              "lodging": 6160,
+              "activities": 0,
+              "documents": 0,
+              "local_transport": 625
+            },
+            "remaining_group": 4465,
+            "remaining_personal": {
+              "ran": -695
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 2595,
+              "dana": 2595,
+              "itai": 2595,
+              "ran": 2595,
+              "yael": 3155
+            },
+            "over_budget": [
+              "budget: העלות האישית של רן (2595) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          }
+        ],
+        "activities": {
+          "suitable_for_everyone": 6,
+          "list": [
+            {
+              "activity_id": "A-ATH-01",
+              "name": "האקרופוליס",
+              "category": "culture",
+              "price_pp": 150,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": [
+                "dana"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-02",
+              "name": "מוזיאון האקרופוליס",
+              "category": "culture",
+              "price_pp": 85,
+              "quiet": true,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-ATH-03",
+              "name": "סיור רגלי בפלאקה ובמונסטיראקי",
+              "category": "culture",
+              "price_pp": 0,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": [
+                "dana"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-04",
+              "name": "הר ליקבטוס (רכבל)",
+              "category": "nature",
+              "price_pp": 60,
+              "quiet": true,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-ATH-05",
+              "name": "מקדש פוסידון בסאוניון",
+              "category": "nature",
+              "price_pp": 170,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": [
+                "dana"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "name": "טברנה \"פלאקה\"",
+              "category": "food",
+              "price_pp": 160,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-ATH-07",
+              "name": "גריל \"סוולקי\"",
+              "category": "food",
+              "price_pp": 110,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": [
+                "itai"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-08",
+              "name": "ברים בגזי",
+              "category": "nightlife",
+              "price_pp": 100,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-ATH-09",
+              "name": "חמאם היסטורי וספא",
+              "category": "relax",
+              "price_pp": 140,
+              "quiet": true,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-ATH-10",
+              "name": "ארוחת גג עם נוף לאקרופוליס",
+              "category": "food",
+              "price_pp": 200,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            }
+          ]
+        },
+        "without_blocked_travelers": {
+          "staying_home": [
+            "ran"
+          ],
+          "relax_key": "everyone_travels",
+          "blockers": [],
+          "transport_options": {
+            "T1": {
+              "price_pp": 1300,
+              "first_activity_from": "10:15",
+              "last_activity_until": "06:30",
+              "transport": [
+                {
+                  "transport_id": "T-ATH-F1",
+                  "date": "2027-06-06",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                },
+                {
+                  "transport_id": "T-ATH-R1",
+                  "date": "2027-06-10",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            "T2": {
+              "price_pp": 1350,
+              "first_activity_from": "10:15",
+              "last_activity_until": "15:30",
+              "transport": [
+                {
+                  "transport_id": "T-ATH-F1",
+                  "date": "2027-06-06",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                },
+                {
+                  "transport_id": "T-ATH-R2",
+                  "date": "2027-06-10",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                }
+              ]
+            }
+          },
+          "lodging_options": {
+            "L1": {
+              "goals": [
+                "cheapest"
+              ],
+              "lodging": [
+                {
+                  "hotel_id": "H-ATH-2",
+                  "check_in": "2027-06-06",
+                  "check_out": "2027-06-10",
+                  "rooms": [
+                    {
+                      "room_type": "double",
+                      "traveler_ids": [
+                        "noa",
+                        "dana"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "hotel_id": "H-ATH-3",
+                  "check_in": "2027-06-06",
+                  "check_out": "2027-06-10",
+                  "rooms": [
+                    {
+                      "room_type": "double",
+                      "traveler_ids": [
+                        "itai",
+                        "yael"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "alone_in_hotel": [],
+              "quiet_wish_met": false
+            },
+            "L2": {
+              "goals": [
+                "cheapest_one_hotel"
+              ],
+              "lodging": [
+                {
+                  "hotel_id": "H-ATH-2",
+                  "check_in": "2027-06-06",
+                  "check_out": "2027-06-10",
+                  "rooms": [
+                    {
+                      "room_type": "double",
+                      "traveler_ids": [
+                        "noa",
+                        "dana"
+                      ]
+                    },
+                    {
+                      "room_type": "double",
+                      "traveler_ids": [
+                        "itai",
+                        "yael"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "alone_in_hotel": [],
+              "quiet_wish_met": false
+            }
+          },
+          "documents": [],
+          "packages": [
+            {
+              "package_id": "ATH-PART-T1-L1",
+              "base_cost": 9140,
+              "by_category": {
+                "transport": 5200,
+                "lodging": 3440,
+                "activities": 0,
+                "documents": 0,
+                "local_transport": 500
+              },
+              "remaining_group": 8860,
+              "remaining_personal": {},
+              "covers_reserve": true,
+              "per_traveler": {
+                "noa": 2545,
+                "dana": 2545,
+                "itai": 2025,
+                "yael": 2025
+              },
+              "over_budget": []
+            },
+            {
+              "package_id": "ATH-PART-T2-L1",
+              "base_cost": 9340,
+              "by_category": {
+                "transport": 5400,
+                "lodging": 3440,
+                "activities": 0,
+                "documents": 0,
+                "local_transport": 500
+              },
+              "remaining_group": 8660,
+              "remaining_personal": {},
+              "covers_reserve": true,
+              "per_traveler": {
+                "noa": 2595,
+                "dana": 2595,
+                "itai": 2075,
+                "yael": 2075
+              },
+              "over_budget": []
+            },
+            {
+              "package_id": "ATH-PART-T1-L2",
+              "base_cost": 10180,
+              "by_category": {
+                "transport": 5200,
+                "lodging": 4480,
+                "activities": 0,
+                "documents": 0,
+                "local_transport": 500
+              },
+              "remaining_group": 7820,
+              "remaining_personal": {},
+              "covers_reserve": true,
+              "per_traveler": {
+                "noa": 2545,
+                "dana": 2545,
+                "itai": 2545,
+                "yael": 2545
+              },
+              "over_budget": []
+            },
+            {
+              "package_id": "ATH-PART-T2-L2",
+              "base_cost": 10380,
+              "by_category": {
+                "transport": 5400,
+                "lodging": 4480,
+                "activities": 0,
+                "documents": 0,
+                "local_transport": 500
+              },
+              "remaining_group": 7620,
+              "remaining_personal": {},
+              "covers_reserve": true,
+              "per_traveler": {
+                "noa": 2595,
+                "dana": 2595,
+                "itai": 2595,
+                "yael": 2595
+              },
+              "over_budget": []
+            }
+          ]
+        }
+      },
+      "LON": {
+        "name": "לונדון",
+        "possible": false,
+        "all_packages_over_budget": true,
+        "activity_reserve": {
+          "per_traveler": 988,
+          "group": 4940
+        },
+        "blockers": [],
+        "transport_options": {
+          "T1": {
+            "price_pp": 2700,
+            "first_activity_from": "18:15",
+            "last_activity_until": "13:15",
+            "transport": [
+              {
+                "transport_id": "T-LON-F2",
+                "date": "2027-06-06",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "transport_id": "T-LON-R2",
+                "date": "2027-06-10",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          "T2": {
+            "price_pp": 2800,
+            "first_activity_from": "11:45",
+            "last_activity_until": "13:15",
+            "transport": [
+              {
+                "transport_id": "T-LON-F1",
+                "date": "2027-06-06",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "transport_id": "T-LON-R2",
+                "date": "2027-06-10",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        },
+        "lodging_options": {
+          "L1": {
+            "goals": [
+              "cheapest",
+              "cheapest_one_hotel"
+            ],
+            "lodging": [
+              {
+                "hotel_id": "H-LON-3",
+                "check_in": "2027-06-06",
+                "check_out": "2027-06-10",
+                "rooms": [
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "noa",
+                      "dana"
+                    ]
+                  },
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "itai",
+                      "ran"
+                    ]
+                  },
+                  {
+                    "room_type": "single",
+                    "traveler_ids": [
+                      "yael"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "alone_in_hotel": [],
+            "quiet_wish_met": false
+          },
+          "L2": {
+            "goals": [
+              "cheapest_quiet"
+            ],
+            "lodging": [
+              {
+                "hotel_id": "H-LON-2",
+                "check_in": "2027-06-06",
+                "check_out": "2027-06-10",
+                "rooms": [
+                  {
+                    "room_type": "single",
+                    "traveler_ids": [
+                      "noa"
+                    ]
+                  }
+                ]
+              },
+              {
+                "hotel_id": "H-LON-3",
+                "check_in": "2027-06-06",
+                "check_out": "2027-06-10",
+                "rooms": [
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "dana",
+                      "itai"
+                    ]
+                  },
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "ran",
+                      "yael"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "alone_in_hotel": [
+              "noa"
+            ],
+            "quiet_wish_met": true
+          },
+          "L3": {
+            "goals": [
+              "cheapest_quiet_nobody_alone"
+            ],
+            "lodging": [
+              {
+                "hotel_id": "H-LON-2",
+                "check_in": "2027-06-06",
+                "check_out": "2027-06-10",
+                "rooms": [
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "noa",
+                      "itai"
+                    ]
+                  }
+                ]
+              },
+              {
+                "hotel_id": "H-LON-3",
+                "check_in": "2027-06-06",
+                "check_out": "2027-06-10",
+                "rooms": [
+                  {
+                    "room_type": "double",
+                    "traveler_ids": [
+                      "dana",
+                      "ran"
+                    ]
+                  },
+                  {
+                    "room_type": "single",
+                    "traveler_ids": [
+                      "yael"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "alone_in_hotel": [],
+            "quiet_wish_met": true
+          }
+        },
+        "documents": [
+          {
+            "doc_id": "DOC-UK-ETA",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "packages": [
+          {
+            "package_id": "LON-T1-L1",
+            "base_cost": 21305,
+            "by_category": {
+              "transport": 13500,
+              "lodging": 5680,
+              "activities": 0,
+              "documents": 375,
+              "local_transport": 1750
+            },
+            "remaining_group": -3305,
+            "remaining_personal": {
+              "ran": -2265
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 4165,
+              "dana": 4165,
+              "itai": 4165,
+              "ran": 4165,
+              "yael": 4645
+            },
+            "over_budget": [
+              "budget: העלות 21305 חורגת מהתקציב 18000",
+              "budget: העלות האישית של רן (4165) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          },
+          {
+            "package_id": "LON-T2-L1",
+            "base_cost": 21805,
+            "by_category": {
+              "transport": 14000,
+              "lodging": 5680,
+              "activities": 0,
+              "documents": 375,
+              "local_transport": 1750
+            },
+            "remaining_group": -3805,
+            "remaining_personal": {
+              "ran": -2365
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 4265,
+              "dana": 4265,
+              "itai": 4265,
+              "ran": 4265,
+              "yael": 4745
+            },
+            "over_budget": [
+              "budget: העלות 21805 חורגת מהתקציב 18000",
+              "budget: העלות האישית של רן (4265) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          },
+          {
+            "package_id": "LON-T1-L2",
+            "base_cost": 22185,
+            "by_category": {
+              "transport": 13500,
+              "lodging": 6560,
+              "activities": 0,
+              "documents": 375,
+              "local_transport": 1750
+            },
+            "remaining_group": -4185,
+            "remaining_personal": {
+              "ran": -2265
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 5525,
+              "dana": 4165,
+              "itai": 4165,
+              "ran": 4165,
+              "yael": 4165
+            },
+            "over_budget": [
+              "budget: העלות 22185 חורגת מהתקציב 18000",
+              "budget: העלות האישית של רן (4165) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          },
+          {
+            "package_id": "LON-T1-L3",
+            "base_cost": 22225,
+            "by_category": {
+              "transport": 13500,
+              "lodging": 6600,
+              "activities": 0,
+              "documents": 375,
+              "local_transport": 1750
+            },
+            "remaining_group": -4225,
+            "remaining_personal": {
+              "ran": -2265
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 4625,
+              "dana": 4165,
+              "itai": 4625,
+              "ran": 4165,
+              "yael": 4645
+            },
+            "over_budget": [
+              "budget: העלות 22225 חורגת מהתקציב 18000",
+              "budget: העלות האישית של רן (4165) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          },
+          {
+            "package_id": "LON-T2-L2",
+            "base_cost": 22685,
+            "by_category": {
+              "transport": 14000,
+              "lodging": 6560,
+              "activities": 0,
+              "documents": 375,
+              "local_transport": 1750
+            },
+            "remaining_group": -4685,
+            "remaining_personal": {
+              "ran": -2365
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 5625,
+              "dana": 4265,
+              "itai": 4265,
+              "ran": 4265,
+              "yael": 4265
+            },
+            "over_budget": [
+              "budget: העלות 22685 חורגת מהתקציב 18000",
+              "budget: העלות האישית של רן (4265) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          },
+          {
+            "package_id": "LON-T2-L3",
+            "base_cost": 22725,
+            "by_category": {
+              "transport": 14000,
+              "lodging": 6600,
+              "activities": 0,
+              "documents": 375,
+              "local_transport": 1750
+            },
+            "remaining_group": -4725,
+            "remaining_personal": {
+              "ran": -2365
+            },
+            "covers_reserve": false,
+            "per_traveler": {
+              "noa": 4725,
+              "dana": 4265,
+              "itai": 4725,
+              "ran": 4265,
+              "yael": 4745
+            },
+            "over_budget": [
+              "budget: העלות 22725 חורגת מהתקציב 18000",
+              "budget: העלות האישית של רן (4265) חורגת מהתקרה שלו/ה (1900)"
+            ]
+          }
+        ],
+        "activities": {
+          "suitable_for_everyone": 7,
+          "list": [
+            {
+              "activity_id": "A-LON-01",
+              "name": "המוזיאון הבריטי",
+              "category": "culture",
+              "price_pp": 0,
+              "quiet": true,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-LON-02",
+              "name": "גני קיו",
+              "category": "nature",
+              "price_pp": 95,
+              "quiet": true,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-LON-03",
+              "name": "מגדל לונדון",
+              "category": "culture",
+              "price_pp": 190,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": [
+                "dana"
+              ]
+            },
+            {
+              "activity_id": "A-LON-04",
+              "name": "הייד פארק וגני קנסינגטון",
+              "category": "nature",
+              "price_pp": 0,
+              "quiet": true,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-LON-05",
+              "name": "מסעדה הודית צמחונית",
+              "category": "food",
+              "price_pp": 150,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-LON-06",
+              "name": "סטייקהאוס בפאב",
+              "category": "food",
+              "price_pp": 200,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": [
+                "itai"
+              ]
+            },
+            {
+              "activity_id": "A-LON-07",
+              "name": "מופע בווסט אנד",
+              "category": "nightlife",
+              "price_pp": 420,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-LON-08",
+              "name": "בר קוקטיילים בסוהו",
+              "category": "nightlife",
+              "price_pp": 130,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": [
+                "dana"
+              ]
+            },
+            {
+              "activity_id": "A-LON-09",
+              "name": "שייט בתמזה",
+              "category": "relax",
+              "price_pp": 110,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            },
+            {
+              "activity_id": "A-LON-10",
+              "name": "שוק קמדן",
+              "category": "culture",
+              "price_pp": 0,
+              "quiet": false,
+              "open_dates": [
+                "2027-06-06",
+                "2027-06-07",
+                "2027-06-08",
+                "2027-06-09",
+                "2027-06-10"
+              ],
+              "cannot_join": []
+            }
+          ]
+        },
+        "without_blocked_travelers": {
+          "staying_home": [
+            "ran"
+          ],
+          "relax_key": "everyone_travels",
+          "blockers": [],
+          "transport_options": {
+            "T1": {
+              "price_pp": 2700,
+              "first_activity_from": "18:15",
+              "last_activity_until": "13:15",
+              "transport": [
+                {
+                  "transport_id": "T-LON-F2",
+                  "date": "2027-06-06",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                },
+                {
+                  "transport_id": "T-LON-R2",
+                  "date": "2027-06-10",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            "T2": {
+              "price_pp": 2800,
+              "first_activity_from": "11:45",
+              "last_activity_until": "13:15",
+              "transport": [
+                {
+                  "transport_id": "T-LON-F1",
+                  "date": "2027-06-06",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                },
+                {
+                  "transport_id": "T-LON-R2",
+                  "date": "2027-06-10",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                }
+              ]
+            }
+          },
+          "lodging_options": {
+            "L1": {
+              "goals": [
+                "cheapest",
+                "cheapest_one_hotel"
+              ],
+              "lodging": [
+                {
+                  "hotel_id": "H-LON-3",
+                  "check_in": "2027-06-06",
+                  "check_out": "2027-06-10",
+                  "rooms": [
+                    {
+                      "room_type": "double",
+                      "traveler_ids": [
+                        "noa",
+                        "dana"
+                      ]
+                    },
+                    {
+                      "room_type": "double",
+                      "traveler_ids": [
+                        "itai",
+                        "yael"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "alone_in_hotel": [],
+              "quiet_wish_met": false
+            },
+            "L2": {
+              "goals": [
+                "cheapest_quiet",
+                "cheapest_quiet_nobody_alone"
+              ],
+              "lodging": [
+                {
+                  "hotel_id": "H-LON-2",
+                  "check_in": "2027-06-06",
+                  "check_out": "2027-06-10",
+                  "rooms": [
+                    {
+                      "room_type": "double",
+                      "traveler_ids": [
+                        "noa",
+                        "itai"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "hotel_id": "H-LON-3",
+                  "check_in": "2027-06-06",
+                  "check_out": "2027-06-10",
+                  "rooms": [
+                    {
+                      "room_type": "double",
+                      "traveler_ids": [
+                        "dana",
+                        "yael"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "alone_in_hotel": [],
+              "quiet_wish_met": true
+            }
+          },
+          "documents": [
+            {
+              "doc_id": "DOC-UK-ETA",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "yael"
+              ]
+            }
+          ],
+          "packages": [
+            {
+              "package_id": "LON-PART-T1-L1",
+              "base_cost": 16660,
+              "by_category": {
+                "transport": 10800,
+                "lodging": 4160,
+                "activities": 0,
+                "documents": 300,
+                "local_transport": 1400
+              },
+              "remaining_group": 1340,
+              "remaining_personal": {},
+              "covers_reserve": false,
+              "per_traveler": {
+                "noa": 4165,
+                "dana": 4165,
+                "itai": 4165,
+                "yael": 4165
+              },
+              "over_budget": []
+            },
+            {
+              "package_id": "LON-PART-T2-L1",
+              "base_cost": 17060,
+              "by_category": {
+                "transport": 11200,
+                "lodging": 4160,
+                "activities": 0,
+                "documents": 300,
+                "local_transport": 1400
+              },
+              "remaining_group": 940,
+              "remaining_personal": {},
+              "covers_reserve": false,
+              "per_traveler": {
+                "noa": 4265,
+                "dana": 4265,
+                "itai": 4265,
+                "yael": 4265
+              },
+              "over_budget": []
+            },
+            {
+              "package_id": "LON-PART-T1-L2",
+              "base_cost": 17580,
+              "by_category": {
+                "transport": 10800,
+                "lodging": 5080,
+                "activities": 0,
+                "documents": 300,
+                "local_transport": 1400
+              },
+              "remaining_group": 420,
+              "remaining_personal": {},
+              "covers_reserve": false,
+              "per_traveler": {
+                "noa": 4625,
+                "dana": 4165,
+                "itai": 4625,
+                "yael": 4165
+              },
+              "over_budget": []
+            },
+            {
+              "package_id": "LON-PART-T2-L2",
+              "base_cost": 17980,
+              "by_category": {
+                "transport": 11200,
+                "lodging": 5080,
+                "activities": 0,
+                "documents": 300,
+                "local_transport": 1400
+              },
+              "remaining_group": 20,
+              "remaining_personal": {},
+              "covers_reserve": false,
+              "per_traveler": {
+                "noa": 4725,
+                "dana": 4265,
+                "itai": 4725,
+                "yael": 4265
+              },
+              "over_budget": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "previous_issues": []
+}

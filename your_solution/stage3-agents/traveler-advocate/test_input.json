@@ -1215,7 +1215,137 @@
         ]
       }
     ],
-    "evenings_alone": []
+    "evenings_alone": [],
+    "empty_daytime": [
+      {
+        "date": "2027-03-15",
+        "traveler_id": "noa",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "name": "ספא ובריכת מים מינרליים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "traveler_id": "dana",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "name": "ספא ובריכת מים מינרליים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-14",
+        "traveler_id": "itai",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          },
+          {
+            "activity_id": "A-ETH-03",
+            "name": "המצפה התת-ימי"
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "name": "שייט שקיעה בים סוף"
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "name": "ספא ובריכת מים מינרליים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "traveler_id": "itai",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          },
+          {
+            "activity_id": "A-ETH-03",
+            "name": "המצפה התת-ימי"
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "name": "ספא ובריכת מים מינרליים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-14",
+        "traveler_id": "ran",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "traveler_id": "ran",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-14",
+        "traveler_id": "yael",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          },
+          {
+            "activity_id": "A-ETH-03",
+            "name": "המצפה התת-ימי"
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "name": "שייט שקיעה בים סוף"
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "name": "ספא ובריכת מים מינרליים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "traveler_id": "yael",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          },
+          {
+            "activity_id": "A-ETH-03",
+            "name": "המצפה התת-ימי"
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "name": "ספא ובריכת מים מינרליים"
+          }
+        ]
+      }
+    ]
   },
   "previous_issues": []
 }

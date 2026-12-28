@@ -1,0 +1,39 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["H-ATH-2", "A-ATH-05", "A-ATH-06"],
+      "send_to": "budget",
+      "issue": "הבקשה של נועה לשקט מתמלאת רק חלקית, כי המלון, מקדש פוסידון בסאוניון והטברנה אינם שקטים, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ATH-2"],
+      "send_to": "budget",
+      "issue": "יעל משלמת על הלינה 1,680 ש\"ח לעומת 1,120 ש\"ח לכל אחד מהאחרים בגלל חדר ליחיד, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ATH-02", "A-ATH-04", "A-ATH-06", "A-ATH-08"],
+      "send_to": "itinerary",
+      "issue": "מוזיאון האקרופוליס, הטברנה, הר ליקבטוס והברים בגזי מופיעים כל אחד ביותר מיום אחד."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה פעילות בכל יום ושתי פעילויות טבע, והשקט חלקי באופן שמוסבר בפשרות." },
+    { "traveler_id": "dana", "summary": "המלון וכל הפעילויות שלה עומדים במגבלת 10 המדרגות, ויש לה פעילות ובן לוויה בכל יום." },
+    { "traveler_id": "itai", "summary": "הארוחות מתאימות לצמחוני, ויש לו שני ערבי בילוי בגזי יחד עם יעל." },
+    { "traveler_id": "ran", "summary": "יש לו פעילות בכל יום, והחריגה מהתקרה האישית מוצגת בפשרות ונמצאת באחריות סוכן התקציב." },
+    { "traveler_id": "yael", "summary": "יש לה פעילות בכל יום, והיא משלמת יותר על חדר ליחיד כפי שמוסבר בפשרות." }
+  ]
+}

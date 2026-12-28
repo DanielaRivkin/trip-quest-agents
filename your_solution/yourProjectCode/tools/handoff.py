@@ -34,6 +34,17 @@ def find_package(scenario, package_id):
     raise KeyError(f"no such package: {package_id}")
 
 
+def released_limits(scenario, package, relaxes):
+    """What an alternative that gives up the budget really gives up: the limits its package breaks before any activity.
+
+    Every other limit still counts. If the package breaks none, it's the group budget that is released.
+    """
+    if "budget" not in relaxes:
+        return {"group": False, "caps": []}
+    caps = [i for i, left in package["remaining_personal"].items() if left < 0]
+    return {"group": package["remaining_group"] < 0 or not caps, "caps": caps}
+
+
 def planner_input(scenario, package_id, round_number=1, current=None, issues=()):
     package = find_package(scenario, package_id)
     going = list(package["per_traveler"])
@@ -72,6 +83,29 @@ def planner_input(scenario, package_id, round_number=1, current=None, issues=())
     }
 
 
+def merge_tradeoffs(rows):
+    """The planner writes one entry for each traveler. Entries of different travelers about the same issue become one."""
+    merged, seen = [], {}
+    for row in rows:
+        who, first = row.get("traveler_id"), seen.get(row["issue"])
+        if who is None or first is None or who in first["traveler_ids"]:
+            entry = {**row, "traveler_ids": [who]} if who else dict(row)
+            merged.append(entry)
+            if who:
+                seen.setdefault(row["issue"], entry)
+            continue
+        first["traveler_ids"].append(who)
+        for key in ("decision", "reason"):
+            if row[key].rstrip(".") not in first[key]:
+                first[key] = row[key] if first[key].rstrip(".") in row[key] else f"{first[key].rstrip('.')}; {row[key]}"
+    for entry in merged:
+        if len(entry.get("traveler_ids", [])) > 1:
+            entry["traveler_id"] = None
+        else:
+            entry.pop("traveler_ids", None)
+    return merged
+
+
 def build_plan(scenario, package_id, proposal, relaxes=(), extra_tradeoffs=()):
     package = find_package(scenario, package_id)
     plan = {
@@ -83,10 +117,10 @@ def build_plan(scenario, package_id, proposal, relaxes=(), extra_tradeoffs=()):
         "lodging": package["lodging"],
         "days": proposal["days"],
         "documents": package["documents"],
-        "tradeoffs": [*extra_tradeoffs, *proposal["tradeoffs"]],
+        "tradeoffs": merge_tradeoffs([*extra_tradeoffs, *proposal["tradeoffs"]]),
     }
     if relaxes:
         plan["relaxes"] = list(relaxes)
-    costs = check(scenario, plan)["costs"]
+    costs = check(scenario, plan, daytime=False)["costs"]
     plan["budget"] = {"total": costs["total"], "by_category": costs["by_category"]}
     return plan

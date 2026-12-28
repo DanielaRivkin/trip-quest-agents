@@ -1,0 +1,1050 @@
+{
+  "scenario_id": "s7",
+  "round": 1,
+  "trip": {
+    "start_date": "2027-06-06",
+    "end_date": "2027-06-10",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+  },
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2031-06-01",
+      "max_steps": 10,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 1900,
+      "wishes": [],
+      "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": ""
+    }
+  ],
+  "plan": {
+    "scenario_id": "s7",
+    "status": "feasible",
+    "destination": "ATH",
+    "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+    ],
+    "transport": [
+      {
+        "transport_id": "T-ATH-F1",
+        "date": "2027-06-06",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "transport_id": "T-ATH-R2",
+        "date": "2027-06-10",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ],
+    "lodging": [
+      {
+        "hotel_id": "H-ATH-2",
+        "check_in": "2027-06-06",
+        "check_out": "2027-06-10",
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          },
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "yael"
+            ]
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-06-06",
+        "items": [
+          {
+            "activity_id": "A-ATH-02",
+            "start": "10:30",
+            "end": "12:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "start": "13:00",
+            "end": "14:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-08",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-06-07",
+        "items": [
+          {
+            "activity_id": "A-ATH-03",
+            "start": "10:30",
+            "end": "13:00",
+            "traveler_ids": [
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-09",
+            "start": "10:30",
+            "end": "12:30",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-06-08",
+        "items": [
+          {
+            "activity_id": "A-ATH-05",
+            "start": "10:00",
+            "end": "15:00",
+            "traveler_ids": [
+              "noa",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-04",
+            "start": "11:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "dana",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "start": "18:00",
+            "end": "19:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-08",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-06-09",
+        "items": [
+          {
+            "activity_id": "A-ATH-01",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-04",
+            "start": "10:30",
+            "end": "12:30",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-06-10",
+        "items": [
+          {
+            "activity_id": "A-ATH-02",
+            "start": "10:30",
+            "end": "12:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "tradeoffs": [
+      {
+        "issue": "אין תוכנית שעומדת בכל האילוצים",
+        "decision": "חלופה: הגדלת התקרה האישית של רן, אתונה",
+        "reason": "כל החמישה נוסעים, כולם באותו מלון ואף אחד לא במלון נפרד לבדו. זה מחייב להעלות את התקרה האישית של רן: עלות הלינה והנסיעה שלו היא 2595, חריגה של 695 מהתקרה של 1900, עוד לפני פעילויות. התקציב שנותר לקבוצה נמוך מאמת המידה לתוכנית פעילויות סבירה, ולכן ייתכן שהתוכנית תהיה מצומצמת. המלון אינו שקט."
+      },
+      {
+        "issue": "לרן חסרים 1,505 ש\"ח מעל התקרה האישית",
+        "decision": "החלק של רן הוא 3,405 ש\"ח, והתקרה היא 1,900 ש\"ח",
+        "reason": "הנסיעה והלינה לבדן עולות לרן 2,595 ש\"ח. התוכנית תקפה רק אם מישהו משלים את ההפרש"
+      },
+      {
+        "issue": "התרחיש לא אומר מי מעדיף לחלוק חדר עם מי",
+        "decision": "נועה ודנה בחדר זוגי; איתי ורן בחדר זוגי; יעל בחדר ליחיד",
+        "reason": "החדרים חולקו לפי הסדר ברשימת המטיילים. החלפה בין החדרים הזוגיים באותו מלון לא משנה את המחיר"
+      },
+      {
+        "issue": "הלינה לא עולה אותו דבר לכולם",
+        "decision": "נועה 1,120 ש\"ח, דנה 1,120 ש\"ח, איתי 1,120 ש\"ח, רן 1,120 ש\"ח, יעל 1,680 ש\"ח",
+        "reason": "יעל בחדר ליחיד, כי מספר האנשים במלון לא זוגי"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "המלון אינו שקט, למרות שנועה ביקשה שקט.",
+        "decision": "המלון נשאר כפי שנקבע. רוב הפעילויות של נועה בימים הן במקומות שקטים.",
+        "reason": "המלון הוא חלק מהחבילה ולא משתנה בתכנון הפעילויות."
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "מקדש פוסידון בסאוניון והטברנה אינם שקטים.",
+        "decision": "נועה מצטרפת לסאוניון ולשתי הארוחות המשותפות.",
+        "reason": "סאוניון ממלא את הבקשה לטבע, והארוחות הן הזמן המשותף של כל הקבוצה."
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "פעילות טבע יש לנועה רק ב-8 וב-9 ביוני.",
+        "decision": "בשאר הימים נועה במוזיאון האקרופוליס ובחמאם, שהם מקומות שקטים.",
+        "reason": "יש רק שתי פעילויות טבע ביעד, והתקציב והמגוון לא מאפשרים לחזור עליהן בכל יום."
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "חיי לילה יש רק בשני ערבים, ב-6 וב-8 ביוני.",
+        "decision": "איתי יוצא לברים בגזי בשני ערבים, יחד עם יעל. אין יציאה ב-7 וב-9 ביוני.",
+        "reason": "התקציב שנותר לקבוצה לא מספיק לעוד ערב יחד עם שאר התוכנית. ב-10 ביוני הפעילויות מסתיימות לפני שעות הפתיחה של הברים."
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "הברים בגזי חוזרים פעמיים.",
+        "decision": "החזרה נשארת.",
+        "reason": "זו אפשרות חיי הלילה היחידה ביעד."
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "גריל \"סוולקי\" לא נכלל בתוכנית לאף אחד.",
+        "decision": "הארוחות המשותפות מתקיימות בטברנה, ולא פוצלה ארוחה כדי לשלב את הגריל.",
+        "reason": "איתי צמחוני ולא יכול להצטרף לגריל, וארוחה נועדה להיות זמן משותף של כולם."
+      },
+      {
+        "traveler_id": "yael",
+        "issue": "הטברנה \"פלאקה\" חוזרת פעמיים, וארוחת הגג לא נכללת.",
+        "decision": "שתי הארוחות המשותפות הן בטברנה.",
+        "reason": "ארוחת הגג יקרה יותר, ועם שאר התוכנית היא הייתה חורגת מהתקציב שנותר לקבוצה."
+      },
+      {
+        "traveler_id": "ran",
+        "issue": "אין ארוחה משותפת ב-7, ב-9 וב-10 ביוני.",
+        "decision": "תוכננו שתי ארוחות משותפות, ב-6 וב-8 ביוני. ארוחת הבוקר כלולה במלון.",
+        "reason": "התקציב שנותר לקבוצה לא מספיק לארוחה משותפת בכל יום לצד הפעילויות."
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "דנה לא משתתפת בסיור בפלאקה, בסאוניון ובאקרופוליס.",
+        "decision": "באותן שעות דנה בחמאם או בהר ליקבטוס, תמיד עם לפחות אדם נוסף מהקבוצה.",
+        "reason": "הפעילויות האלה כוללות יותר מ-10 מדרגות, והאחרים לא צריכים לוותר עליהן."
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "הר ליקבטוס ומוזיאון האקרופוליס חוזרים אצל דנה.",
+        "decision": "דנה עולה להר ליקבטוס ב-8 וב-9 ביוני, ומבקרת במוזיאון ב-6 וב-10 ביוני.",
+        "reason": "מעט פעילויות מתאימות למגבלת המדרגות, וביום האחרון המוזיאון מאפשר לכל החמישה להיות יחד."
+      },
+      {
+        "traveler_id": "yael",
+        "issue": "הר ליקבטוס מופיע בשני ימים ומוזיאון האקרופוליס מופיע פעמיים.",
+        "decision": "יעל בהר ליקבטוס פעם אחת, עם דנה, ובמוזיאון פעמיים עם כל הקבוצה.",
+        "reason": "הביקור השני במוזיאון שומר על יום אחרון משותף. חמאם לכל החמישה היה יקר מדי לתקציב שנותר."
+      }
+    ],
+    "relaxes": [
+      "budget"
+    ],
+    "budget": {
+      "total": 17865,
+      "by_category": {
+        "transport": 6750,
+        "lodging": 6160,
+        "activities": 4330,
+        "documents": 0,
+        "local_transport": 625
+      }
+    }
+  },
+  "script_result": {
+    "hard_violations": [],
+    "costs": {
+      "total": 17865,
+      "by_category": {
+        "transport": 6750,
+        "lodging": 6160,
+        "activities": 4330,
+        "documents": 0,
+        "local_transport": 625
+      },
+      "per_traveler": {
+        "noa": 3455,
+        "dana": 3345,
+        "itai": 3605,
+        "ran": 3405,
+        "yael": 4055
+      }
+    },
+    "remaining": {
+      "group": 135,
+      "personal": {
+        "ran": null
+      }
+    },
+    "hotels": {
+      "noa": [
+        {
+          "hotel_id": "H-ATH-2",
+          "quiet": false,
+          "steps": 3,
+          "room_type": "double",
+          "with": [
+            "dana"
+          ]
+        }
+      ],
+      "dana": [
+        {
+          "hotel_id": "H-ATH-2",
+          "quiet": false,
+          "steps": 3,
+          "room_type": "double",
+          "with": [
+            "noa"
+          ]
+        }
+      ],
+      "itai": [
+        {
+          "hotel_id": "H-ATH-2",
+          "quiet": false,
+          "steps": 3,
+          "room_type": "double",
+          "with": [
+            "ran"
+          ]
+        }
+      ],
+      "ran": [
+        {
+          "hotel_id": "H-ATH-2",
+          "quiet": false,
+          "steps": 3,
+          "room_type": "double",
+          "with": [
+            "itai"
+          ]
+        }
+      ],
+      "yael": [
+        {
+          "hotel_id": "H-ATH-2",
+          "quiet": false,
+          "steps": 3,
+          "room_type": "single",
+          "with": []
+        }
+      ]
+    },
+    "schedule": {
+      "noa": {
+        "2027-06-06": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-07": [
+          {
+            "activity_id": "A-ATH-09",
+            "name": "חמאם היסטורי וספא",
+            "category": "relax",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "dana"
+            ]
+          }
+        ],
+        "2027-06-08": [
+          {
+            "activity_id": "A-ATH-05",
+            "name": "מקדש פוסידון בסאוניון",
+            "category": "nature",
+            "quiet": false,
+            "start": "10:00",
+            "end": "15:00",
+            "with": [
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "18:00",
+            "end": "19:30",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-09": [
+          {
+            "activity_id": "A-ATH-04",
+            "name": "הר ליקבטוס (רכבל)",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "dana"
+            ]
+          }
+        ],
+        "2027-06-10": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "dana": {
+        "2027-06-06": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-07": [
+          {
+            "activity_id": "A-ATH-09",
+            "name": "חמאם היסטורי וספא",
+            "category": "relax",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa"
+            ]
+          }
+        ],
+        "2027-06-08": [
+          {
+            "activity_id": "A-ATH-04",
+            "name": "הר ליקבטוס (רכבל)",
+            "category": "nature",
+            "quiet": true,
+            "start": "11:00",
+            "end": "13:00",
+            "with": [
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "18:00",
+            "end": "19:30",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-09": [
+          {
+            "activity_id": "A-ATH-04",
+            "name": "הר ליקבטוס (רכבל)",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa"
+            ]
+          }
+        ],
+        "2027-06-10": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "itai": {
+        "2027-06-06": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-08",
+            "name": "ברים בגזי",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-07": [
+          {
+            "activity_id": "A-ATH-03",
+            "name": "סיור רגלי בפלאקה ובמונסטיראקי",
+            "category": "culture",
+            "quiet": false,
+            "start": "10:30",
+            "end": "13:00",
+            "with": [
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-08": [
+          {
+            "activity_id": "A-ATH-05",
+            "name": "מקדש פוסידון בסאוניון",
+            "category": "nature",
+            "quiet": false,
+            "start": "10:00",
+            "end": "15:00",
+            "with": [
+              "noa",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "18:00",
+            "end": "19:30",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-08",
+            "name": "ברים בגזי",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-09": [
+          {
+            "activity_id": "A-ATH-01",
+            "name": "האקרופוליס",
+            "category": "culture",
+            "quiet": false,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-10": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "ran": {
+        "2027-06-06": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-07": [
+          {
+            "activity_id": "A-ATH-03",
+            "name": "סיור רגלי בפלאקה ובמונסטיראקי",
+            "category": "culture",
+            "quiet": false,
+            "start": "10:30",
+            "end": "13:00",
+            "with": [
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-08": [
+          {
+            "activity_id": "A-ATH-05",
+            "name": "מקדש פוסידון בסאוניון",
+            "category": "nature",
+            "quiet": false,
+            "start": "10:00",
+            "end": "15:00",
+            "with": [
+              "noa",
+              "itai"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "18:00",
+            "end": "19:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-09": [
+          {
+            "activity_id": "A-ATH-01",
+            "name": "האקרופוליס",
+            "category": "culture",
+            "quiet": false,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-06-10": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "yael": {
+        "2027-06-06": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-08",
+            "name": "ברים בגזי",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "itai"
+            ]
+          }
+        ],
+        "2027-06-07": [
+          {
+            "activity_id": "A-ATH-03",
+            "name": "סיור רגלי בפלאקה ובמונסטיראקי",
+            "category": "culture",
+            "quiet": false,
+            "start": "10:30",
+            "end": "13:00",
+            "with": [
+              "itai",
+              "ran"
+            ]
+          }
+        ],
+        "2027-06-08": [
+          {
+            "activity_id": "A-ATH-04",
+            "name": "הר ליקבטוס (רכבל)",
+            "category": "nature",
+            "quiet": true,
+            "start": "11:00",
+            "end": "13:00",
+            "with": [
+              "dana"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-06",
+            "name": "טברנה \"פלאקה\"",
+            "category": "food",
+            "quiet": false,
+            "start": "18:00",
+            "end": "19:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ATH-08",
+            "name": "ברים בגזי",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "itai"
+            ]
+          }
+        ],
+        "2027-06-09": [
+          {
+            "activity_id": "A-ATH-01",
+            "name": "האקרופוליס",
+            "category": "culture",
+            "quiet": false,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "itai",
+              "ran"
+            ]
+          }
+        ],
+        "2027-06-10": [
+          {
+            "activity_id": "A-ATH-02",
+            "name": "מוזיאון האקרופוליס",
+            "category": "culture",
+            "quiet": true,
+            "start": "10:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          }
+        ]
+      }
+    },
+    "repeats": {
+      "A-ATH-02": [
+        "2027-06-06",
+        "2027-06-10"
+      ],
+      "A-ATH-06": [
+        "2027-06-06",
+        "2027-06-08"
+      ],
+      "A-ATH-08": [
+        "2027-06-06",
+        "2027-06-08"
+      ],
+      "A-ATH-04": [
+        "2027-06-08",
+        "2027-06-09"
+      ]
+    },
+    "alone": [],
+    "evenings_alone": [],
+    "empty_daytime": [],
+    "released_limits": [
+      "the personal cap of ran"
+    ]
+  },
+  "previous_issues": []
+}

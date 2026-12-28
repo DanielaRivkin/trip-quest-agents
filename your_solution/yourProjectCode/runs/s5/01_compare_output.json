@@ -1,0 +1,48 @@
+{
+  "status": "recommended",
+  "comparison": [
+    {
+      "destination": "ETH",
+      "possible": false,
+      "package_id": "ETH-T3-L4",
+      "base_cost": 12400,
+      "remaining_group": 14600,
+      "remaining_personal": { "ran": 3640 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": ["dana: תרבות"],
+      "activities_for_everyone": 7,
+      "summary": "אילת חסומה כי בתרחיש הזה היעד חייב להיות בחוץ לארץ. היא משאירה הרבה כסף ויש בה מלון שקט, אבל פעילות התרבות היחידה ברשימה לא מתאימה לדנה."
+    },
+    {
+      "destination": "ATH",
+      "possible": false,
+      "package_id": "ATH-T2-L2",
+      "base_cost": 13535,
+      "remaining_group": 13465,
+      "remaining_personal": { "ran": 3405 },
+      "wishes_met": ["noa: טבע", "dana: תרבות", "itai: חיי לילה"],
+      "wishes_not_met": ["noa: שקט"],
+      "activities_for_everyone": 6,
+      "summary": "אתונה חסומה כי הדרכון של דנה תקף עד 2027-07-30, ונדרש תוקף עד 2027-08-13 לפחות. היא זולה בהרבה מלונדון, אבל אין בה אפשרות למלון שקט."
+    },
+    {
+      "destination": "LON",
+      "possible": true,
+      "package_id": "LON-T2-L1",
+      "base_cost": 21805,
+      "remaining_group": 5195,
+      "remaining_personal": { "ran": 1735 },
+      "wishes_met": ["noa: טבע", "dana: תרבות", "itai: חיי לילה"],
+      "wishes_not_met": ["noa: שקט"],
+      "activities_for_everyone": 7,
+      "summary": "היעד האפשרי היחיד, עם פעילויות טבע, תרבות וחיי לילה. החיסרון: הוא יקר בהרבה מהאחרים והמלון בחבילה הזו אינו שקט."
+    }
+  ],
+  "recommendation": {
+    "destination": "LON",
+    "package_id": "LON-T2-L1",
+    "reason": "לונדון היא היעד היחיד שאינו חסום: אילת נפסלת כי הטיול חייב להיות בחוץ לארץ, ואתונה נפסלת בגלל תוקף הדרכון של דנה. בלונדון רק LON-T2-L1 ו-LON-T1-L1 משאירות מספיק לתוכנית פעילויות סבירה (4940 לקבוצה). בשתיהן כולם באותו מלון ואף אחד לא נמצא לבדו במלון נפרד, ויעל בחדר ליחיד. LON-T2-L1 נבחרה כי היא נותנת יותר זמן ביעד: אפשר להתחיל פעילות ביום הראשון מ-11:45 ולא מ-18:15. היא עולה 21805 לעומת 21305 ומשאירה 5195 לקבוצה ו-1735 לרן. המשאלה של נועה לשקט לא מתקיימת במלון: החבילות עם מלון שקט (L2, L3) לא משאירות מספיק לפעילויות."
+  },
+  "alternatives": [],
+  "issue_responses": []
+}

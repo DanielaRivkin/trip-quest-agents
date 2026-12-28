@@ -1,0 +1,75 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["H-LON-3"],
+      "send_to": "budget",
+      "issue": "המשאלה של נועה לשקט לא מתקיימת במלון, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-LON-05"],
+      "send_to": "itinerary",
+      "issue": "המשאלה של נועה לשקט לא מתקיימת בארוחות הערב במסעדה ההודית, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-LON-05"],
+      "send_to": "itinerary",
+      "issue": "כל הקבוצה אוכלת באותה מסעדה הודית בארבעה ערבים, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["itai", "yael"],
+      "date": null,
+      "item_ids": ["A-LON-08"],
+      "send_to": "itinerary",
+      "issue": "בר הקוקטיילים חוזר שלוש פעמים לאיתי ופעמיים ליעל."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-LON-04"],
+      "send_to": "itinerary",
+      "issue": "הייד פארק חוזר שלוש פעמים לנועה ופעמיים לרן וליעל."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["dana", "itai", "yael"],
+      "date": "2027-05-13",
+      "item_ids": ["A-LON-01"],
+      "send_to": "itinerary",
+      "issue": "דנה, איתי ויעל חוזרים ב-13 במאי למוזיאון הבריטי שבו כבר ביקרו ב-11 במאי."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-LON-3"],
+      "send_to": "itinerary",
+      "issue": "יעל משלמת על הלינה 1,520 ש\"ח לעומת 1,040 ש\"ח לכל אחד מהאחרים בגלל חדר ליחיד, והדבר מוסבר בפשרות."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה טבע בארבעה ימים ופעילות בכל יום, והפגיעה בשקט במלון ובארוחות מוסברת." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון בתוך מגבלת המדרגות, והמשאלה לתרבות מתקיימת." },
+    { "traveler_id": "itai", "summary": "כל הארוחות צמחוניות ויש לו ארבעה ערבי בילוי, תמיד עם מלווה." },
+    { "traveler_id": "ran", "summary": "התוכנית בתוך התקציב האישי שלו, עם יתרה של 910 ש\"ח ופעילות בכל יום." },
+    { "traveler_id": "yael", "summary": "כל הארוחות צמחוניות ואין ימים ריקים, והתוספת על החדר ליחיד מוסברת." }
+  ]
+}

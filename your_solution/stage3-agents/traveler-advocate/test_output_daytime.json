@@ -1,0 +1,66 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "thin_day",
+      "must_fix": true,
+      "traveler_ids": ["dana"],
+      "date": "2027-04-18",
+      "item_ids": ["A-ETH-08"],
+      "send_to": "itinerary",
+      "issue": "ב-18.4 לדנה אין שום פעילות ביום לפני 19:00 מלבד ארוחה, אף שהספא (A-ETH-08) פתוח, מתאים לה ונכנס בזמן ובתקציב שנותרו."
+    },
+    {
+      "type": "thin_day",
+      "must_fix": true,
+      "traveler_ids": ["itai", "ran"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-03", "A-ETH-04", "A-ETH-08"],
+      "send_to": "itinerary",
+      "issue": "לאיתי ולרן אין פעילות ביום מלבד ארוחות ב-15.4, ב-17.4 וב-18.4, אף שיכלו לצאת ב-15.4 וב-18.4 לשנורקלינג, למצפה התת-ימי, לשייט או לספא, וב-17.4 לשנורקלינג."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["dana"],
+      "date": "2027-04-17",
+      "item_ids": [],
+      "send_to": "itinerary",
+      "issue": "ב-17.4 לדנה אין פעילות ביום, אך אין פעילות פתוחה שמתאימה לה והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-06", "A-ETH-02"],
+      "send_to": "itinerary",
+      "issue": "משאלת השקט לא מתקיימת במלואה בגלל המסעדה \"הפרדס\" (לשתיהן) וטיול הג'יפים (לנועה), והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-08", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "פעילויות ומסעדה חוזרות בכמה ימים, ובמיוחד השנורקלינג שמופיע בכל חמשת ימי הטיול."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["dana", "noa", "yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1", "H-ETH-3"],
+      "send_to": "itinerary",
+      "issue": "על הלינה דנה משלמת 2,400 ש\"ח ונועה ויעל 1,800 ש\"ח כל אחת, לעומת 760 ש\"ח לאיתי ולרן, והדבר מוסבר בפשרות."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "טבע מתקיים והמלון שקט, אבל המסעדה וטיול הג'יפים אינם שקטים (מוסבר), והשנורקלינג חוזר." },
+    { "traveler_id": "dana", "summary": "מגבלת המדרגות נשמרת, אבל ב-18.4 יש לה יום ריק שאפשר למלא." },
+    { "traveler_id": "itai", "summary": "צמחונות, תקציב וחיי לילה נשמרים, אבל שלושה ימים ריקים במשך היום." },
+    { "traveler_id": "ran", "summary": "משאלת חיי הלילה מתקיימת, אבל שלושה ימים ריקים במשך היום." },
+    { "traveler_id": "yael", "summary": "בתוך התקציב ובמלון שקט, עם שנורקלינג בכל יום ומסעדה לא שקטה (מוסבר)." }
+  ]
+}

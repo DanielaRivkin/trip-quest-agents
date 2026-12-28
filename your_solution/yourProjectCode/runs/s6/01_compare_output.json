@@ -1,0 +1,48 @@
+{
+  "status": "recommended",
+  "comparison": [
+    {
+      "destination": "ETH",
+      "possible": true,
+      "package_id": "ETH-T3-L4",
+      "base_cost": 10320,
+      "remaining_group": 6180,
+      "remaining_personal": { "itai": 1980, "yael": 1240 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה", "ran: חיי לילה", "yael: שקט"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 5,
+      "summary": "היתרון: אפשר לענות על כל המשאלות, והיתרה מכסה את הרזרבה לפעילויות. החיסרון: הקבוצה מתפצלת לשני מלונות."
+    },
+    {
+      "destination": "ATH",
+      "possible": true,
+      "package_id": "ATH-T2-L2",
+      "base_cost": 13535,
+      "remaining_group": 2965,
+      "remaining_personal": { "itai": 705, "yael": 1005 },
+      "wishes_met": ["noa: טבע", "itai: חיי לילה", "ran: חיי לילה"],
+      "wishes_not_met": ["noa: שקט", "yael: שקט"],
+      "activities_for_everyone": 4,
+      "summary": "כולם באותו מלון, אבל המלון אינו שקט (יש ביעד פעילויות שקטות), ואף חבילה באתונה לא משאירה מספיק לרזרבה לפעילויות."
+    },
+    {
+      "destination": "LON",
+      "possible": false,
+      "package_id": "LON-T1-L1",
+      "base_cost": 22585,
+      "remaining_group": -6085,
+      "remaining_personal": { "itai": -865, "yael": -565 },
+      "wishes_met": ["noa: טבע", "itai: חיי לילה", "ran: חיי לילה"],
+      "wishes_not_met": ["noa: שקט", "yael: שקט"],
+      "activities_for_everyone": 6,
+      "summary": "נפסלה בגלל התקציב: כל החבילות חורגות מהתקציב הקבוצתי, וגם החבילה הזולה ביותר חורגת מהתקרות האישיות של איתי ושל יעל."
+    }
+  ],
+  "recommendation": {
+    "destination": "ETH",
+    "package_id": "ETH-T3-L4",
+    "reason": "אילת עדיפה על אתונה: אפשר לענות בה על כל המשאלות, יש בה יותר פעילויות שמתאימות לכולם (5 לעומת 4) ונשאר בה יותר כסף. לונדון חורגת מהתקציב. בתוך אילת החבילה הזו כוללת מלון שקט לנועה וליעל, אף אחד לא נמצא לבד במלון נפרד, והיא נותנת את הזמן הארוך ביותר ביעד (פעילות ראשונה מ-08:55 ואחרונה עד 16:00). היא יקרה יותר מאותו לינה עם T1 או T2, וההפרש קונה זמן ביעד. הקבוצה מחולקת לשני מלונות, כי החבילות עם מלון שקט אחד לכולם לא משאירות מספיק לרזרבה לפעילויות."
+  },
+  "alternatives": [],
+  "issue_responses": []
+}

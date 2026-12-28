@@ -16,6 +16,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import desk as d  # noqa: E402
+from handoff import merge_tradeoffs  # noqa: E402
 
 SAVED_RUNS, SAVED_OUTPUTS = d.RUNS, d.OUTPUTS
 APPROVE = {"verdict": "approve", "issues": []}
@@ -39,9 +40,10 @@ class DeskTest(unittest.TestCase):
         d.RUNS, d.OUTPUTS = SAVED_RUNS, SAVED_OUTPUTS
         self.temp.cleanup()
 
-    def run_desk(self, sid, answer):
+    def run_desk(self, sid, answer, scenario=None):
         """Runs a scenario to the end. answer(item, input) plays all the agents."""
         desk = d.Desk(sid)
+        desk.scenario, desk.outputs = scenario or desk.scenario, d.OUTPUTS
         desk.start()
         for _ in range(40):
             if desk.state["done"]:
@@ -71,11 +73,12 @@ class DeskTest(unittest.TestCase):
 
     def test_saved_results_come_from_the_saved_answers(self):
         """The recorded answers of each run lead to exactly the plan and the trace that were submitted."""
-        for sid in ("s1", "s2", "s3", "s4"):
+        for sid in ("s1", "s2", "s3", "s4", "s5", "s6", "s7"):
             with self.subTest(sid):
+                folder = SAVED_OUTPUTS if sid < "s5" else d.NEW
                 plan, trace = self.run_desk(sid, lambda item, given: saved(sid, item["output"]))
-                self.assertEqual(plan, d.v.load(SAVED_OUTPUTS / f"trip_plan_{sid}.json"))
-                self.assertEqual(trace, d.v.load(SAVED_OUTPUTS / f"trace_{sid}.json"))
+                self.assertEqual(plan, d.v.load(folder / f"trip_plan_{sid}.json"))
+                self.assertEqual(trace, d.v.load(folder / f"trace_{sid}.json"))
 
     def test_disagreement_after_3_rounds_goes_to_noa(self):
         """The plan breaks no rule but the advocate never agrees: the plan goes out with the problem written in it."""
@@ -189,6 +192,105 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(evenings("dana", "itai", "ran", "yael"),
                          [{"date": day, "traveler_id": "noa", "could_stay": ["dana", "ran", "yael"]}])
         self.assertEqual(evenings("itai", "ran", "yael"), [])
+
+    def low_cap(self, cap=1900, budget=18000):
+        """Only abroad, every passport is valid, and Ran's personal cap is lower than every package."""
+        scenario = copy.deepcopy(d.Desk("s1").scenario)
+        scenario.update(group_budget_ils=budget, abroad_only=True, destinations_allowed=["ATH", "LON"])
+        for t in scenario["travelers"]:
+            t["passport_expires"] = "2031-06-01"
+            t["personal_budget_ils"] = cap if t["id"] == "ran" else None
+        return scenario
+
+    def test_cap_that_no_package_fits_still_gives_alternatives(self):
+        """Ran can't pay for any package: Noa gets alternatives that say how much is missing, and one without Ran."""
+        scenario = self.low_cap()
+        athens = d.compare(scenario)["destinations"]["ATH"]
+        self.assertFalse(athens["possible"])
+        self.assertEqual(athens["without_blocked_travelers"]["staying_home"], ["ran"])
+        cheapest, without_ran = (x["packages"][0]["package_id"] for x in (athens, athens["without_blocked_travelers"]))
+        options = [{"relaxes": ["budget"], "destination": "ATH", "package_id": cheapest, "explanation": "עם רן"},
+                   {"relaxes": ["everyone_travels"], "destination": "ATH", "package_id": without_ran, "explanation": "בלי רן"}]
+        reviewed = []
+
+        def answer(item, given):
+            if item["kind"] == "compare":
+                rows = [{"destination": x, "possible": False, "package_id": cheapest, "base_cost": 0} for x in ("ATH", "LON")]
+                return {"status": "no_option", "comparison": rows, "recommendation": None, "alternatives": options}
+            if item["kind"] == "choose":
+                return {"package_ids": [cheapest, without_ran]}
+            if item["kind"] == "question":
+                return {"question_for_human": "מה עדיף?", "violated_constraints": ["התקרה של רן"]}
+            if item["kind"] == "planner":
+                self.assertTrue(all(left > 0 for left in given["money_left"]["personal"].values()))
+                return {"days": [{"date": x["date"], "items": []} for x in given["dates"]], "tradeoffs": [], "issue_responses": []}
+            if item["kind"] == "money":
+                reviewed.append(given["script_result"])
+            return APPROVE
+
+        plan, trace = self.run_desk("s1", answer, scenario)
+        self.assertEqual(plan["status"], "infeasible")
+        with_ran, home = plan["alternatives"]
+        self.assertEqual((with_ran["relaxes"], home["relaxes"]), (["budget"], ["everyone_travels"]))
+        self.assertNotIn("ran", home["traveler_ids"])
+        cost = reviewed[0]["costs"]["per_traveler"]["ran"]
+        self.assertIn(f"לרן חסרים {d.shekels(cost - 1900)} מעל התקרה האישית", [t["issue"] for t in with_ran["tradeoffs"]])
+        self.assertEqual([r["hard_violations"] for r in reviewed], [[], []])
+        self.assertIsNone(reviewed[0]["remaining"]["personal"]["ran"])
+        self.assertNotIn("veto", [e["action"] for e in trace])
+
+    def test_only_the_released_limit_is_released(self):
+        """An alternative gives up exactly the limits its package breaks. Every other money limit still counts."""
+        plan = d.v.load(SAVED_OUTPUTS / "trip_plan_s2.json")
+        plan["relaxes"] = ["budget"]
+        scenario = copy.deepcopy(d.Desk("s2").scenario)
+        scenario["group_budget_ils"] = 1000
+        for t in scenario["travelers"]:
+            t["personal_budget_ils"] = 100 if t["id"] in ("ran", "dana") else None
+
+        def broken(group, caps):
+            fails = d.check(scenario, plan, {"group": group, "caps": caps})["hard_violations"]
+            return [f for f in fails if f.startswith("budget:")]
+
+        self.assertEqual(broken(True, ["ran", "dana"]), [])
+        self.assertEqual([("רן" in f, "דנה" in f) for f in broken(True, ["ran"])], [(False, True)])
+        self.assertEqual(len(broken(False, ["ran", "dana"])), 1)
+        self.assertEqual(len(broken(False, [])), 3)
+
+    def test_empty_daytime(self):
+        """A day with only a bar in the evening is found. What could fill it depends on hours, steps, quiet and money."""
+        scenario = copy.deepcopy(d.Desk("s2").scenario)
+        plan = {**d.v.load(SAVED_OUTPUTS / "trip_plan_s2.json"), "tradeoffs": []}
+        date, everyone = plan["days"][1]["date"], [t["id"] for t in scenario["travelers"]]
+        bar = {"activity_id": "A-ETH-07", "start": "20:30", "end": "23:30", "traveler_ids": everyone}
+        plan["days"] = [{"date": x["date"], "items": [bar] if x["date"] == date else []} for x in plan["days"]]
+
+        def could_do(budget):
+            scenario["group_budget_ils"] = budget
+            found = d.check(scenario, plan)["empty_daytime"]
+            return {x["traveler_id"]: {a["activity_id"] for a in x["could_do"]} for x in found if x["date"] == date}
+
+        rich = could_do(100000)
+        self.assertEqual(set(rich), set(everyone))
+        acts = {i: [d.WORLD.acts[a] for a in found] for i, found in rich.items()}
+        self.assertTrue(all(acts.values()))
+        self.assertTrue(all(a["steps"] <= 10 for a in acts["dana"]))
+        self.assertTrue(any(a["steps"] > 10 for a in acts["ran"]))
+        self.assertTrue(all(a["quiet"] for a in acts["noa"]))
+        self.assertFalse(any(a["category"] == "food" for found in acts.values() for a in found))
+        total = d.check(scenario, plan)["costs"]["total"]
+        self.assertTrue(all(d.WORLD.acts[a]["price_pp"] == 0 for found in could_do(total).values() for a in found))
+
+    def test_same_tradeoff_of_two_travelers_is_written_once(self):
+        def row(who, issue, reason):
+            return {"traveler_id": who, "issue": issue, "decision": "החלטה", "reason": reason}
+
+        rows = [row("itai", "אין חיי לילה", "יום אחרון"), row("ran", "אין חיי לילה", "יום אחרון."), row("ran", "אחר", "סיבה")]
+        merged = merge_tradeoffs(rows)
+        self.assertEqual([(t.get("traveler_ids"), t["traveler_id"], t["reason"]) for t in merged],
+                         [(["itai", "ran"], None, "יום אחרון"), (None, "ran", "סיבה")])
+        self.assertEqual(rows[0], row("itai", "אין חיי לילה", "יום אחרון"))
+        self.assertEqual(merge_tradeoffs(rows[1:]), rows[1:])
 
     def test_invented_activity_is_rejected(self):
         """An activity that isn't in the data never enters a plan. After 3 tries the run stops with an error."""

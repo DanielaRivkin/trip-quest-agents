@@ -1,0 +1,482 @@
+{
+  "scenario_id": "s7",
+  "round": 1,
+  "alternative": {
+    "relaxes": "הגדלת התקרה האישית של רן",
+    "explanation": "כל החמישה נוסעים עם החריגה הקטנה ביותר של רן: עלות של 2025, כלומר 125 מעל התקרה של 1900, עוד לפני פעילויות. הוויתור: דנה לנה לבדה במלון נפרד, טיסת החזרה משאירה פחות זמן ביעד, והמלונות אינם שקטים."
+  },
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2031-06-01",
+      "max_steps": 10,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 1900,
+      "wishes": [],
+      "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2031-06-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": ""
+    }
+  ],
+  "dates": [
+    {
+      "date": "2027-06-06",
+      "weekday": "sun"
+    },
+    {
+      "date": "2027-06-07",
+      "weekday": "mon"
+    },
+    {
+      "date": "2027-06-08",
+      "weekday": "tue"
+    },
+    {
+      "date": "2027-06-09",
+      "weekday": "wed"
+    },
+    {
+      "date": "2027-06-10",
+      "weekday": "thu"
+    }
+  ],
+  "package": {
+    "package_id": "ATH-T1-L1",
+    "destination": "ATH",
+    "hotels": [
+      {
+        "hotel_id": "H-ATH-2",
+        "quiet": false,
+        "rooms": [
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "dana"
+            ]
+          }
+        ]
+      },
+      {
+        "hotel_id": "H-ATH-3",
+        "quiet": false,
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "noa",
+              "itai"
+            ]
+          },
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      }
+    ],
+    "first_activity_from": "10:15",
+    "last_activity_until": "06:30"
+  },
+  "money_left": {
+    "group": 6795,
+    "personal": {
+      "ran": 1270
+    }
+  },
+  "activities": [
+    {
+      "activity_id": "A-ATH-01",
+      "name": "האקרופוליס",
+      "category": "culture",
+      "quiet": false,
+      "price_pp": 150,
+      "duration_min": 180,
+      "steps": 220,
+      "cannot_join": [
+        "dana"
+      ],
+      "starts_only_at": null,
+      "notes": "טיפוס על מדרגות אבן",
+      "open_hours": {
+        "2027-06-06": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-06-07": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-06-08": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-06-09": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-06-10": [
+          "08:30",
+          "17:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-02",
+      "name": "מוזיאון האקרופוליס",
+      "category": "culture",
+      "quiet": true,
+      "price_pp": 85,
+      "duration_min": 120,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "סגור בימי שני",
+      "open_hours": {
+        "2027-06-06": [
+          "09:00",
+          "17:00"
+        ],
+        "2027-06-08": [
+          "09:00",
+          "17:00"
+        ],
+        "2027-06-09": [
+          "09:00",
+          "17:00"
+        ],
+        "2027-06-10": [
+          "09:00",
+          "17:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-03",
+      "name": "סיור רגלי בפלאקה ובמונסטיראקי",
+      "category": "culture",
+      "quiet": false,
+      "price_pp": 0,
+      "duration_min": 150,
+      "steps": 14,
+      "cannot_join": [
+        "dana"
+      ],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-06-06": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-06-07": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-06-08": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-06-09": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-06-10": [
+          "10:00",
+          "18:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-04",
+      "name": "הר ליקבטוס (רכבל)",
+      "category": "nature",
+      "quiet": true,
+      "price_pp": 60,
+      "duration_min": 120,
+      "steps": 8,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-06-06": [
+          "09:00",
+          "22:00"
+        ],
+        "2027-06-07": [
+          "09:00",
+          "22:00"
+        ],
+        "2027-06-08": [
+          "09:00",
+          "22:00"
+        ],
+        "2027-06-09": [
+          "09:00",
+          "22:00"
+        ],
+        "2027-06-10": [
+          "09:00",
+          "22:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-05",
+      "name": "מקדש פוסידון בסאוניון",
+      "category": "nature",
+      "quiet": false,
+      "price_pp": 170,
+      "duration_min": 300,
+      "steps": 34,
+      "cannot_join": [
+        "dana"
+      ],
+      "starts_only_at": null,
+      "notes": "סיור ממוקד, טיפוס לראש הגבעה",
+      "open_hours": {
+        "2027-06-06": [
+          "09:00",
+          "18:00"
+        ],
+        "2027-06-07": [
+          "09:00",
+          "18:00"
+        ],
+        "2027-06-08": [
+          "09:00",
+          "18:00"
+        ],
+        "2027-06-09": [
+          "09:00",
+          "18:00"
+        ],
+        "2027-06-10": [
+          "09:00",
+          "18:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-06",
+      "name": "טברנה \"פלאקה\"",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 160,
+      "duration_min": 90,
+      "steps": 5,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-06-06": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-06-07": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-06-08": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-06-09": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-06-10": [
+          "12:00",
+          "23:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-07",
+      "name": "גריל \"סוולקי\"",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 110,
+      "duration_min": 60,
+      "steps": 0,
+      "cannot_join": [
+        "itai"
+      ],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-06-06": [
+          "11:00",
+          "23:00"
+        ],
+        "2027-06-07": [
+          "11:00",
+          "23:00"
+        ],
+        "2027-06-08": [
+          "11:00",
+          "23:00"
+        ],
+        "2027-06-09": [
+          "11:00",
+          "23:00"
+        ],
+        "2027-06-10": [
+          "11:00",
+          "23:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-08",
+      "name": "ברים בגזי",
+      "category": "nightlife",
+      "quiet": false,
+      "price_pp": 100,
+      "duration_min": 180,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-06-06": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-06-07": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-06-08": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-06-09": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-06-10": [
+          "20:30",
+          "23:30"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-09",
+      "name": "חמאם היסטורי וספא",
+      "category": "relax",
+      "quiet": true,
+      "price_pp": 140,
+      "duration_min": 120,
+      "steps": 9,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-06-06": [
+          "10:00",
+          "19:00"
+        ],
+        "2027-06-07": [
+          "10:00",
+          "19:00"
+        ],
+        "2027-06-08": [
+          "10:00",
+          "19:00"
+        ],
+        "2027-06-09": [
+          "10:00",
+          "19:00"
+        ],
+        "2027-06-10": [
+          "10:00",
+          "19:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ATH-10",
+      "name": "ארוחת גג עם נוף לאקרופוליס",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 200,
+      "duration_min": 90,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "יש מעלית",
+      "open_hours": {
+        "2027-06-06": [
+          "18:00",
+          "23:00"
+        ],
+        "2027-06-07": [
+          "18:00",
+          "23:00"
+        ],
+        "2027-06-08": [
+          "18:00",
+          "23:00"
+        ],
+        "2027-06-09": [
+          "18:00",
+          "23:00"
+        ],
+        "2027-06-10": [
+          "18:00",
+          "23:00"
+        ]
+      }
+    }
+  ],
+  "current_days": [],
+  "current_tradeoffs": [],
+  "previous_issues": []
+}

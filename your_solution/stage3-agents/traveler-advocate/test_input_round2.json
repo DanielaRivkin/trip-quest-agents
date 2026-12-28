@@ -1266,7 +1266,64 @@
         "could_join": []
       }
     ],
-    "evenings_alone": []
+    "evenings_alone": [],
+    "empty_daytime": [
+      {
+        "date": "2027-03-15",
+        "traveler_id": "noa",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "traveler_id": "dana",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-14",
+        "traveler_id": "itai",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "traveler_id": "itai",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "traveler_id": "ran",
+        "could_do": []
+      },
+      {
+        "date": "2027-03-15",
+        "traveler_id": "yael",
+        "could_do": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים"
+          }
+        ]
+      }
+    ]
   },
   "previous_issues": [
     {
