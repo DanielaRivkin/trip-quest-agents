@@ -8,6 +8,8 @@
 5. בדיקה: `python instructions_and_data/selfValidationTool/validate.py`. ב-Mac ייתכן שצריך `python3` במקום `python`.
 
 ## מה יש כאן
+<div dir="rtl">
+
 | מה | תפקיד |
 |---|---|
 | `agents/` | עותק של הוראות הסוכנים. Claude Code מריץ את הקבצים שב-`.claude/agents` |
@@ -20,3 +22,5 @@
 | `tools/compare_runs.py` | משווה בין שלוש ההרצות של כל תרחיש |
 | `tests/test_rounds.py` | בודק בלי AI מה קורה אחרי 3 סבבים, ושהתוצאות נוצרות מהתשובות השמורות |
 | `runs/<תרחיש>/` | כל ההודעות של ההרצה, קלט ותשובה לכל סוכן, לפי הסדר |
+
+</div>
