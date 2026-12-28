@@ -1,0 +1,48 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "unreported_cost_gap",
+      "must_fix": true,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ATH-2"],
+      "send_to": "itinerary",
+      "issue": "יעל לבדה בחדר ליחיד בזמן שכל השאר בחדרים זוגיים, והיא משלמת 3910 ש\"ח לעומת 3260 (נועה), 3260 (דנה), 3350 (איתי) ו-3150 (רן), ואף ויתור ב-tradeoffs לא אומר שהיא משלמת יותר ולמה."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["H-ATH-2", "A-ATH-06"],
+      "send_to": "budget",
+      "issue": "בקשת השקט של נועה לא מתמלאת במלואה בגלל המלון והטברנה, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ATH-03", "A-ATH-04", "A-ATH-06", "A-ATH-08"],
+      "send_to": "itinerary",
+      "issue": "הסיור בפלאקה, הר ליקבטוס, הטברנה והברים בגזי חוזרים כל אחד פעמיים, והחזרות מוסברות ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": [],
+      "send_to": "budget",
+      "issue": "התוכנית תקפה רק אם יעל תחדש את הדרכון לפני הטיול, אך רשימת המסמכים ריקה ולא תוקצבה עלות לחידוש, כשנותרים בתקציב הקבוצתי 70 ש\"ח בלבד."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה פעילות בכל יום וטבע בהר ליקבטוס, והמלון והטברנה הלא שקטים מדווחים." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון שלה במגבלת 10 המדרגות, ויש לה פעילות בכל יום." },
+    { "traveler_id": "itai", "summary": "הארוחות מתאימות לצמחוני ויש לו שני ערבי ברים." },
+    { "traveler_id": "ran", "summary": "העלות שלו, 3150 ש\"ח, בתוך התקציב האישי, ויש לו פעילות בכל יום עד היום האחרון שבו ארוחה משותפת." },
+    { "traveler_id": "yael", "summary": "יש לה תוכנית מלאה בתנאי שתחדש דרכון, אך התשלום הגבוה יותר שלה על חדר ליחיד לא מדווח." }
+  ]
+}

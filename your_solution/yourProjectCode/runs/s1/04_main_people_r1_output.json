@@ -1,0 +1,39 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "unreported_cost_gap",
+      "must_fix": true,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1"],
+      "send_to": "itinerary",
+      "issue": "יעל לבדה בחדר יחיד בזמן שכל האחרים בחדרים זוגיים, והיא משלמת 4745 ש\"ח לעומת 3695 ש\"ח לנועה, 4095 ש\"ח לדנה ו-4145 ש\"ח לאיתי ולרן, אבל tradeoffs לא אומר מי משלם יותר ולמה."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "המשאלה של נועה לשקט לא מתמלאת במלואה בגלל טיול הג'יפים והמסעדה, שאינם שקטים, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-06", "A-ETH-01", "A-ETH-07", "A-ETH-10", "A-ETH-08"],
+      "send_to": "itinerary",
+      "issue": "יש חזרות בתוכנית: המסעדה בכל חמשת הימים, השנורקלינג בשלושה ימים, ושני מקומות הבילוי והספא בשני תאריכים כל אחד."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה טבע בטיול ולינה שקטה, והפגיעה החלקית בשקט מוסברת." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון שלה בגבול 10 המדרגות, ויש לה תוכנית בכל יום." },
+    { "traveler_id": "itai", "summary": "הארוחות מתאימות לצמחוני ויש לו חיי לילה בארבעה ערבים, כשהיום החסר מוסבר." },
+    { "traveler_id": "ran", "summary": "העלות שלו, 4145 ש\"ח, נמוכה מהתקציב האישי ויש לו תוכנית בכל יום." },
+    { "traveler_id": "yael", "summary": "יש לה תוכנית בכל יום, אבל התשלום הגבוה יותר על חדר יחיד לא מדווח." }
+  ]
+}

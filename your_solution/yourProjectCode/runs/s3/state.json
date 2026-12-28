@@ -1,0 +1,854 @@
+{
+  "scenario_id": "s3",
+  "done": true,
+  "counter": 7,
+  "budget": {
+    "status": "recommended",
+    "comparison": [
+      {
+        "destination": "ETH",
+        "possible": true,
+        "package_id": "ETH-T3-L4",
+        "base_cost": 12400,
+        "remaining_group": 17600,
+        "remaining_personal": {
+          "ran": 3640
+        },
+        "wishes_met": [
+          "noa: שקט",
+          "noa: טבע",
+          "itai: חיי לילה"
+        ],
+        "wishes_not_met": [],
+        "activities_for_everyone": 7,
+        "summary": "אפשר לענות על כל הרצונות, וזה היעד שמשאיר הכי הרבה כסף. החיסרון: בחבילה הזו משלמים יותר כדי לקבל מלון שקט אחד לכולם וזמן ארוך יותר ביעד."
+      },
+      {
+        "destination": "ATH",
+        "possible": false,
+        "package_id": "ATH-T2-L2",
+        "base_cost": 13535,
+        "remaining_group": 16465,
+        "remaining_personal": {
+          "ran": 3405
+        },
+        "wishes_met": [
+          "noa: טבע",
+          "itai: חיי לילה"
+        ],
+        "wishes_not_met": [
+          "noa: שקט"
+        ],
+        "activities_for_everyone": 6,
+        "summary": "חסום בגלל הדרכון: הדרכון של יעל תקף עד 2027-05-20, ובאתונה צריך תוקף עד 2027-06-25 לפחות. בנוסף, אין בחבילות מלון שקט."
+      },
+      {
+        "destination": "LON",
+        "possible": true,
+        "package_id": "LON-T2-L3",
+        "base_cost": 22725,
+        "remaining_group": 7275,
+        "remaining_personal": {
+          "ran": 1735
+        },
+        "wishes_met": [
+          "noa: שקט",
+          "noa: טבע",
+          "itai: חיי לילה"
+        ],
+        "wishes_not_met": [],
+        "activities_for_everyone": 7,
+        "summary": "אפשרי, עם אותו מספר פעילויות שמתאימות לכולם כמו באילת. החיסרון: הוא יקר בהרבה, משאיר פחות כסף לקבוצה ולרן, והקבוצה מתפצלת לשני מלונות."
+      }
+    ],
+    "recommendation": {
+      "destination": "ETH",
+      "package_id": "ETH-T3-L4",
+      "reason": "באילת ובלונדון אפשר לענות על כל הרצונות, ובשתיהן יש 7 פעילויות שמתאימות לכולם. אילת נבחרה כי נשאר בה יותר כסף: 17600 לקבוצה ו-3640 לרן, לעומת 7275 ו-1735 בלונדון. אתונה חסומה בגלל תוקף הדרכון של יעל. בתוך אילת, החבילה עונה על הרצון של נועה לשקט, אף אחד לא נמצא לבדו במלון נפרד, יש בה הכי הרבה זמן ביעד וכולם באותו מלון. היא עולה 12400. יש חבילות זולות יותר, למשל ETH-T3-L3 ב-8920, אבל היא מפצלת את הקבוצה לשני מלונות."
+    },
+    "alternatives": [],
+    "issue_responses": []
+  },
+  "tracks": [
+    {
+      "id": "main",
+      "package_id": "ETH-T3-L4",
+      "relaxes": [],
+      "explanation": "",
+      "destination": "ETH",
+      "round": 2,
+      "proposal": {
+        "days": [
+          {
+            "date": "2027-03-21",
+            "items": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "09:30",
+                "end": "12:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "13:00",
+                "end": "14:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-04",
+                "start": "17:00",
+                "end": "19:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-07",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai",
+                  "dana",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-22",
+            "items": [
+              {
+                "activity_id": "A-ETH-02",
+                "start": "08:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "14:00",
+                "end": "15:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-10",
+                "start": "21:00",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai",
+                  "dana",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-23",
+            "items": [
+              {
+                "activity_id": "A-ETH-03",
+                "start": "09:00",
+                "end": "11:00",
+                "traveler_ids": [
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-08",
+                "start": "10:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-01",
+                "start": "12:30",
+                "end": "15:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "18:00",
+                "end": "19:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-07",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai",
+                  "dana",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-24",
+            "items": [
+              {
+                "activity_id": "A-ETH-02",
+                "start": "08:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "14:00",
+                "end": "15:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-10",
+                "start": "21:00",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai",
+                  "dana",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-25",
+            "items": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "09:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "tradeoffs": [
+          {
+            "traveler_id": "noa",
+            "issue": "טיול הג'יפים ב-22 וב-24 במרץ אינו פעילות שקטה",
+            "decision": "נועה משתתפת בשני הטיולים",
+            "reason": "הטיול ממלא את המשאלה שלה לטבע, ויש רק שתי פעילויות טבע ביעד: שנורקלינג וג'יפים"
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "המסעדה הצמחונית אינה מסומנת כשקטה",
+            "decision": "הארוחה המשותפת היומית מתקיימת שם",
+            "reason": "זו המסעדה היחידה שמתאימה גם לאיתי, ומדובר בארוחה"
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "לנועה יש פחות פעילויות מלאחרים, כי בארבעת הערבים של 21 עד 24 במרץ האחרים יוצאים והיא לא",
+            "decision": "נועה נשארת במלון השקט בערבים",
+            "reason": "הבילויים אינם שקטים, ופעילות הערב השקטה היחידה, שייט השקיעה, נסגרת ב-19:00 וכבר שובצה ב-21 במרץ לכל הקבוצה"
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "נועה לא מבקרת במצפה התת-ימי",
+            "decision": "ב-23 במרץ היא בספא עם דנה בזמן שהשאר במצפה",
+            "reason": "המצפה אינו שקט ואינו פעילות טבע, והספא שקט"
+          },
+          {
+            "traveler_id": "dana",
+            "issue": "דנה לא יכולה להיכנס למצפה התת-ימי בגלל מדרגות הספירלה",
+            "decision": "הקבוצה מתפצלת: איתי, רן ויעל במצפה, ודנה ונועה בספא",
+            "reason": "במצפה יש 40 מדרגות והמגבלה של דנה היא 10"
+          },
+          {
+            "traveler_id": "itai",
+            "issue": "אין חיי לילה ב-25 במרץ",
+            "decision": "איתי מקבל בילוי לילה בארבעת הערבים האחרים",
+            "reason": "ביום האחרון הפעילויות חייבות להסתיים עד 16:00"
+          },
+          {
+            "traveler_id": "itai",
+            "issue": "המסעדה הצמחונית חוזרת בכל אחד מחמשת הימים",
+            "decision": "כל הארוחות המשותפות מתקיימות בה",
+            "reason": "מסעדת הדגים ומסעדת הבשרים לא מתאימות לאיתי, ולכן אין מסעדה אחרת לארוחה משותפת"
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "שנורקלינג חוזר שלוש פעמים וטיול הג'יפים פעמיים",
+            "decision": "בכל יום שובצה פעילות טבע אחת",
+            "reason": "כך נועה מקבלת טבע בכל ימי הטיול, ואין פעילות טבע נוספת ביעד"
+          },
+          {
+            "traveler_id": "itai",
+            "issue": "כל אחד משני מקומות הבילוי חוזר פעמיים",
+            "decision": "הבר \"אלמוג\" וערבי הקוקטיילים בטיילת משובצים לסירוגין",
+            "reason": "אלה שתי אפשרויות חיי הלילה היחידות ביעד"
+          },
+          {
+            "traveler_id": "yael",
+            "issue": "יעל ישנה לבדה בחדר יחיד, ולכן משלמת יותר מכל אחד מהאחרים",
+            "decision": "חלוקת החדרים נשארת כפי שנקבעה בחבילה: שני חדרים זוגיים וחדר יחיד ליעל",
+            "reason": "חמישה נוסעים אינם מתחלקים לזוגות, ולכן אחד מהם ישן בחדר יחיד, שמחירו לאדם גבוה יותר. המלון והחדרים נקבעו מראש ואינם חלק מתכנון הפעילויות"
+          }
+        ]
+      },
+      "plan": {
+        "scenario_id": "s3",
+        "status": "feasible",
+        "destination": "ETH",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ],
+        "transport": [
+          {
+            "transport_id": "T-ETH-F1",
+            "date": "2027-03-21",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-ETH-R2",
+            "date": "2027-03-25",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-21",
+            "check_out": "2027-03-25",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "noa"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "days": [
+          {
+            "date": "2027-03-21",
+            "items": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "09:30",
+                "end": "12:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "13:00",
+                "end": "14:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-04",
+                "start": "17:00",
+                "end": "19:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-07",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai",
+                  "dana",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-22",
+            "items": [
+              {
+                "activity_id": "A-ETH-02",
+                "start": "08:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "14:00",
+                "end": "15:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-10",
+                "start": "21:00",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai",
+                  "dana",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-23",
+            "items": [
+              {
+                "activity_id": "A-ETH-03",
+                "start": "09:00",
+                "end": "11:00",
+                "traveler_ids": [
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-08",
+                "start": "10:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-01",
+                "start": "12:30",
+                "end": "15:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "18:00",
+                "end": "19:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-07",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai",
+                  "dana",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-24",
+            "items": [
+              {
+                "activity_id": "A-ETH-02",
+                "start": "08:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "14:00",
+                "end": "15:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-10",
+                "start": "21:00",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai",
+                  "dana",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-25",
+            "items": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "09:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "documents": [],
+        "tradeoffs": [
+          {
+            "issue": "היה צריך לבחור יעד אחד",
+            "decision": "נבחרה אילת",
+            "reason": "באילת ובלונדון אפשר לענות על כל הרצונות, ובשתיהן יש 7 פעילויות שמתאימות לכולם. אילת נבחרה כי נשאר בה יותר כסף: 17600 לקבוצה ו-3640 לרן, לעומת 7275 ו-1735 בלונדון. אתונה חסומה בגלל תוקף הדרכון של יעל. בתוך אילת, החבילה עונה על הרצון של נועה לשקט, אף אחד לא נמצא לבדו במלון נפרד, יש בה הכי הרבה זמן ביעד וכולם באותו מלון. היא עולה 12400. יש חבילות זולות יותר, למשל ETH-T3-L3 ב-8920, אבל היא מפצלת את הקבוצה לשני מלונות. ההשוואה המלאה: אילת, 12,400 ש\"ח לפני פעילויות: אפשר לענות על כל הרצונות, וזה היעד שמשאיר הכי הרבה כסף. החיסרון: בחבילה הזו משלמים יותר כדי לקבל מלון שקט אחד לכולם וזמן ארוך יותר ביעד. | אתונה, 13,535 ש\"ח לפני פעילויות: חסום בגלל הדרכון: הדרכון של יעל תקף עד 2027-05-20, ובאתונה צריך תוקף עד 2027-06-25 לפחות. בנוסף, אין בחבילות מלון שקט. | לונדון, 22,725 ש\"ח לפני פעילויות: אפשרי, עם אותו מספר פעילויות שמתאימות לכולם כמו באילת. החיסרון: הוא יקר בהרבה, משאיר פחות כסף לקבוצה ולרן, והקבוצה מתפצלת לשני מלונות."
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "טיול הג'יפים ב-22 וב-24 במרץ אינו פעילות שקטה",
+            "decision": "נועה משתתפת בשני הטיולים",
+            "reason": "הטיול ממלא את המשאלה שלה לטבע, ויש רק שתי פעילויות טבע ביעד: שנורקלינג וג'יפים"
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "המסעדה הצמחונית אינה מסומנת כשקטה",
+            "decision": "הארוחה המשותפת היומית מתקיימת שם",
+            "reason": "זו המסעדה היחידה שמתאימה גם לאיתי, ומדובר בארוחה"
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "לנועה יש פחות פעילויות מלאחרים, כי בארבעת הערבים של 21 עד 24 במרץ האחרים יוצאים והיא לא",
+            "decision": "נועה נשארת במלון השקט בערבים",
+            "reason": "הבילויים אינם שקטים, ופעילות הערב השקטה היחידה, שייט השקיעה, נסגרת ב-19:00 וכבר שובצה ב-21 במרץ לכל הקבוצה"
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "נועה לא מבקרת במצפה התת-ימי",
+            "decision": "ב-23 במרץ היא בספא עם דנה בזמן שהשאר במצפה",
+            "reason": "המצפה אינו שקט ואינו פעילות טבע, והספא שקט"
+          },
+          {
+            "traveler_id": "dana",
+            "issue": "דנה לא יכולה להיכנס למצפה התת-ימי בגלל מדרגות הספירלה",
+            "decision": "הקבוצה מתפצלת: איתי, רן ויעל במצפה, ודנה ונועה בספא",
+            "reason": "במצפה יש 40 מדרגות והמגבלה של דנה היא 10"
+          },
+          {
+            "traveler_id": "itai",
+            "issue": "אין חיי לילה ב-25 במרץ",
+            "decision": "איתי מקבל בילוי לילה בארבעת הערבים האחרים",
+            "reason": "ביום האחרון הפעילויות חייבות להסתיים עד 16:00"
+          },
+          {
+            "traveler_id": "itai",
+            "issue": "המסעדה הצמחונית חוזרת בכל אחד מחמשת הימים",
+            "decision": "כל הארוחות המשותפות מתקיימות בה",
+            "reason": "מסעדת הדגים ומסעדת הבשרים לא מתאימות לאיתי, ולכן אין מסעדה אחרת לארוחה משותפת"
+          },
+          {
+            "traveler_id": "noa",
+            "issue": "שנורקלינג חוזר שלוש פעמים וטיול הג'יפים פעמיים",
+            "decision": "בכל יום שובצה פעילות טבע אחת",
+            "reason": "כך נועה מקבלת טבע בכל ימי הטיול, ואין פעילות טבע נוספת ביעד"
+          },
+          {
+            "traveler_id": "itai",
+            "issue": "כל אחד משני מקומות הבילוי חוזר פעמיים",
+            "decision": "הבר \"אלמוג\" וערבי הקוקטיילים בטיילת משובצים לסירוגין",
+            "reason": "אלה שתי אפשרויות חיי הלילה היחידות ביעד"
+          },
+          {
+            "traveler_id": "yael",
+            "issue": "יעל ישנה לבדה בחדר יחיד, ולכן משלמת יותר מכל אחד מהאחרים",
+            "decision": "חלוקת החדרים נשארת כפי שנקבעה בחבילה: שני חדרים זוגיים וחדר יחיד ליעל",
+            "reason": "חמישה נוסעים אינם מתחלקים לזוגות, ולכן אחד מהם ישן בחדר יחיד, שמחירו לאדם גבוה יותר. המלון והחדרים נקבעו מראש ואינם חלק מתכנון הפעילויות"
+          }
+        ],
+        "budget": {
+          "total": 21580,
+          "by_category": {
+            "transport": 2800,
+            "lodging": 9600,
+            "activities": 9180,
+            "documents": 0,
+            "local_transport": 0
+          }
+        }
+      },
+      "violations": [],
+      "people_issues": [
+        {
+          "type": "unreported_cost_gap",
+          "must_fix": true,
+          "traveler_ids": [
+            "yael"
+          ],
+          "date": null,
+          "item_ids": [
+            "H-ETH-1"
+          ],
+          "send_to": "itinerary",
+          "issue": "יעל לבדה בחדר יחיד ב-H-ETH-1 בעוד כל האחרים בחדרים זוגיים באותו מלון, והיא משלמת 4850 ש״ח לעומת 3915 (נועה), 4315 (דנה) ו-4250 (איתי ורן), אבל ב-tradeoffs לא כתוב שהיא משלמת יותר ולמה.",
+          "planner_response": {
+            "issue": "יעל לבדה בחדר יחיד ב-H-ETH-1 ומשלמת יותר מהאחרים, בלי שהדבר נכתב ב-tradeoffs",
+            "status": "fixed",
+            "response": "נוספה רשומה ב-tradeoffs שמציינת שיעל משלמת יותר מכל אחד מהאחרים בגלל החדר היחיד, ולמה. לוח הפעילויות לא השתנה, וגם החדרים לא, כי הם נקבעו מראש."
+          }
+        }
+      ],
+      "to_planner": [
+        {
+          "type": "unreported_cost_gap",
+          "must_fix": true,
+          "traveler_ids": [
+            "yael"
+          ],
+          "date": null,
+          "item_ids": [
+            "H-ETH-1"
+          ],
+          "send_to": "itinerary",
+          "issue": "יעל לבדה בחדר יחיד ב-H-ETH-1 בעוד כל האחרים בחדרים זוגיים באותו מלון, והיא משלמת 4850 ש״ח לעומת 3915 (נועה), 4315 (דנה) ו-4250 (איתי ורן), אבל ב-tradeoffs לא כתוב שהיא משלמת יותר ולמה."
+        }
+      ],
+      "status": "approved",
+      "open": []
+    }
+  ],
+  "pending": [],
+  "answers": {},
+  "trace": [
+    {
+      "step": 1,
+      "agent": "travel_agent",
+      "action": "propose",
+      "summary": "פותח את תרחיש 3: האותיות הקטנות ומבקש מתקציב ויעדים להשוות בין היעדים",
+      "round": 1
+    },
+    {
+      "step": 2,
+      "agent": "budget",
+      "action": "propose",
+      "summary": "משווה לפני פעילויות: אילת 12,400 ש\"ח, אתונה 13,535 ש\"ח (לא אפשרי), לונדון 22,725 ש\"ח. ממליץ על אילת (ETH-T3-L4)",
+      "round": 1
+    },
+    {
+      "step": 3,
+      "agent": "itinerary",
+      "action": "propose",
+      "summary": "מציע 17 פעילויות ב-5 ימים. עלות 21,580 ש\"ח, הפרות של כללים לפי הסקריפט: 0",
+      "round": 1
+    },
+    {
+      "step": 4,
+      "agent": "budget",
+      "action": "approve",
+      "summary": "מאשר",
+      "round": 1
+    },
+    {
+      "step": 5,
+      "agent": "advocate",
+      "action": "veto",
+      "summary": "יעל לבדה בחדר יחיד ב-H-ETH-1 בעוד כל האחרים בחדרים זוגיים באותו מלון, והיא משלמת 4850 ש״ח לעומת 3915 (נועה), 4315 (דנה) ו-4250 (איתי ורן), אבל ב-tradeoffs לא כתוב שהיא משלמת יותר ולמה.",
+      "round": 1
+    },
+    {
+      "step": 6,
+      "agent": "travel_agent",
+      "action": "revise",
+      "summary": "מחזיר לתיקון אצל מתכנן המסלול. בעיות לתיקון: 1",
+      "round": 2
+    },
+    {
+      "step": 7,
+      "agent": "itinerary",
+      "action": "revise",
+      "summary": "נוספה רשומה ב-tradeoffs שמציינת שיעל משלמת יותר מכל אחד מהאחרים בגלל החדר היחיד, ולמה. לוח הפעילויות לא השתנה, וגם החדרים לא, כי הם נקבעו מראש. (עלות 21,580 ש\"ח, הפרות של כללים לפי הסקריפט: 0)",
+      "round": 2
+    },
+    {
+      "step": 8,
+      "agent": "budget",
+      "action": "approve",
+      "summary": "מאשר",
+      "round": 2
+    },
+    {
+      "step": 9,
+      "agent": "advocate",
+      "action": "approve",
+      "summary": "מאשר. הערות: הרצון של נועה לשקט לא מתמלא במלואו, כי טיול הג'יפים והמסעדה הצמחונית אינם שקטים, והדבר מוסבר ב-tradeoffs.; שנורקלינג, טיול הג'יפים, המסעדה הצמחונית ושני מקומות הבילוי חוזרים ביותר מיום אחד, והחזרות מוסברות ב-tradeoffs.; יעל משלמת 4850 ש״ח, יותר מכל אחד מהאחרים, בגלל החדר היחיד ב-H-ETH-1, והדבר מוסבר כעת ב-tradeoffs.",
+      "round": 2
+    },
+    {
+      "step": 10,
+      "agent": "travel_agent",
+      "action": "approve",
+      "summary": "כל הבודקים אישרו. התוכנית מוכנה",
+      "round": 2
+    }
+  ],
+  "result": {
+    "plan_status": "feasible",
+    "total_ils": 21580,
+    "validator_errors": [],
+    "validator_warnings": [],
+    "rounds": {
+      "main": 2
+    }
+  }
+}

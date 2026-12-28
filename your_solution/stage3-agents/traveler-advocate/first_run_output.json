@@ -1,0 +1,57 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "thin_day",
+      "must_fix": true,
+      "traveler_ids": ["ran", "yael"],
+      "date": "2027-03-14",
+      "item_ids": ["A-ETH-06", "A-ETH-08", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "ביום זה לרן וליעל יש רק ארוחה, בעוד לנועה ולדנה יש ספא ולאיתי יש בילוי ערב."
+    },
+    {
+      "type": "unreported_wish",
+      "must_fix": true,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "רצון השקט של נועה לא מתמלא במלואו, כי טיול הג'יפים והמסעדה אינם שקטים, ו-tradeoffs מתייחס רק למלון ולבילויי הלילה ולא אומר זאת."
+    },
+    {
+      "type": "group_drop",
+      "must_fix": true,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-03"],
+      "send_to": "itinerary",
+      "issue": "המצפה התת-ימי ירד לכל הקבוצה בגלל מגבלת המדרגות של דנה, בלי הסבר למה לא פיצלו את הקבוצה."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-06", "A-ETH-01", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "יש חזרות בתוכנית: אותה מסעדה בכל אחד מחמשת הימים, שנורקלינג פעמיים, ואצל איתי גם כל אחד משני הברים פעמיים."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ETH-2"],
+      "send_to": "budget",
+      "issue": "יעל משלמת 3,750 ש\"ח, יותר מכל מטייל אחר, בעיקר בשל חדר היחיד, והדבר מוסבר ב-tradeoffs."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "ישנה במלון שקט ויש לה טבע, אבל חלק מהפעילויות שלה אינן שקטות וזה לא מדווח." },
+    { "traveler_id": "dana", "summary": "אין הפרות של מגבלת המדרגות ויש לה פעילות בכל יום שבו לאחרים יש, אך המצפה ירד לכולם בגלל המגבלה שלה בלי הסבר על פיצול." },
+    { "traveler_id": "itai", "summary": "רצון חיי הלילה מתמלא, והערבים שבהם יוצא לבד מדווחים." },
+    { "traveler_id": "ran", "summary": "נשאר מתחת לתקרה האישית, אבל ב-14 במרץ יש לו רק ארוחה." },
+    { "traveler_id": "yael", "summary": "ב-14 במרץ יש לה רק ארוחה, והיא משלמת יותר מהאחרים." }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["H-ATH-2", "A-ATH-06", "A-ATH-10", "A-ATH-05"],
+      "send_to": "itinerary",
+      "issue": "הבקשה של נועה לשקט לא מתמלאת במלואה בגלל המלון, הטברנה, ארוחת הגג והסיור בסאוניון, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran"],
+      "date": null,
+      "item_ids": ["A-ATH-04", "A-ATH-06", "A-ATH-08", "A-ATH-09", "A-ATH-10"],
+      "send_to": "itinerary",
+      "issue": "הר ליקבטוס, הטברנה, הברים בגזי, החמאם וארוחת הגג חוזרים על עצמם ביותר מיום אחד."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה פעילות בכל יום וגם טבע, והפגיעה בשקט מוסברת בפשרות." },
+    { "traveler_id": "dana", "summary": "המלון וכל הפעילויות שלה עומדים במגבלת 10 המדרגות, ויש לה פעילות בכל יום גם כשהקבוצה מתפצלת." },
+    { "traveler_id": "itai", "summary": "הארוחות מתאימות לצמחוני, יש לו חיי לילה בארבעה ערבים ואף פעם לא לבד." },
+    { "traveler_id": "ran", "summary": "יש לו פעילות בכל יום והוא נשאר בתוך התקציב האישי שלו, עם 360 ש\"ח עודף." }
+  ]
+}

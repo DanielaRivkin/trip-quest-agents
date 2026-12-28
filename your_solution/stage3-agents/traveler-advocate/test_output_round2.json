@@ -1,0 +1,57 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "משאלת השקט של נועה לא מתקיימת במלואה בטיול הג'יפים ובמסעדה \"הפרדס\", והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["itai"],
+      "date": "2027-03-14",
+      "item_ids": ["A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "איתי לבד בבילוי הערב ואף אחד לא יכול להצטרף אליו, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1", "H-ETH-2"],
+      "send_to": "itinerary",
+      "issue": "יעל (3,885 ש\"ח) ונועה ודנה (3,510 ש\"ח כל אחת) משלמות יותר מאיתי (3,350 ש\"ח) ומרן (3,195 ש\"ח) בגלל הלינה, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "יש פעילויות שחוזרות על עצמן: השנורקלינג, המסעדה \"הפרדס\" ושני מקומות הבילוי מופיעים ביותר מיום אחד."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": "2027-03-13",
+      "item_ids": ["H-ETH-1", "H-ETH-2"],
+      "send_to": "itinerary",
+      "issue": "ב-tradeoffs נאמר שארוחת בוקר כלולה במלון, אבל בנתוני שני המלונות אין לכך אזכור."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "ישנה במלון שקט ויש לה פעילויות טבע, והחריגות מהשקט מוסברות." },
+    { "traveler_id": "dana", "summary": "המלון וכל הפעילויות שלה בתוך מגבלת 10 המדרגות, ויש לה תוכן בכל יום שבו יש לאחרים." },
+    { "traveler_id": "itai", "summary": "יש לו חיי לילה ואוכל צמחוני, והוא לבד רק בערב 14 במרץ." },
+    { "traveler_id": "ran", "summary": "נשאר בתקרה האישית ואין לו יותר יום דל." },
+    { "traveler_id": "yael", "summary": "אין לה יותר יום דל, והתשלום הגבוה שלה על חדר יחיד מוסבר." }
+  ]
+}

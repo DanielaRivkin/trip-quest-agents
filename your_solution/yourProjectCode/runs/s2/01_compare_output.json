@@ -1,0 +1,48 @@
+{
+  "status": "recommended",
+  "comparison": [
+    {
+      "destination": "ETH",
+      "possible": true,
+      "package_id": "ETH-T3-L3",
+      "base_cost": 8920,
+      "remaining_group": 8580,
+      "remaining_personal": { "ran": 1880 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 7,
+      "summary": "היעד האפשרי היחיד: אפשר לענות בו על כל המשאלות ונשאר בו תקציב לפעילויות. החיסרון בחבילה הוא שהקבוצה מתפצלת לשני מלונות."
+    },
+    {
+      "destination": "ATH",
+      "possible": false,
+      "package_id": "ATH-T2-L2",
+      "base_cost": 13535,
+      "remaining_group": 3965,
+      "remaining_personal": { "ran": 605 },
+      "wishes_met": ["noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": ["noa: שקט"],
+      "activities_for_everyone": 6,
+      "summary": "חסום בגלל הדרכון: הדרכון של יעל תקף עד 2027-05-20, ובאתונה צריך תוקף עד 2027-06-15 לפחות. בנוסף, החבילה לא משאירה את הסכום הסביר לפעילויות."
+    },
+    {
+      "destination": "LON",
+      "possible": false,
+      "package_id": "LON-T2-L3",
+      "base_cost": 22725,
+      "remaining_group": -5225,
+      "remaining_personal": { "ran": -1065 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 7,
+      "summary": "חסום בגלל התקציב: כל החבילות חורגות גם מהתקציב הקבוצתי וגם מהתקרה האישית של רן. גם בחבילה הזולה ביותר, LON-T1-L1, היתרה הקבוצתית היא -3805 והיתרה של רן היא -965."
+    }
+  ],
+  "recommendation": {
+    "destination": "ETH",
+    "package_id": "ETH-T3-L3",
+    "reason": "אילת היא היעד האפשרי היחיד: אתונה חסומה בגלל הדרכון של יעל, ולונדון חורגת מהתקציב. בתוך אילת, החבילה הזאת עונה על משאלת השקט של נועה בלינה, אף אחד לא נמצא לבד במלון נפרד, והיא נותנת הכי הרבה זמן ביעד (פעילות ראשונה מ-08:55 ביום הראשון ועד 16:00 ביום האחרון). היא משאירה 8580 לקבוצה ו-1880 לרן. יש חבילות זולות יותר, אבל הן נותנות פחות זמן ביעד או לא עונות על משאלת השקט. המחיר הוא פיצול לשני מלונות: החבילה עם אותן טיסות ומלון שקט אחד לכולם, ETH-T3-L4, לא משאירה את הסכום הסביר לפעילויות."
+  },
+  "alternatives": [],
+  "issue_responses": []
+}

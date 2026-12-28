@@ -1,0 +1,48 @@
+{
+  "status": "recommended",
+  "comparison": [
+    {
+      "destination": "ETH",
+      "possible": true,
+      "package_id": "ETH-T3-L4",
+      "base_cost": 12400,
+      "remaining_group": 17600,
+      "remaining_personal": { "ran": 3640 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 7,
+      "summary": "היתרון: אפשר לענות על כל המשאלות, כולם באותו מלון שקט, ונשאר יותר כסף מאשר בלונדון. החיסרון: זו החבילה היקרה ביותר באילת."
+    },
+    {
+      "destination": "ATH",
+      "possible": false,
+      "package_id": "ATH-T2-L2",
+      "base_cost": 13535,
+      "remaining_group": 16465,
+      "remaining_personal": { "ran": 3405 },
+      "wishes_met": ["noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": ["noa: שקט"],
+      "activities_for_everyone": 6,
+      "summary": "חסום בגלל הדרכון: הדרכון של יעל תקף עד 2027-05-20, ובאתונה צריך תוקף עד 2027-06-25 לפחות. גם בלי החסם, אין באפשרויות הלינה מענה למשאלה לשקט."
+    },
+    {
+      "destination": "LON",
+      "possible": true,
+      "package_id": "LON-T2-L3",
+      "base_cost": 22725,
+      "remaining_group": 7275,
+      "remaining_personal": { "ran": 1735 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 7,
+      "summary": "היתרון: אפשר לענות על כל המשאלות ואף אחד לא נמצא לבדו במלון נפרד. החיסרון: נשאר הרבה פחות כסף מאשר באילת, והקבוצה מתפצלת בין שני מלונות."
+    }
+  ],
+  "recommendation": {
+    "destination": "ETH",
+    "package_id": "ETH-T3-L4",
+    "reason": "אילת ולונדון שוות במשאלות שאפשר לענות עליהן ובמספר הפעילויות שמתאימות לכולם (7), ולכן הכריע הכסף: באילת נשארים 17600 ש\"ח לקבוצה ו-3640 ש\"ח לרן, לעומת 7275 ו-1735 בלונדון. אתונה חסומה בגלל תוקף הדרכון של יעל. בתוך אילת, החבילה עונה על המשאלה לשקט, אף אחד לא נמצא לבדו במלון נפרד, היא נותנת הכי הרבה זמן ביעד (פעילות מ-08:55 ביום הראשון ועד 16:00 ביום האחרון) וכולם באותו מלון. יש חבילות זולות יותר, אבל הן נותנות פחות מאחד היתרונות האלה, והחבילה הזו עדיין משאירה מספיק לתוכנית פעילויות סבירה."
+  },
+  "alternatives": [],
+  "issue_responses": []
+}

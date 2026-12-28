@@ -1,0 +1,39 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "unreported_cost_gap",
+      "must_fix": true,
+      "traveler_ids": ["dana", "noa", "yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1", "H-ETH-3"],
+      "send_to": "itinerary",
+      "issue": "ב-tradeoffs מופיע רק טווח של 760 עד 1,800 ש\"ח ללינה, בלי לומר שדנה ונועה משלמות 1,800 ש\"ח כל אחת ב-H-ETH-1, שיעל משלמת 1,000 ש\"ח על חדר יחיד ב-H-ETH-3 ושאיתי ורן משלמים 760 ש\"ח כל אחד, ובלי להסביר למה דנה (שלא ביקשה שקט) ויעל (שלבד בחדר) משלמות יותר."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "משאלת השקט של נועה לא מתקיימת במלואה בגלל טיול הג'יפים והמסעדה הצמחונית, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "שנורקלינג, המסעדה הצמחונית ושני מקומות הבילוי חוזרים ביותר מיום אחד, והחזרות מוסברות ב-tradeoffs."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "לנועה יש פעילות בכל יום, טבע ומלון שקט, והפגיעות בשקט מוסברות, אבל פער עלות הלינה לא מדווח כנדרש." },
+    { "traveler_id": "dana", "summary": "המלון וכל הפעילויות של דנה עומדים במגבלת המדרגות ואין לה יום דל, אבל לא מוסבר למה היא משלמת יותר על הלינה." },
+    { "traveler_id": "itai", "summary": "איתי אוכל רק במסעדה צמחונית ויש לו חיי לילה בארבעה ערבים, והחריגות מוסברות." },
+    { "traveler_id": "ran", "summary": "לרן יש פעילויות בכל יום והוא נשאר בתוך התקציב האישי עם יתרה של 235 ש\"ח." },
+    { "traveler_id": "yael", "summary": "ליעל יש פעילויות בכל יום, אבל היא לבד בחדר ומשלמת יותר משותפיה למלון בלי שזה מדווח." }
+  ]
+}

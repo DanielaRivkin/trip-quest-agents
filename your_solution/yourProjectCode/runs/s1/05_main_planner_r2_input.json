@@ -1,0 +1,784 @@
+{
+  "scenario_id": "s1",
+  "round": 2,
+  "alternative": null,
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2030-08-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2031-02-15",
+      "max_steps": 10,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2029-11-30",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2030-05-10",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 8000,
+      "wishes": [],
+      "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2027-05-20",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+  ],
+  "dates": [
+    {
+      "date": "2027-03-07",
+      "weekday": "sun"
+    },
+    {
+      "date": "2027-03-08",
+      "weekday": "mon"
+    },
+    {
+      "date": "2027-03-09",
+      "weekday": "tue"
+    },
+    {
+      "date": "2027-03-10",
+      "weekday": "wed"
+    },
+    {
+      "date": "2027-03-11",
+      "weekday": "thu"
+    }
+  ],
+  "package": {
+    "package_id": "ETH-T3-L4",
+    "destination": "ETH",
+    "hotels": [
+      {
+        "hotel_id": "H-ETH-1",
+        "quiet": true,
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "ran",
+              "noa"
+            ]
+          },
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "dana",
+              "itai"
+            ]
+          },
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "yael"
+            ]
+          }
+        ]
+      }
+    ],
+    "first_activity_from": "08:55",
+    "last_activity_until": "16:00"
+  },
+  "money_left": {
+    "group": 25600,
+    "personal": {
+      "ran": 5640
+    }
+  },
+  "activities": [
+    {
+      "activity_id": "A-ETH-01",
+      "name": "שנורקלינג בשמורת חוף האלמוגים",
+      "category": "nature",
+      "quiet": true,
+      "price_pp": 45,
+      "duration_min": 180,
+      "steps": 8,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "פתוח גם בשבת",
+      "open_hours": {
+        "2027-03-07": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-03-08": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-03-09": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-03-10": [
+          "08:30",
+          "17:00"
+        ],
+        "2027-03-11": [
+          "08:30",
+          "17:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-02",
+      "name": "טיול ג'יפים בהרי אילת",
+      "category": "nature",
+      "quiet": false,
+      "price_pp": 220,
+      "duration_min": 300,
+      "steps": 2,
+      "cannot_join": [],
+      "starts_only_at": "08:00",
+      "notes": "יציאה אחת ביום, 08:00",
+      "open_hours": {
+        "2027-03-07": [
+          "08:00",
+          "17:00"
+        ],
+        "2027-03-08": [
+          "08:00",
+          "17:00"
+        ],
+        "2027-03-09": [
+          "08:00",
+          "17:00"
+        ],
+        "2027-03-10": [
+          "08:00",
+          "17:00"
+        ],
+        "2027-03-11": [
+          "08:00",
+          "17:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-03",
+      "name": "המצפה התת-ימי",
+      "category": "culture",
+      "quiet": false,
+      "price_pp": 95,
+      "duration_min": 120,
+      "steps": 40,
+      "cannot_join": [
+        "dana"
+      ],
+      "starts_only_at": null,
+      "notes": "מדרגות ספירלה",
+      "open_hours": {
+        "2027-03-07": [
+          "09:00",
+          "16:00"
+        ],
+        "2027-03-08": [
+          "09:00",
+          "16:00"
+        ],
+        "2027-03-09": [
+          "09:00",
+          "16:00"
+        ],
+        "2027-03-10": [
+          "09:00",
+          "16:00"
+        ],
+        "2027-03-11": [
+          "09:00",
+          "16:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-04",
+      "name": "שייט שקיעה בים סוף",
+      "category": "relax",
+      "quiet": true,
+      "price_pp": 120,
+      "duration_min": 120,
+      "steps": 6,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-03-07": [
+          "17:00",
+          "19:00"
+        ],
+        "2027-03-08": [
+          "17:00",
+          "19:00"
+        ],
+        "2027-03-09": [
+          "17:00",
+          "19:00"
+        ],
+        "2027-03-10": [
+          "17:00",
+          "19:00"
+        ],
+        "2027-03-11": [
+          "17:00",
+          "19:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-05",
+      "name": "מסעדת דגים \"הנמל\"",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 180,
+      "duration_min": 90,
+      "steps": 0,
+      "cannot_join": [
+        "itai"
+      ],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-03-07": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-03-08": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-03-09": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-03-10": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-03-11": [
+          "12:00",
+          "23:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-06",
+      "name": "מסעדה צמחונית \"הפרדס\"",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 140,
+      "duration_min": 90,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "סגורה בשבת",
+      "open_hours": {
+        "2027-03-07": [
+          "12:00",
+          "22:00"
+        ],
+        "2027-03-08": [
+          "12:00",
+          "22:00"
+        ],
+        "2027-03-09": [
+          "12:00",
+          "22:00"
+        ],
+        "2027-03-10": [
+          "12:00",
+          "22:00"
+        ],
+        "2027-03-11": [
+          "12:00",
+          "22:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-07",
+      "name": "בר ומועדון \"אלמוג\"",
+      "category": "nightlife",
+      "quiet": false,
+      "price_pp": 90,
+      "duration_min": 180,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "פתוח גם בשבת בערב",
+      "open_hours": {
+        "2027-03-07": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-03-08": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-03-09": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-03-10": [
+          "20:30",
+          "23:30"
+        ],
+        "2027-03-11": [
+          "20:30",
+          "23:30"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-08",
+      "name": "ספא ובריכת מים מינרליים",
+      "category": "relax",
+      "quiet": true,
+      "price_pp": 160,
+      "duration_min": 120,
+      "steps": 0,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-03-07": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-03-08": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-03-09": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-03-10": [
+          "10:00",
+          "18:00"
+        ],
+        "2027-03-11": [
+          "10:00",
+          "18:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-09",
+      "name": "מסעדת בשרים \"האש\"",
+      "category": "food",
+      "quiet": false,
+      "price_pp": 220,
+      "duration_min": 90,
+      "steps": 0,
+      "cannot_join": [
+        "itai"
+      ],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-03-07": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-03-08": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-03-09": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-03-10": [
+          "12:00",
+          "23:00"
+        ],
+        "2027-03-11": [
+          "12:00",
+          "23:00"
+        ]
+      }
+    },
+    {
+      "activity_id": "A-ETH-10",
+      "name": "ברים בטיילת - ערב קוקטיילים",
+      "category": "nightlife",
+      "quiet": false,
+      "price_pp": 110,
+      "duration_min": 150,
+      "steps": 2,
+      "cannot_join": [],
+      "starts_only_at": null,
+      "notes": "",
+      "open_hours": {
+        "2027-03-07": [
+          "21:00",
+          "23:30"
+        ],
+        "2027-03-08": [
+          "21:00",
+          "23:30"
+        ],
+        "2027-03-09": [
+          "21:00",
+          "23:30"
+        ],
+        "2027-03-10": [
+          "21:00",
+          "23:30"
+        ],
+        "2027-03-11": [
+          "21:00",
+          "23:30"
+        ]
+      }
+    }
+  ],
+  "current_days": [
+    {
+      "date": "2027-03-07",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:30",
+          "end": "12:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:00",
+          "end": "14:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-08",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "start": "08:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:30",
+          "end": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "current_tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "טיול הג'יפים ב-8 במרץ אינו פעילות שקטה",
+      "decision": "נועה משתתפת בו עם כל הקבוצה",
+      "reason": "הוא עונה על הבקשה שלה לטבע, ומתאים גם לשאר המטיילים"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "המסעדה המשותפת אינה מסומנת כשקטה",
+      "decision": "הארוחה המשותפת בכל יום היא במסעדת \"הפרדס\"",
+      "reason": "זו המסעדה היחידה שמתאימה גם לאיתי הצמחוני"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "ב-9 במרץ אין לנועה פעילות טבע",
+      "decision": "נועה הולכת לספא השקט עם דנה בזמן שהאחרים במצפה התת-ימי",
+      "reason": "הספא שקט ועדיין לא היה בתוכנית שלה, והמצפה אינו שקט ואינו פעילות טבע"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "נועה לא משתתפת בערבי חיי הלילה ויש לה פחות פעילויות ערב מלאחרים",
+      "decision": "בערבים של 7, 8 ו-9 במרץ היא חופשיה, וב-10 במרץ יש שייט שקיעה לכולם",
+      "reason": "היא ביקשה שקט, ובחיי הלילה אין שקט"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "ב-11 במרץ אין לאיתי חיי לילה",
+      "decision": "חיי לילה נקבעו בארבעת הערבים האחרים",
+      "reason": "ביום האחרון הפעילויות חייבות להסתיים עד 16:00, והברים נפתחים רק בערב"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "כל אחד משני מקומות הבילוי חוזר פעמיים",
+      "decision": "לסירוגין בין מועדון \"אלמוג\" לברים בטיילת, בחברת דנה, רן ויעל",
+      "reason": "יש רק שני מקומות חיי לילה, ואיתי ביקש לצאת"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "מסעדת \"הפרדס\" חוזרת בכל חמשת הימים",
+      "decision": "היא נשארת הארוחה המשותפת היומית",
+      "reason": "שתי המסעדות האחרות אינן מתאימות לצמחוני"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה לא יכולה לבקר במצפה התת-ימי",
+      "decision": "הקבוצה מתפצלת: איתי, רן ויעל במצפה, ודנה עם נועה בספא",
+      "reason": "במצפה 40 מדרגות, ודנה מוגבלת ל-10"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "השנורקלינג חוזר לדנה שלוש פעמים, ב-7, ב-10 וב-11 במרץ",
+      "decision": "ב-10 במרץ היא מצטרפת לנועה, וב-11 במרץ כל הקבוצה יחד",
+      "reason": "כך נועה לא לבד ומקבלת טבע, ודנה כבר היתה בספא"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "השנורקלינג חוזר שלוש פעמים",
+      "decision": "הוא נקבע ל-7, ל-10 ול-11 במרץ",
+      "reason": "זו פעילות הטבע השקטה היחידה"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "השנורקלינג חוזר ב-11 במרץ",
+      "decision": "כל הקבוצה יוצאת יחד ביום האחרון",
+      "reason": "שאר פעילויות היום שמתאימות לו כבר היו בתוכנית, ושייט השקיעה מאוחר מדי ביום האחרון"
+    },
+    {
+      "traveler_id": "yael",
+      "issue": "השנורקלינג חוזר ב-11 במרץ",
+      "decision": "כל הקבוצה יוצאת יחד ביום האחרון",
+      "reason": "שאר פעילויות היום שמתאימות לה כבר היו בתוכנית, ושייט השקיעה מאוחר מדי ביום האחרון"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "השנורקלינג חוזר ב-11 במרץ",
+      "decision": "כל הקבוצה יוצאת יחד ביום האחרון",
+      "reason": "שאר פעילויות היום שמתאימות לו כבר היו בתוכנית, ושייט השקיעה מאוחר מדי ביום האחרון"
+    }
+  ],
+  "previous_issues": [
+    {
+      "type": "unreported_cost_gap",
+      "must_fix": true,
+      "traveler_ids": [
+        "yael"
+      ],
+      "date": null,
+      "item_ids": [
+        "H-ETH-1"
+      ],
+      "send_to": "itinerary",
+      "issue": "יעל לבדה בחדר יחיד בזמן שכל האחרים בחדרים זוגיים, והיא משלמת 4745 ש\"ח לעומת 3695 ש\"ח לנועה, 4095 ש\"ח לדנה ו-4145 ש\"ח לאיתי ולרן, אבל tradeoffs לא אומר מי משלם יותר ולמה."
+    }
+  ]
+}

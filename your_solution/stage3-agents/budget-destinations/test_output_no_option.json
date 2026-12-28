@@ -1,0 +1,69 @@
+{
+  "status": "no_option",
+  "comparison": [
+    {
+      "destination": "ETH",
+      "possible": false,
+      "package_id": "ETH-T3-L3",
+      "base_cost": 8920,
+      "remaining_group": 8080,
+      "remaining_personal": { "ran": 3180 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 7,
+      "summary": "חסומה בגלל abroad_only: היעד חייב להיות בחו\"ל. היתרון הוא שהחבילה מכסה את רזרבת הפעילויות ומאפשרת את כל המשאלות, בפיצול לשני מלונות."
+    },
+    {
+      "destination": "ATH",
+      "possible": false,
+      "package_id": "ATH-T2-L2",
+      "base_cost": 13535,
+      "remaining_group": 3465,
+      "remaining_personal": { "ran": 1905 },
+      "wishes_met": ["noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": ["noa: שקט"],
+      "activities_for_everyone": 6,
+      "summary": "חסומה בגלל passport: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-11 לפחות. גם עם דרכון חדש, החבילה לא מכסה את רזרבת הפעילויות ומשאלת השקט לא נענית."
+    },
+    {
+      "destination": "LON",
+      "possible": false,
+      "package_id": "LON-T2-L3",
+      "base_cost": 22725,
+      "remaining_group": -5725,
+      "remaining_personal": { "ran": 235 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 7,
+      "summary": "כל החבילות חורגות מתקציב הקבוצה של 17000, וגם הזולה ביותר (LON-T1-L1) עולה 21305. החבילה המוצגת מאפשרת את כל המשאלות, אבל עולה 22725."
+    }
+  ],
+  "recommendation": null,
+  "alternatives": [
+    {
+      "relaxes": ["abroad_only"],
+      "destination": "ETH",
+      "package_id": "ETH-T3-L3",
+      "explanation": "מוותרים על הדרישה לטוס לחו\"ל, וכל חמשת המטיילים יכולים לנסוע לאילת. הבחירה מאפשרת לינה שקטה, פעילויות טבע וחיי לילה, ואף אחד לא נמצא לבד במלון נפרד. הקבוצה מתפצלת לשני מלונות. עלות הבסיס היא 8920."
+    },
+    {
+      "relaxes": ["everyone_travels"],
+      "destination": "ATH",
+      "package_id": "ATH-PART-T2-L2",
+      "explanation": "נוסעים לאתונה בחו\"ל ויעל נשארת בבית. ארבעת הנוסעים יחד באותו מלון, והחבילה מכסה את רזרבת הפעילויות. הלינה לא עונה על משאלת השקט של נועה. עלות הבסיס היא 10380."
+    },
+    {
+      "relaxes": ["passport"],
+      "destination": "ATH",
+      "package_id": "ATH-T2-L2",
+      "explanation": "תקף רק אם יעל מחדשת את הדרכון לפני הטיול. כל חמשת המטיילים טסים לאתונה ולנים באותו מלון. לעומת זאת, החבילה לא מכסה את רזרבת הפעילויות, ולכן תוכנית הפעילויות תהיה מצומצמת יותר, והלינה לא עונה על משאלת השקט של נועה. עלות הבסיס היא 13535."
+    },
+    {
+      "relaxes": ["budget"],
+      "destination": "LON",
+      "package_id": "LON-T2-L3",
+      "explanation": "מגדילים את תקציב הקבוצה, וכל חמשת המטיילים יכולים לטוס ללונדון. הבחירה מאפשרת לינה שקטה, פעילויות טבע וחיי לילה, ואף אחד לא נמצא לבד במלון נפרד. עלות הבסיס היא 22725 מול תקציב של 17000, כלומר חריגה של 5725 עוד לפני הפעילויות, והחבילה לא מכסה את רזרבת הפעילויות. הקבוצה מתפצלת לשני מלונות."
+    }
+  ],
+  "issue_responses": []
+}

@@ -1,0 +1,39 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "unreported_cost_gap",
+      "must_fix": true,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1"],
+      "send_to": "itinerary",
+      "issue": "יעל לבדה בחדר יחיד ב-H-ETH-1 בעוד כל האחרים בחדרים זוגיים באותו מלון, והיא משלמת 4850 ש״ח לעומת 3915 (נועה), 4315 (דנה) ו-4250 (איתי ורן), אבל ב-tradeoffs לא כתוב שהיא משלמת יותר ולמה."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "הרצון של נועה לשקט לא מתמלא במלואו בגלל טיולי הג'יפים והמסעדה הצמחונית שאינם שקטים, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-02", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "שנורקלינג, טיול הג'יפים, המסעדה הצמחונית ושני מקומות הבילוי חוזרים ביותר מיום אחד, והחזרות מוסברות ב-tradeoffs."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "מקבלת טבע בכל יום ומלון שקט, והפגיעה החלקית בשקט והערבים בלי פעילות מוסברים." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון שלה במגבלת 10 המדרגות, ובזמן המצפה היא בספא עם נועה." },
+    { "traveler_id": "itai", "summary": "יש לו מסעדה צמחונית בכל יום וחיי לילה בארבעה ערבים, והיעדר בילוי ביום האחרון מוסבר." },
+    { "traveler_id": "ran", "summary": "הטיול בתוך התקציב האישי שלו ונשארים לו 1750 ש״ח, ואין לו יום דל." },
+    { "traveler_id": "yael", "summary": "ימים מלאים, אבל התשלום הגבוה יותר שלה על חדר יחיד לא מדווח." }
+  ]
+}

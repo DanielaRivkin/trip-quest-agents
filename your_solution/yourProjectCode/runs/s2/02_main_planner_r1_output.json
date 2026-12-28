@@ -1,0 +1,113 @@
+{
+  "days": [
+    {
+      "date": "2027-03-11",
+      "items": [
+        { "activity_id": "A-ETH-01", "start": "09:30", "end": "12:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "13:15", "end": "14:45", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-04", "start": "17:00", "end": "19:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-07", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "dana", "ran", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": [
+        { "activity_id": "A-ETH-02", "start": "08:00", "end": "13:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "13:30", "end": "15:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-10", "start": "21:00", "end": "23:30", "traveler_ids": ["itai", "dana", "ran", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        { "activity_id": "A-ETH-01", "start": "10:00", "end": "13:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-07", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "dana", "ran", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        { "activity_id": "A-ETH-08", "start": "10:00", "end": "12:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "12:30", "end": "14:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-10", "start": "21:00", "end": "23:30", "traveler_ids": ["itai", "dana", "ran", "yael"] }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": [
+        { "activity_id": "A-ETH-01", "start": "09:00", "end": "12:00", "traveler_ids": ["noa", "dana"] },
+        { "activity_id": "A-ETH-03", "start": "09:30", "end": "11:30", "traveler_ids": ["itai", "ran", "yael"] },
+        { "activity_id": "A-ETH-06", "start": "12:30", "end": "14:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+      ]
+    }
+  ],
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "טיול הג'יפים אינו פעילות שקטה",
+      "decision": "נועה משתתפת בו יחד עם כולם",
+      "reason": "הוא ממלא את הבקשה שלה לטבע ומוסיף גיוון לשנורקלינג"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "המסעדה הצמחונית אינה מקום שקט",
+      "decision": "נועה מצטרפת לארוחות המשותפות בה",
+      "reason": "מדובר בארוחה, וזו המסעדה היחידה שמתאימה לכל החמישה"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "ביום ראשון אין לנועה פעילות טבע",
+      "decision": "ביום ראשון כולם בספא",
+      "reason": "הספא שקט ומוסיף גיוון. שנורקלינג כבר חוזר פעמיים בטיול, וטיול הג'יפים כבר נעשה ביום שישי"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "לנועה פחות פעילויות מהאחרים, כי אינה משתתפת בערבים",
+      "decision": "בארבעת ערבי הבילוי נועה לא משתתפת",
+      "reason": "הבר והטיילת אינם שקטים, והיא ביקשה שקט"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "ביום שני אין לאיתי חיי לילה",
+      "decision": "חיי לילה שובצו בארבעת הערבים הראשונים בלבד",
+      "reason": "ביום האחרון כל הפעילויות חייבות להסתיים עד 16:00"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "מסעדת הדגים ומסעדת הבשרים לא נכללו בתוכנית עבור אף אחד",
+      "decision": "כל הארוחות המשותפות במסעדה הצמחונית, בלי לפצל את הקבוצה",
+      "reason": "איתי צמחוני. פיצול היה משאיר אותו לבד בארוחה ומבטל את הארוחה המשותפת"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "המסעדה הצמחונית חוזרת ארבע פעמים",
+      "decision": "ארוחה משותפת בה בימים חמישי, שישי, ראשון ושני",
+      "reason": "זו המסעדה היחידה שמתאימה לאיתי"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "בשבת אין ארוחה משותפת",
+      "decision": "לא שובצה מסעדה בשבת",
+      "reason": "אין בשבת אף מסעדה פתוחה"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "שנורקלינג חוזר שלוש פעמים",
+      "decision": "שנורקלינג לכולם בחמישי ובשבת, ולנועה ולדנה גם בשני",
+      "reason": "בשבת זו פעילות היום היחידה הפתוחה. בשני, בזמן שהאחרים במצפה, זו פעילות טבע שקטה, והספא כבר נעשה ביום ראשון"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "הבר ומועדון אלמוג וערב הקוקטיילים בטיילת חוזרים פעמיים כל אחד",
+      "decision": "לסירוגין בין שני המקומות",
+      "reason": "אלה שני מקומות הבילוי היחידים, ואיתי ביקש חיי לילה"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה לא יכולה להשתתף בביקור במצפה התת-ימי",
+      "decision": "איתי, רן ויעל הולכים למצפה, ודנה עושה שנורקלינג עם נועה באותו זמן",
+      "reason": "במצפה יש 40 מדרגות, מעל המגבלה של דנה"
+    }
+  ],
+  "issue_responses": []
+}

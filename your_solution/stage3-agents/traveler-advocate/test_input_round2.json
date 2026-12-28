@@ -1,0 +1,1347 @@
+{
+  "scenario_id": "s2",
+  "round": 2,
+  "trip": {
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-15",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+  },
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "passport_expires": "2030-08-01",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "notes": "מארגנת הטיול"
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "passport_expires": "2031-02-15",
+      "max_steps": 10,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "passport_expires": "2029-11-30",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "personal_budget_ils": null,
+      "wishes": [
+        "חיי לילה"
+      ],
+      "notes": "צמחוני"
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "passport_expires": "2030-05-10",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": 3200,
+      "wishes": [],
+      "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2027-05-20",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+  ],
+  "plan": {
+    "scenario_id": "s2",
+    "status": "feasible",
+    "destination": "ETH",
+    "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+    ],
+    "transport": [
+      {
+        "transport_id": "T-ETH-F1",
+        "date": "2027-03-11",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "transport_id": "T-ETH-R2",
+        "date": "2027-03-15",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ],
+    "lodging": [
+      {
+        "hotel_id": "H-ETH-1",
+        "check_in": "2027-03-11",
+        "check_out": "2027-03-15",
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          }
+        ]
+      },
+      {
+        "hotel_id": "H-ETH-2",
+        "check_in": "2027-03-11",
+        "check_out": "2027-03-15",
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "yael"
+            ]
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-03-11",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "09:30",
+            "end": "12:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "13:00",
+            "end": "14:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "start": "17:00",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "start": "21:00",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-12",
+        "items": [
+          {
+            "activity_id": "A-ETH-02",
+            "start": "08:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "13:15",
+            "end": "14:45",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-13",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-14",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "09:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "start": "10:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "start": "21:00",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "items": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:00",
+            "end": "13:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "tradeoffs": [
+      {
+        "traveler_id": "yael",
+        "issue": "הדרכון של יעל פג ב-20 במאי 2027",
+        "decision": "לא נוסעים לאתונה, נוסעים לאילת",
+        "reason": "ביוון נדרש תוקף של 3 חודשים לפחות אחרי היציאה (עד 15 ביוני 2027). לונדון מותרת מבחינת הדרכון, אבל חורגת בהרבה מהתקציב"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "נועה רוצה שקט וטבע ואיתי רוצה חיי לילה",
+        "decision": "נועה ודנה במלון השקט על החוף, איתי, רן ויעל במלון בטיילת. בילויי הלילה רק למי שמעוניין",
+        "reason": "כל אחד ישן בסביבה שמתאימה לו, והקבוצה נפגשת לפעילויות היום"
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "ביום ראשון בערב איתי יוצא לבד",
+        "decision": "יעל מצטרפת אליו בשבת, וביום ראשון רק איתי יוצא",
+        "reason": "אחרי שיעל הצטרפה בשבת נשארו לקבוצה 50 ש\"ח, וכרטיס נוסף ביום ראשון עולה 110 ש\"ח"
+      },
+      {
+        "traveler_id": "ran",
+        "issue": "תקרה אישית של 3,200 ש\"ח",
+        "decision": "חדר זוגי עם איתי במלון הזול יותר, ופחות פעילויות בתשלום. רן משלם 3,195 ש\"ח",
+        "reason": "נשארים מתחת לתקרה"
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "דנה לא יכולה לעלות יותר מ-10 מדרגות",
+        "decision": "בלי המצפה התת-ימי (40 מדרגות)",
+        "reason": "כל המלונות והפעילויות שבחרנו הם עד 8 מדרגות"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "בשבת אין מסעדות פתוחות וכמעט אין פעילויות",
+        "decision": "בשבת רק שנורקלינג ובילוי בערב, בלי ארוחה כפעילות. ארוחת בוקר כלולה במלון, ושאר הארוחות אינן כלולות בתקציב",
+        "reason": "כל המסעדות בנתונים סגורות בשבת"
+      },
+      {
+        "traveler_id": "yael",
+        "issue": "יעל לבד בחדר ומשלמת יותר מהאחרים (3,885 ש\"ח)",
+        "decision": "חדר יחיד במלון בטיילת",
+        "reason": "5 מטיילים מחייבים שלושה חדרים, וליעל אין תקציב אישי מוגבל. אפשר להחליט להתחלק בהפרש"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "טיול הג'יפים והמסעדה לא מוגדרים שקטים",
+        "decision": "נועה משתתפת בשניהם",
+        "reason": "הג'יפים הם פעילות טבע שנועה ביקשה, וזו המסעדה הצמחונית היחידה באילת"
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "המצפה התת-ימי ירד לכל הקבוצה",
+        "decision": "לא פיצלנו את הקבוצה",
+        "reason": "כרטיסים לארבעת האחרים עולים 380 ש\"ח, ונשארו לקבוצה 50 ש\"ח"
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "נועה ודנה משלמות יותר מאיתי ומרן (3,510 ש\"ח, לעומת 3,350 ו-3,195 ש\"ח)",
+        "decision": "שתיהן במלון השקט, שהוא יקר יותר",
+        "reason": "נועה ביקשה שקט, ודנה איתה כדי שאף אחת לא תהיה לבד בחדר. אפשר להחליט להתחלק בהפרש"
+      }
+    ],
+    "budget": {
+      "total": 17450,
+      "by_category": {
+        "transport": 2800,
+        "lodging": 8400,
+        "activities": 6250,
+        "documents": 0,
+        "local_transport": 0
+      }
+    }
+  },
+  "script_result": {
+    "hard_violations": [],
+    "costs": {
+      "total": 17450,
+      "by_category": {
+        "transport": 2800,
+        "lodging": 8400,
+        "activities": 6250,
+        "documents": 0,
+        "local_transport": 0
+      },
+      "per_traveler": {
+        "noa": 3510,
+        "dana": 3510,
+        "itai": 3350,
+        "ran": 3195,
+        "yael": 3885
+      }
+    },
+    "remaining": {
+      "group": 50,
+      "personal": {
+        "ran": 5
+      }
+    },
+    "hotels": {
+      "noa": [
+        {
+          "hotel_id": "H-ETH-1",
+          "quiet": true,
+          "steps": 0,
+          "room_type": "double",
+          "with": [
+            "dana"
+          ]
+        }
+      ],
+      "dana": [
+        {
+          "hotel_id": "H-ETH-1",
+          "quiet": true,
+          "steps": 0,
+          "room_type": "double",
+          "with": [
+            "noa"
+          ]
+        }
+      ],
+      "itai": [
+        {
+          "hotel_id": "H-ETH-2",
+          "quiet": false,
+          "steps": 4,
+          "room_type": "double",
+          "with": [
+            "ran"
+          ]
+        }
+      ],
+      "ran": [
+        {
+          "hotel_id": "H-ETH-2",
+          "quiet": false,
+          "steps": 4,
+          "room_type": "double",
+          "with": [
+            "itai"
+          ]
+        }
+      ],
+      "yael": [
+        {
+          "hotel_id": "H-ETH-2",
+          "quiet": false,
+          "steps": 4,
+          "room_type": "single",
+          "with": []
+        }
+      ]
+    },
+    "schedule": {
+      "noa": {
+        "2027-03-11": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "09:30",
+            "end": "12:30",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "name": "שייט שקיעה בים סוף",
+            "category": "relax",
+            "quiet": true,
+            "start": "17:00",
+            "end": "19:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-12": [
+          {
+            "activity_id": "A-ETH-02",
+            "name": "טיול ג'יפים בהרי אילת",
+            "category": "nature",
+            "quiet": false,
+            "start": "08:00",
+            "end": "13:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:15",
+            "end": "14:45",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-13": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-14": [
+          {
+            "activity_id": "A-ETH-08",
+            "name": "ספא ובריכת מים מינרליים",
+            "category": "relax",
+            "quiet": true,
+            "start": "10:00",
+            "end": "12:00",
+            "with": [
+              "dana"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:30",
+            "end": "14:00",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-15": [
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:00",
+            "end": "13:30",
+            "with": [
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "dana": {
+        "2027-03-11": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "09:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "name": "שייט שקיעה בים סוף",
+            "category": "relax",
+            "quiet": true,
+            "start": "17:00",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-12": [
+          {
+            "activity_id": "A-ETH-02",
+            "name": "טיול ג'יפים בהרי אילת",
+            "category": "nature",
+            "quiet": false,
+            "start": "08:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:15",
+            "end": "14:45",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-13": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-14": [
+          {
+            "activity_id": "A-ETH-08",
+            "name": "ספא ובריכת מים מינרליים",
+            "category": "relax",
+            "quiet": true,
+            "start": "10:00",
+            "end": "12:00",
+            "with": [
+              "noa"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:30",
+            "end": "14:00",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-15": [
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:00",
+            "end": "13:30",
+            "with": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "itai": {
+        "2027-03-11": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "09:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "name": "שייט שקיעה בים סוף",
+            "category": "relax",
+            "quiet": true,
+            "start": "17:00",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "name": "ברים בטיילת - ערב קוקטיילים",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "21:00",
+            "end": "23:30",
+            "with": [
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-12": [
+          {
+            "activity_id": "A-ETH-02",
+            "name": "טיול ג'יפים בהרי אילת",
+            "category": "nature",
+            "quiet": false,
+            "start": "08:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:15",
+            "end": "14:45",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "name": "בר ומועדון \"אלמוג\"",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-13": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "name": "בר ומועדון \"אלמוג\"",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-14": [
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:30",
+            "end": "14:00",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "name": "ברים בטיילת - ערב קוקטיילים",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "21:00",
+            "end": "23:30",
+            "with": []
+          }
+        ],
+        "2027-03-15": [
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:00",
+            "end": "13:30",
+            "with": [
+              "noa",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "ran": {
+        "2027-03-11": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "09:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "name": "שייט שקיעה בים סוף",
+            "category": "relax",
+            "quiet": true,
+            "start": "17:00",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "name": "ברים בטיילת - ערב קוקטיילים",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "21:00",
+            "end": "23:30",
+            "with": [
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-12": [
+          {
+            "activity_id": "A-ETH-02",
+            "name": "טיול ג'יפים בהרי אילת",
+            "category": "nature",
+            "quiet": false,
+            "start": "08:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:15",
+            "end": "14:45",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "name": "בר ומועדון \"אלמוג\"",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-13": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-14": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "09:00",
+            "end": "12:00",
+            "with": [
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:30",
+            "end": "14:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-15": [
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:00",
+            "end": "13:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      "yael": {
+        "2027-03-11": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "09:30",
+            "end": "12:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:00",
+            "end": "14:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "name": "שייט שקיעה בים סוף",
+            "category": "relax",
+            "quiet": true,
+            "start": "17:00",
+            "end": "19:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "name": "ברים בטיילת - ערב קוקטיילים",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "21:00",
+            "end": "23:30",
+            "with": [
+              "itai",
+              "ran"
+            ]
+          }
+        ],
+        "2027-03-12": [
+          {
+            "activity_id": "A-ETH-02",
+            "name": "טיול ג'יפים בהרי אילת",
+            "category": "nature",
+            "quiet": false,
+            "start": "08:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "13:15",
+            "end": "14:45",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "name": "בר ומועדון \"אלמוג\"",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "itai",
+              "ran"
+            ]
+          }
+        ],
+        "2027-03-13": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "10:00",
+            "end": "13:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "name": "בר ומועדון \"אלמוג\"",
+            "category": "nightlife",
+            "quiet": false,
+            "start": "20:30",
+            "end": "23:30",
+            "with": [
+              "itai"
+            ]
+          }
+        ],
+        "2027-03-14": [
+          {
+            "activity_id": "A-ETH-01",
+            "name": "שנורקלינג בשמורת חוף האלמוגים",
+            "category": "nature",
+            "quiet": true,
+            "start": "09:00",
+            "end": "12:00",
+            "with": [
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:30",
+            "end": "14:00",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          }
+        ],
+        "2027-03-15": [
+          {
+            "activity_id": "A-ETH-06",
+            "name": "מסעדה צמחונית \"הפרדס\"",
+            "category": "food",
+            "quiet": false,
+            "start": "12:00",
+            "end": "13:30",
+            "with": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          }
+        ]
+      }
+    },
+    "repeats": {
+      "A-ETH-01": [
+        "2027-03-11",
+        "2027-03-13",
+        "2027-03-14"
+      ],
+      "A-ETH-06": [
+        "2027-03-11",
+        "2027-03-12",
+        "2027-03-14",
+        "2027-03-15"
+      ],
+      "A-ETH-10": [
+        "2027-03-11",
+        "2027-03-14"
+      ],
+      "A-ETH-07": [
+        "2027-03-12",
+        "2027-03-13"
+      ]
+    },
+    "alone": [
+      {
+        "date": "2027-03-14",
+        "activity_id": "A-ETH-10",
+        "name": "ברים בטיילת - ערב קוקטיילים",
+        "traveler_id": "itai",
+        "could_join": []
+      }
+    ]
+  },
+  "previous_issues": [
+    {
+      "type": "unreported_wish",
+      "must_fix": true,
+      "traveler_ids": [
+        "noa"
+      ],
+      "date": null,
+      "item_ids": [
+        "A-ETH-02",
+        "A-ETH-06"
+      ],
+      "send_to": "itinerary",
+      "issue": "נועה ביקשה שקט אבל משובצת לטיול הג'יפים ולמסעדה \"הפרדס\" שאינם שקטים, וב-tradeoffs לא נאמר שהמשאלה שלה לא מתקיימת במלואה.",
+      "planner_response": "תוקן: נוסף ויתור שמסביר זאת"
+    },
+    {
+      "type": "thin_day",
+      "must_fix": true,
+      "traveler_ids": [
+        "ran",
+        "yael"
+      ],
+      "date": "2027-03-14",
+      "item_ids": [
+        "A-ETH-06"
+      ],
+      "send_to": "itinerary",
+      "issue": "ב-14 במרץ לרן וליעל יש רק ארוחה, בזמן שלנועה ולדנה יש ספא ולאיתי יש בילוי ערב.",
+      "planner_response": "תוקן: לרן וליעל נוסף שנורקלינג ביום ראשון בבוקר"
+    },
+    {
+      "type": "avoidable_alone",
+      "must_fix": true,
+      "traveler_ids": [
+        "itai"
+      ],
+      "date": null,
+      "item_ids": [
+        "A-ETH-07",
+        "A-ETH-10"
+      ],
+      "send_to": "itinerary",
+      "issue": "איתי יוצא לבד ב-13 במרץ (A-ETH-07) וב-14 במרץ (A-ETH-10), אף שדנה ויעל פנויות, יכולות להשתתף ויכולות לשלם בשני הערבים.",
+      "planner_response": "תוקן חלקית: יעל מצטרפת לאיתי ב-13 במרץ. ב-14 במרץ אי אפשר לצרף אף אחד, כי לא נשאר מספיק כסף לכרטיס נוסף"
+    },
+    {
+      "type": "unreported_cost_gap",
+      "must_fix": true,
+      "traveler_ids": [
+        "noa",
+        "dana"
+      ],
+      "date": null,
+      "item_ids": [
+        "H-ETH-1",
+        "H-ETH-2"
+      ],
+      "send_to": "itinerary",
+      "issue": "נועה ודנה ישנות בחדר זוגי במלון יקר יותר מזה של איתי ורן ומשלמות 3,510 ש\"ח כל אחת לעומת 3,350 ש\"ח של איתי ו-3,150 ש\"ח של רן, וב-tradeoffs לא נאמר שהן משלמות יותר בגלל המלון.",
+      "planner_response": "תוקן: נוסף ויתור על המחיר של נועה ודנה"
+    },
+    {
+      "type": "group_drop",
+      "must_fix": true,
+      "traveler_ids": [
+        "dana"
+      ],
+      "date": null,
+      "item_ids": [
+        "A-ETH-03"
+      ],
+      "send_to": "itinerary",
+      "issue": "המצפה התת-ימי הוסר לכל הקבוצה בגלל מגבלת המדרגות של דנה, בלי הסבר למה לא פיצלו את הקבוצה.",
+      "planner_response": "תוקן: נוסף הסבר למה הקבוצה לא פוצלה"
+    }
+  ]
+}

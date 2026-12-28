@@ -1,0 +1,39 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "הרצון של נועה לשקט לא מתמלא במלואו, כי טיול הג'יפים והמסעדה הצמחונית אינם שקטים, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-02", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "שנורקלינג, טיול הג'יפים, המסעדה הצמחונית ושני מקומות הבילוי חוזרים ביותר מיום אחד, והחזרות מוסברות ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1"],
+      "send_to": "itinerary",
+      "issue": "יעל משלמת 4850 ש״ח, יותר מכל אחד מהאחרים, בגלל החדר היחיד ב-H-ETH-1, והדבר מוסבר כעת ב-tradeoffs."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "מקבלת טבע בכל יום ומלון שקט, והפעילויות שאינן שקטות מוסברות." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון שלה עומדים במגבלת 10 המדרגות, ויש לה פעילות בכל יום." },
+    { "traveler_id": "itai", "summary": "מקבל ארוחה צמחונית בכל יום וחיי לילה בארבעה ערבים." },
+    { "traveler_id": "ran", "summary": "משלם 4250 ש״ח, בתוך התקציב האישי שלו, ויש לו תוכנית מלאה בכל יום." },
+    { "traveler_id": "yael", "summary": "יש לה תוכנית מלאה בכל יום, והתשלום הגבוה יותר על החדר היחיד מוסבר." }
+  ]
+}

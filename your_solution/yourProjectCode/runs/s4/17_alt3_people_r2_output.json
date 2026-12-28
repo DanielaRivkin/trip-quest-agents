@@ -1,0 +1,39 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["H-ATH-2", "A-ATH-06"],
+      "send_to": "budget",
+      "issue": "בקשת השקט של נועה מתקיימת רק חלקית בגלל המלון והטברנה שאינם שקטים, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ATH-06", "A-ATH-04", "A-ATH-03", "A-ATH-08"],
+      "send_to": "itinerary",
+      "issue": "הטברנה, הר ליקבטוס, הסיור בפלאקה והברים בגזי חוזרים כל אחד פעמיים, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ATH-2"],
+      "send_to": "itinerary",
+      "issue": "יעל משלמת 3910 ש\"ח, יותר מכל אחד מהאחרים, בגלל החדר ליחיד, וכעת הדבר מוסבר ב-tradeoffs."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה פעילות בכל יום מלא וטבע ביומיים, והפגיעה בבקשת השקט מוסברת." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון שלה בתוך מגבלת 10 המדרגות, ויש לה פעילות נפרדת עם נועה בזמן שהאחרים מטיילים." },
+    { "traveler_id": "itai", "summary": "הארוחות בטברנה מתאימות לצמחוני, ויש לו שני ערבי חיי לילה." },
+    { "traveler_id": "ran", "summary": "יש לו פעילות בכל יום מלא והוא משלם 3150 ש\"ח, בתוך התקציב האישי שלו." },
+    { "traveler_id": "yael", "summary": "יש לה פעילות בכל יום מלא, והתשלום הגבוה בגלל החדר ליחיד מוסבר; התוכנית תקפה רק אם תחדש את הדרכון." }
+  ]
+}

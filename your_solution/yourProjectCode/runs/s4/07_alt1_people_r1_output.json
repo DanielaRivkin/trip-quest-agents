@@ -1,0 +1,48 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "unreported_cost_gap",
+      "must_fix": true,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ETH-3"],
+      "send_to": "itinerary",
+      "issue": "יעל לבדה בחדר יחיד ב-H-ETH-3 ומשלמת 3,300 ש\"ח לעומת 3,060 ש\"ח של איתי ורן שבאותו מלון בחדר זוגי, ו-tradeoffs לא אומר שהיא משלמת יותר ולמה."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana"],
+      "date": null,
+      "item_ids": ["H-ETH-1"],
+      "send_to": "itinerary",
+      "issue": "נועה ודנה משלמות 3,695 ש\"ח כל אחת, יותר מהאחרים, בגלל המלון השקט, והפער וסיבתו מופיעים ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "המשאלה של נועה לשקט לא מתקיימת במלואה בטיול הג'יפים ובמסעדה, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "השנורקלינג, המסעדה ושני מקומות הבילוי הליליים חוזרים ביותר מיום אחד."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "מלון שקט ופעילויות טבע, והחריגות מהשקט מוסברות." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון עומדים במגבלת 10 המדרגות, ויש לה פעילות בכל יום." },
+    { "traveler_id": "itai", "summary": "אוכל צמחוני בכל יום וחיי לילה בארבעה ערבים." },
+    { "traveler_id": "ran", "summary": "משלם 3,060 ש\"ח, בתוך התקציב האישי, ויש לו פעילות בכל יום." },
+    { "traveler_id": "yael", "summary": "היעד לא דורש דרכון, אבל התוספת על החדר היחיד לא מדווחת." }
+  ]
+}

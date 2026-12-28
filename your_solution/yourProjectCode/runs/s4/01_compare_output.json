@@ -1,0 +1,69 @@
+{
+  "status": "no_option",
+  "comparison": [
+    {
+      "destination": "ETH",
+      "possible": false,
+      "package_id": "ETH-T3-L3",
+      "base_cost": 8920,
+      "remaining_group": 8080,
+      "remaining_personal": { "ran": 3180 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 7,
+      "summary": "היעד חסום בגלל abroad_only: בתרחיש הזה היעד חייב להיות מחוץ לישראל. אחרת הוא מאפשר לינה שקטה בלי שמישהו במלון נפרד לבדו, בשני מלונות."
+    },
+    {
+      "destination": "ATH",
+      "possible": false,
+      "package_id": "ATH-T2-L2",
+      "base_cost": 13535,
+      "remaining_group": 3465,
+      "remaining_personal": { "ran": 1905 },
+      "wishes_met": ["noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": ["noa: שקט"],
+      "activities_for_everyone": 6,
+      "summary": "היעד חסום בגלל הדרכון של יעל, שתקף עד 2027-05-20, ונדרש תוקף עד 2027-06-11 לפחות. גם בלי החסם, החבילה לכל החמישה לא משאירה את הרזרבה לפעילויות ואין בה לינה שקטה."
+    },
+    {
+      "destination": "LON",
+      "possible": false,
+      "package_id": "LON-T2-L3",
+      "base_cost": 22725,
+      "remaining_group": -5725,
+      "remaining_personal": { "ran": 235 },
+      "wishes_met": ["noa: שקט", "noa: טבע", "itai: חיי לילה"],
+      "wishes_not_met": [],
+      "activities_for_everyone": 7,
+      "summary": "כל החבילות חורגות מהתקציב הקבוצתי: בחבילה הזו העלות 22725 מול תקציב 17000. היתרון הוא לינה שקטה בלי שמישהו במלון נפרד לבדו."
+    }
+  ],
+  "recommendation": null,
+  "alternatives": [
+    {
+      "relaxes": ["abroad_only"],
+      "destination": "ETH",
+      "package_id": "ETH-T3-L3",
+      "explanation": "מוותרים על טיול בחוץ לארץ ונוסעים לאילת. כל החמישה יכולים לנסוע, לא נדרש חידוש דרכון, ויש אפשרות ללינה שקטה בלי שמישהו במלון נפרד לבדו. הקבוצה מתפצלת בין שני מלונות."
+    },
+    {
+      "relaxes": ["everyone_travels"],
+      "destination": "ATH",
+      "package_id": "ATH-PART-T2-L2",
+      "explanation": "מוותרים על השתתפות של יעל, שנשארת בבית, ונוסעים ארבעה לאתונה. זה שומר על טיול בחוץ לארץ, כולם באותו מלון והחבילה מכסה את הרזרבה לפעילויות. הלינה בחבילה אינה שקטה, ולדנה יש פעילויות ביעד שאינה יכולה להצטרף אליהן."
+    },
+    {
+      "relaxes": ["passport"],
+      "destination": "ATH",
+      "package_id": "ATH-T2-L2",
+      "explanation": "תקף רק אם יעל מחדשת את הדרכון לפני הטיול. אז כל החמישה יכולים לנסוע לאתונה ולשהות באותו מלון. מוותרים על לינה שקטה, והחבילה לא משאירה את הרזרבה לתוכנית פעילויות סבירה."
+    },
+    {
+      "relaxes": ["budget"],
+      "destination": "LON",
+      "package_id": "LON-T2-L3",
+      "explanation": "מוותרים על תקרת התקציב הקבוצתי: העלות 22725 מול תקציב 17000. כל החמישה יכולים לנסוע לחוץ לארץ, ויש אפשרות ללינה שקטה בלי שמישהו במלון נפרד לבדו. המגבלה האישית של רן נשארת, והמרווח שלו לפעילויות קטן מאוד."
+    }
+  ],
+  "issue_responses": []
+}

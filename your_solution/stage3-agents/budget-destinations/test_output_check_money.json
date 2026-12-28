@@ -1,0 +1,22 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "group_budget",
+      "must_fix": true,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "over_by": 90,
+      "send_to": "itinerary",
+      "issue": "העלות הכוללת, 17590 ש\"ח, חורגת ב-90 ש\"ח מהתקציב הקבוצתי של 17500 ש\"ח."
+    },
+    {
+      "type": "personal_budget",
+      "must_fix": true,
+      "traveler_ids": ["ran"],
+      "over_by": 110,
+      "send_to": "itinerary",
+      "issue": "העלות האישית של רן, 3310 ש\"ח, חורגת ב-110 ש\"ח מהתקרה האישית שלו, 3200 ש\"ח."
+    }
+  ],
+  "remaining_group": -90
+}

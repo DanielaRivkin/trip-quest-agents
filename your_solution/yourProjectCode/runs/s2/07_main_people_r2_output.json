@@ -1,0 +1,39 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "משאלת השקט של נועה אינה מתקיימת במלואה בטיול הג'יפים ובמסעדה הצמחונית, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["dana", "noa", "yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1", "H-ETH-3"],
+      "send_to": "itinerary",
+      "issue": "דנה ונועה משלמות 1,800 ש\"ח כל אחת על הלינה ויעל 1,000 ש\"ח, לעומת 760 ש\"ח שמשלמים איתי ורן כל אחד, והפער מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "שנורקלינג, המסעדה הצמחונית ושני מקומות הבילוי חוזרים ביותר מיום אחד, והדבר מוסבר ב-tradeoffs."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה פעילות שאינה ארוחה בכל יום ולינה במלון שקט, והחריגות ממשאלת השקט מוסברות." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון שלה במגבלת המדרגות, ופער מחיר הלינה מוסבר." },
+    { "traveler_id": "itai", "summary": "כל הארוחות צמחוניות ויש לו חיי לילה בארבעה ערבים." },
+    { "traveler_id": "ran", "summary": "תוכנית מלאה בכל יום, ונשארים לו 235 ש\"ח מהתקציב האישי." },
+    { "traveler_id": "yael", "summary": "תוכנית מלאה בכל יום, והתוספת על חדר היחיד מוסברת." }
+  ]
+}

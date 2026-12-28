@@ -1,0 +1,75 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "unreported_wish",
+      "must_fix": true,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "נועה ביקשה שקט אבל משובצת לטיול הג'יפים ולמסעדה \"הפרדס\" שאינם שקטים, וב-tradeoffs לא נאמר שהמשאלה שלה לא מתקיימת במלואה."
+    },
+    {
+      "type": "thin_day",
+      "must_fix": true,
+      "traveler_ids": ["ran", "yael"],
+      "date": "2027-03-14",
+      "item_ids": ["A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "ב-14 במרץ לרן וליעל יש רק ארוחה, בזמן שלנועה ולדנה יש ספא ולאיתי יש בילוי ערב."
+    },
+    {
+      "type": "avoidable_alone",
+      "must_fix": true,
+      "traveler_ids": ["itai"],
+      "date": null,
+      "item_ids": ["A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "איתי יוצא לבד ב-13 במרץ (A-ETH-07) וב-14 במרץ (A-ETH-10), אף שדנה ויעל פנויות, יכולות להשתתף ויכולות לשלם בשני הערבים."
+    },
+    {
+      "type": "unreported_cost_gap",
+      "must_fix": true,
+      "traveler_ids": ["noa", "dana"],
+      "date": null,
+      "item_ids": ["H-ETH-1", "H-ETH-2"],
+      "send_to": "itinerary",
+      "issue": "נועה ודנה ישנות בחדר זוגי במלון יקר יותר מזה של איתי ורן ומשלמות 3,510 ש\"ח כל אחת לעומת 3,350 ש\"ח של איתי ו-3,150 ש\"ח של רן, וב-tradeoffs לא נאמר שהן משלמות יותר בגלל המלון."
+    },
+    {
+      "type": "group_drop",
+      "must_fix": true,
+      "traveler_ids": ["dana"],
+      "date": null,
+      "item_ids": ["A-ETH-03"],
+      "send_to": "itinerary",
+      "issue": "המצפה התת-ימי הוסר לכל הקבוצה בגלל מגבלת המדרגות של דנה, בלי הסבר למה לא פיצלו את הקבוצה."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ETH-2"],
+      "send_to": "budget",
+      "issue": "יעל לבדה בחדר יחיד ומשלמת 3,750 ש\"ח, יותר מכל האחרים, והדבר מוסבר ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "יש חזרות בתוכנית: השנורקלינג ושני מקומות הבילוי מופיעים פעמיים כל אחד, והמסעדה \"הפרדס\" ארבע פעמים."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "יש לה טבע ומלון שקט, אבל חלק מהפעילויות אינן שקטות בלי שזה צוין, והתוספת שהיא משלמת על המלון לא צוינה." },
+    { "traveler_id": "dana", "summary": "כל המלון והפעילויות עומדים במגבלת המדרגות, אבל ההשמטה של המצפה לכולם והתוספת על המלון לא הוסברו כנדרש." },
+    { "traveler_id": "itai", "summary": "משאלת חיי הלילה והצמחונות מתקיימות, אבל בשני ערבים הוא יוצא לבד אף שיש מי שיכולות להצטרף." },
+    { "traveler_id": "ran", "summary": "נשאר בתוך התקציב האישי, אבל ב-14 במרץ יש לו רק ארוחה." },
+    { "traveler_id": "yael", "summary": "היעד מתאים לדרכון והתוספת על חדר יחיד מוסברת, אבל ב-14 במרץ יש לה רק ארוחה." }
+  ]
+}
