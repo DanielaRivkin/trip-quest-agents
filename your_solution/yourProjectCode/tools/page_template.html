@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תוכנית הטיול לנועה</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #12324a; --soft: #52697a; --line: #d5e0e6; --page: #eff5f7; --card: #ffffff;
+  --sea: #0b7a8c; --sea-pale: #dceff2; --meal: #a9bcc6; --stop: #b83a1b; --stop-pale: #fdeee9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 "Rubik", "Assistant", "Segoe UI", Arial, sans-serif; }
+main, header { max-width: 60rem; margin-inline: auto; padding-inline: 1.25rem; }
+header { padding-block: 2rem 0; }
+main { padding-block: 0 4rem; }
+h1 { font-size: 1.1rem; margin: 0 0 .75rem; color: var(--soft); font-weight: 600; }
+h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.2; margin: 0 0 .5rem; text-wrap: balance; }
+h3 { font-size: 1.25rem; margin: 2.75rem 0 .75rem; }
+h4 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+p { margin: 0 0 .75rem; max-width: 68ch; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+.soft { color: var(--soft); }
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--line); margin-bottom: 2rem; }
+.tabs button { background: none; border: 0; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: .6rem .9rem; }
+.tabs button[aria-selected=true] { border-color: var(--sea); font-weight: 700; }
+.lead { font-size: 1.15rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem; margin: 1.25rem 0 0; }
+.facts dt { color: var(--soft); }
+.facts dd { margin: 0; }
+.people { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+.people button { background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: .25rem .9rem; }
+.people button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+table { border-collapse: collapse; width: 100%; background: var(--card); }
+th, td { text-align: start; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+thead th { color: var(--soft); font-size: .9rem; }
+.matrix { table-layout: fixed; }
+.matrix .c-time { width: 7.5rem; } .matrix .c-who { width: 4.25rem; }
+.matrix thead th { position: sticky; top: 0; background: var(--card); z-index: 1; box-shadow: 0 1px 0 var(--line); border: 0; }
+.matrix .who { text-align: center; padding-inline: 2px; }
+.matrix .day th { background: var(--sea-pale); font-weight: 700; padding-block: .4rem; border: 0; }
+.matrix td.who { padding-block: 3px; height: 1px; }
+.mark { display: block; height: 100%; min-height: 2.6rem; border-radius: 4px; }
+.on .mark { background: var(--sea); }
+.meal .on .mark { background: var(--meal); }
+.ride .on .mark { background: var(--ink); }
+.off .mark { background: linear-gradient(var(--line), var(--line)) center / 10px 2px no-repeat; }
+.name { font-weight: 600; } .meal .name { font-weight: 400; }
+.matrix small { display: block; color: var(--soft); font-size: .88rem; }
+.picked tr.not-mine > *, .picked .other { opacity: .3; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wishes { list-style: none; margin: 0; padding: 0; }
+.wishes li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.wishes li[hidden] { display: none; }
+.why { color: var(--soft); display: block; }
+.fix { background: var(--card); padding: 1rem 1.25rem; margin-bottom: .75rem; border-radius: 6px; }
+.fix p { margin: 0 0 .5rem; max-width: 80ch; } .fix p:last-child { margin: 0; }
+.no { color: var(--stop); font-weight: 700; } .yes { color: var(--sea); font-weight: 700; }
+.ask { background: var(--stop-pale); padding: 1.25rem 1.5rem; border-radius: 6px; margin-block: 1.5rem; }
+.ask h3 { margin-top: 0; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .75rem; }
+.options button { display: flex; flex-direction: column; text-align: start; background: var(--card); border: 2px solid var(--line); border-radius: 6px; padding: .9rem 1rem; }
+.options button[aria-pressed=true] { border-color: var(--stop); }
+.options b { font-size: 1.1rem; }
+details { margin-top: 1rem; } summary { cursor: pointer; color: var(--sea); font-weight: 600; }
+.log { padding-inline-start: 1.75rem; } .log li { padding-block: .3rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+footer { margin-top: 3rem; color: var(--soft); font-size: .9rem; }
+@media (max-width: 42rem) {
+  .matrix .c-time { width: 1px; } .matrix .time { padding: 0; font-size: 0; overflow: hidden; }
+  .matrix .c-who { width: 2.35rem; } .matrix .who { font-size: .8rem; } .matrix th, .matrix td { padding-inline: .5rem; }
+  .matrix .who { padding-inline: 1px; } .matrix td.who { padding-block: 2px; } .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: .6rem; }
+}
+@media (min-width: 42.01rem) { .matrix small .t { display: none; } }
+@media print { .tabs, .people { display: none; } section[hidden], article[hidden] { display: block !important; } }
+</style>
+</head>
+<body>
+<header>
+<h1>תוכנית הטיול לנועה</h1>
+<div class="tabs" role="tablist" aria-label="תרחישים">{{TABS}}</div>
+</header>
+<main>
+{{SECTIONS}}
+<footer>העמוד נבנה בסקריפט מהקבצים שב-<code>outputs</code>, בלי AI. מזהים של מלונות הוחלפו בשמות, ותאריכים וסכומים עוצבו לקריאה. שאר הטקסטים הם של הסוכנים. העולם והמחירים הם של האתגר, ולא אמיתיים.</footer>
+</main>
+<script>
+const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+function openScenario(id) {
+  if (!document.getElementById("scenario-" + id)) id = "{{FIRST}}";
+  all("main > section").forEach(s => { s.hidden = s.id !== "scenario-" + id; });
+  all("[role=tab]").forEach(t => {
+    const on = t.dataset.open === id;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+  });
+}
+all("[role=tab]").forEach((tab, n, tabs) => {
+  tab.onclick = () => { openScenario(tab.dataset.open); history.replaceState(null, "", "#" + tab.dataset.open); };
+  tab.onkeydown = e => {
+    const step = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
+    if (step) { const next = tabs[(n + step + tabs.length) % tabs.length]; next.focus(); next.click(); }
+  };
+});
+all("[data-plan]").forEach(b => b.onclick = () => {
+  const section = b.closest("section");
+  all("[data-plan]", section).forEach(x => x.setAttribute("aria-pressed", x === b));
+  all("article", section).forEach(a => { a.hidden = a.id !== b.dataset.plan; });
+});
+all("[data-person]").forEach(b => b.onclick = () => {
+  const plan = b.closest("article"), who = b.dataset.person;
+  all("[data-person]", plan).forEach(x => x.setAttribute("aria-pressed", x === b));
+  plan.classList.toggle("picked", !!who);
+  all("tr[data-who]", plan).forEach(r => r.classList.toggle("not-mine", !!who && !r.dataset.who.split(" ").includes(who)));
+  all("td[data-col]", plan).forEach(c => c.classList.toggle("other", !!who && c.dataset.col !== who));
+  all(".wishes li", plan).forEach(li => { li.hidden = !!who && li.dataset.for !== who; });
+  const none = plan.querySelector(".none");
+  if (none) none.hidden = !who || all(".wishes li", plan).some(li => !li.hidden);
+});
+openScenario(location.hash.slice(1));
+</script>
+</body>
+</html>
