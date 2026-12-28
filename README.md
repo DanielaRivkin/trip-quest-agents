@@ -10,9 +10,9 @@
 
 **איך מריצים:** פותחים את תיקיית הריפו ב-Claude Code וכותבים `Use the travel-agent to plan scenario s1`. התוכנית והיומן נשמרים ב-`your_solution/outputs/`. לא צריך מפתח API. [הוראות מלאות](your_solution/yourProjectCode/README.md)
 
-[![עמוד התוכנית לנועה: טבלה שמראה מי משתתף בכל פעילות](your_solution/trip-page/preview.png)](your_solution/trip-page/index.html)
+[![עמוד התוכנית לנועה: טבלה שמראה מי משתתף בכל פעילות](your_solution/trip-page/preview.png)](https://danielarivkin.github.io/trip-quest-agents/your_solution/trip-page/)
 
-*התוצאה כפי שנועה רואה אותה: מי משתתף בכל פעילות, כמה כל אחד משלם, על מה ויתרו ולמה. כדי לפתוח את [העמוד המלא](your_solution/trip-page/index.html) מורידים את הקובץ.*
+*התוצאה כפי שנועה רואה אותה: מי משתתף בכל פעילות, כמה כל אחד משלם, על מה ויתרו ולמה. [לפתיחת העמוד המלא](https://danielarivkin.github.io/trip-quest-agents/your_solution/trip-page/)*
 
 ## הבעיה
 
