@@ -69,6 +69,8 @@ details { margin-top: 1rem; } summary { cursor: pointer; color: var(--sea); font
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 footer { margin-top: 3rem; color: var(--soft); font-size: .9rem; }
 @media (max-width: 42rem) {
+  table:not(.matrix) { font-size: .9rem; } table:not(.matrix) :is(th, td) { padding-inline: .3rem; }
+  table:not(.matrix) .num { white-space: normal; min-width: 5.5rem; }
   .matrix .c-time { width: 1px; } .matrix .time { padding: 0; font-size: 0; overflow: hidden; }
   .matrix .c-who { width: 2.35rem; } .matrix .who { font-size: .8rem; } .matrix th, .matrix td { padding-inline: .5rem; }
   .matrix .who { padding-inline: 1px; } .matrix td.who { padding-block: 2px; } .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: .6rem; }
