@@ -1,0 +1,48 @@
+{
+  "verdict": "veto",
+  "issues": [
+    {
+      "type": "evening_alone",
+      "must_fix": true,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "נועה נשארת לבד בארבעה ערבים (2027-03-11, 2027-03-12, 2027-03-13, 2027-03-14) בזמן שכל השאר יוצאים, אף שדנה, רן ויעל לא ביקשו חיי לילה ויכולים להישאר איתה."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa"],
+      "date": null,
+      "item_ids": ["A-ETH-02", "A-ETH-06"],
+      "send_to": "itinerary",
+      "issue": "משאלת השקט של נועה אינה מתקיימת במלואה בגלל טיול הג'יפים והמסעדה הצמחונית, והדבר מוסבר בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1", "H-ETH-3"],
+      "send_to": "itinerary",
+      "issue": "על הלינה נועה ודנה משלמות 1,800 ש\"ח כל אחת ויעל 1,000 ש\"ח על חדר יחיד, לעומת 760 ש\"ח לאיתי ולרן, והפערים מוסברים בפשרות."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
+      "date": null,
+      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "send_to": "itinerary",
+      "issue": "השנורקלינג, המסעדה הצמחונית, הבר והמועדון וערב הקוקטיילים חוזרים על עצמם, והחזרות מוסברות בפשרות."
+    }
+  ],
+  "travelers_checked": [
+    { "traveler_id": "noa", "summary": "ימים מלאים ומלון שקט, אבל היא נשארת לבד בארבעה ערבים." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון עומדים במגבלת המדרגות שלה, והפער במחיר הלינה מוסבר." },
+    { "traveler_id": "itai", "summary": "המסעדה בתוכנית מתאימה לצמחונים ומשאלת חיי הלילה מתקיימת." },
+    { "traveler_id": "ran", "summary": "ימים מלאים ולא נמצאה בעיה בלינה או בפעילויות." },
+    { "traveler_id": "yael", "summary": "ימים מלאים, והיא לבד בחדר ומשלמת יותר מאיתי ורן, כפי שמוסבר בפשרות." }
+  ]
+}

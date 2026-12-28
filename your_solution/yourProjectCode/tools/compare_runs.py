@@ -36,14 +36,15 @@ def row(world, scenario, plan, trace):
     return [("אין פתרון, חלופות: " if plan["status"] == "infeasible" else "") + where, max(e["round"] for e in trace),
             sum(e["action"] == "veto" for e in trace), sum(len(r["hard_violations"]) for r in results),
             "; ".join(str(empty_days(r)[0]) for r in results), sum(empty_days(r)[1] for r in results), sum(bool(a["could_join"]) for r in results for a in r["alone"]),
+            sum(len(r["evenings_alone"]) for r in results),
             f"{len(errors)} / {len(warnings)}"]
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     folders = [SOLUTION / "outputs", *sorted((SOLUTION / "stability").glob("run*"))]
-    print("| תרחיש | הרצה | יעד ועלות בש\"ח | סבבים | פסילות | הפרות | ימים בלי פעילות | מתוכם, לאחרים הייתה | לבד בלי צורך | שגיאות / אזהרות בבודק |")
-    print("|---|---|---|---|---|---|---|---|---|---|")
+    print("| תרחיש | הרצה | יעד ועלות בש\"ח | סבבים | פסילות | הפרות | ימים בלי פעילות | מתוכם, לאחרים הייתה | לבד בלי צורך | ערבים לבד | שגיאות / אזהרות בבודק |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
     for sid in ("s1", "s2", "s3", "s4"):
         scenario = v.load(ROOT / "instructions_and_data" / "scenarios" / f"{sid}.json")
         for n, folder in enumerate(folders, 1):

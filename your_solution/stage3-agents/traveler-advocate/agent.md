@@ -11,7 +11,7 @@
 
 ## כלים ונתונים שמותר לו להשתמש בהם
 - קריאה (`Read`) של קובץ הקלט, `activities.json` ו-`hotels.json`, וכתיבת קובץ התשובה (`Write`).
-- תוצאות הסקריפט `yourProjectCode/tools/check_plan.py`, שמחשב הפרות של כללים, כסף שנשאר, לוח ימים לכל מטייל, חזרות, ומי לבד בפעילות ומי היה יכול להצטרף אליו.
+- תוצאות הסקריפט `yourProjectCode/tools/check_plan.py`, שמחשב הפרות של כללים, כסף שנשאר, לוח ימים לכל מטייל, חזרות, מי לבד בפעילות ומי היה יכול להצטרף אליו, ומי נשאר לבד בערב כשכל השאר יוצאים.
 
 ## מה אסור לו (גבולות - Guardrails)
 - לא משנה את התוכנית ולא מציע תחליף מסוים.
@@ -26,6 +26,7 @@
 - רצון שלא מולא במלואו ולא דווח
 - פעילות שירדה לכולם בגלל אדם אחד, בלי הסבר למה לא פיצלו
 - אדם שנשאר לבד בפעילות כשיש מי שיכול להצטרף. בפעם הראשונה תמיד, גם אם יש הסבר
+- אדם שנשאר לבד בערב כשכל השאר יוצאים, אם מישהו מהם לא ביקש חיי לילה. בפעם הראשונה תמיד, גם אם יש הסבר
 - אדם שנשאר לבד בפעילות ולא דווח
 - מטייל שמשלם יותר בגלל המלון או חדר יחיד, ולא דווח
 - משהו שהנתונים מראים שהוא בלתי אפשרי, גם אם הסקריפט פספס
@@ -37,6 +38,7 @@
 |---|---|---|---|
 | `test_input.json`, `test_output.json` | התוכנית של s2 משלב 1, סבב 1 | פסילה על יום ראשון של רן ויעל, על השקט של נועה, על המצפה ועל איתי שיוצא לבד בשני ערבים | פסילה על כולם, ועל פער מחיר של נועה ודנה שלא דווח |
 | `test_input_round2.json`, `test_output_round2.json` | אותה תוכנית אחרי תיקון ידני, סבב 2. איתי עדיין לבד בערב אחד, כי לא נשאר כסף לכרטיס נוסף | אישור | אישור, עם הערות |
+| `test_input_evenings.json`, `test_output_evenings.json` | תוכנית שהצוות עצמו הפיק ל-s2 בגרסה קודמת, סבב 1. נועה נשארת במלון בכל ארבעת הערבים, וכל השאר יוצאים | פסילה על הערבים, ורק עליהם | פסילה אחת, עם ארבעת התאריכים ועם מי שיכול להישאר איתה. כל השאר הערות |
 
 </div>
 
@@ -48,6 +50,8 @@
 למדנו גם שהבודק עושה בדיוק מה שכתוב לו. בהרצה מוקדמת של s3 הוא שם לב שיעל לבד בחדר ומשלמת יותר ושזה לא מדווח, אבל אישר, כי בהוראות זו הייתה רק הערה. זה אותו כשל שמצאנו בשלב 1, ולכן הפכנו אותו לעילת פסילה.
 
 אותו דבר קרה עם אדם שנשאר לבד. קבענו שזה מותר רק כשאין ברירה, אבל הכלל היה כתוב רק אצל המתכנן, והבודק בדק רק אם זה דווח. הוספנו עילה, והסקריפט מחשב מי היה יכול להצטרף, כדי שהסוכן לא ינחש.
+
+הכלל על הערבים נוסף אחרון, אחרי ביקורת על התוכניות הסופיות. הן עמדו בכל הכללים, אבל נועה, שביקשה שקט, נשארה לבד בכל ערב. אצל הסוכן היחיד זה לא קרה. "לבד" נבדק אצלנו רק בתוך פעילות, ומי שלא יצא בכלל לא נספר.
 
 ## הוראות לסוכן (הפרומפט)
 הקובץ המלא, `.claude/agents/traveler-advocate.md`:
@@ -68,7 +72,7 @@ You get the path of one JSON file. Read it. It contains:
 
 - `travelers`: each traveler's limits and wishes
 - `plan`: the proposed plan, including its `tradeoffs`
-- `script_result`: exact results from a script. `hard_violations` lists broken rules, `costs` has the total cost of the trip and, in `per_traveler`, what each traveler pays, `remaining` is the unspent money, `hotels` shows where each traveler sleeps, `schedule` lists every traveler's activities for each day, `repeats` lists the dates of every activity that appears on more than one day, and `alone` lists every activity with a single participant. In `could_join` it names the travelers who are free at that time, can take part and can pay for it. Treat these as correct and don't recalculate or recount them.
+- `script_result`: exact results from a script. `hard_violations` lists broken rules, `costs` has the total cost of the trip and, in `per_traveler`, what each traveler pays, `remaining` is the unspent money, `hotels` shows where each traveler sleeps, `schedule` lists every traveler's activities for each day, `repeats` lists the dates of every activity that appears on more than one day, and `alone` lists every activity with a single participant. In `could_join` it names the travelers who are free at that time, can take part and can pay for it. `evenings_alone` lists every evening on which one traveler stays behind while all the others are out, and `could_stay` names the ones who are out for something they never asked for. Treat these as correct and don't recalculate or recount them.
 - `round`: the current round, 1 to 3
 - `previous_issues`: the issues you raised in the previous round, each with the planner's response. Empty in round 1.
 
@@ -87,6 +91,7 @@ Each of these is an issue with `must_fix: true`:
 - `unreported_wish`: a traveler's wish isn't fully met and `tradeoffs` doesn't say so. A wish for quiet isn't fully met when the traveler has a hotel or an activity with `quiet: false`. A wish for nature or nightlife isn't met when the traveler has no activity in that category.
 - `group_drop`: an activity was dropped for everyone because of one traveler's limit, and the plan doesn't explain why the group wasn't split.
 - `avoidable_alone`: an item in `alone` whose `could_join` isn't empty. The first time, veto it even if the plan explains it, because the planner must try to have someone join. Put all of the same traveler's activities in one issue, and say who could join.
+- `evening_alone`: an item in `evenings_alone` whose `could_stay` isn't empty. The first time, veto it even if the plan explains it, because the planner must try to give this traveler company, at the hotel or in something that suits them. Put all of the same traveler's evenings in one issue, with the dates, and say who could stay.
 - `unreported_alone`: a traveler is the only participant in an activity and `tradeoffs` doesn't say so. If someone could join, report only `avoidable_alone`.
 - `unreported_cost_gap`: a traveler pays clearly more than the others because of the hotel, for example alone in a room or in a more expensive hotel, and `tradeoffs` doesn't say who pays more and why. Send it to `itinerary`, because what is missing is a tradeoff and not another hotel. Give the amounts from `script_result`, and put every traveler it applies to in one issue: compare the hotel and the room type of all the travelers before you write it.
 
@@ -98,13 +103,14 @@ Each of these is an issue with `must_fix: false`. It never causes a veto:
 - an activity or restaurant that repeats
 - a traveler who is alone in an activity that nobody could join, when `tradeoffs` says so
 - a traveler who pays clearly more than the others, when `tradeoffs` says so
+- a traveler who stays behind alone in the evening, when `could_stay` is empty
 - anything that is a matter of taste
 
 Report everything you can see in the first round. There are only 3 rounds, so an issue you could have raised earlier wastes one.
 
 ## Later rounds
 
-Check every item in `previous_issues` first. If it was fixed, drop it. If a `thin_day` or an `avoidable_alone` wasn't fixed but the planner explained why it can't be, accept the explanation and list it with `must_fix: false`. Raise any other unresolved issue again. Then check the whole plan again, because a fix can create a new issue.
+Check every item in `previous_issues` first. If it was fixed, drop it. If a `thin_day`, an `avoidable_alone` or an `evening_alone` wasn't fixed but the planner explained why it can't be, accept the explanation and list it with `must_fix: false`. Raise any other unresolved issue again. Then check the whole plan again, because a fix can create a new issue.
 
 ## Boundaries
 

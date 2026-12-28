@@ -2,8 +2,8 @@
   "scenario_id": "s4",
   "round": 1,
   "alternative": {
-    "relaxes": "לא כולם נוסעים",
-    "explanation": "מוותרים על השתתפות של יעל, שנשארת בבית, ונוסעים ארבעה לאתונה. זה שומר על טיול בחוץ לארץ, כולם באותו מלון והחבילה מכסה את הרזרבה לפעילויות. הלינה בחבילה אינה שקטה, ולדנה יש פעילויות ביעד שאינה יכולה להצטרף אליהן."
+    "relaxes": "חידוש דרכון",
+    "explanation": "תקף רק אם יעל מחדשת את הדרכון לפני הנסיעה, כך שיהיה תקף לפחות עד 2027-06-11. עלות החידוש אינה כלולה במחיר החבילה. מה שמתאפשר: כל חמשת המטיילים טסים לאתונה ולנים באותו מלון. מה שנפסל: לינה שקטה לנועה, והחבילה אינה משאירה את הרזרבה המקובלת לפעילויות, כך שהתוכנית תצטרך להיות מצומצמת יותר. חלק מהאתרים באתונה אינם מתאימים לדנה."
   },
   "travelers": [
     {
@@ -50,6 +50,16 @@
       "personal_budget_ils": 4500,
       "wishes": [],
       "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "passport_expires": "2027-05-20",
+      "max_steps": null,
+      "dietary": null,
+      "personal_budget_ils": null,
+      "wishes": [],
+      "notes": "הדרכון פג ב-20 במאי 2027"
     }
   ],
   "dates": [
@@ -75,7 +85,7 @@
     }
   ],
   "package": {
-    "package_id": "ATH-PART-T2-L2",
+    "package_id": "ATH-T2-L2",
     "destination": "ATH",
     "hotels": [
       {
@@ -85,15 +95,21 @@
           {
             "room_type": "double",
             "traveler_ids": [
-              "ran",
-              "noa"
+              "noa",
+              "dana"
             ]
           },
           {
             "room_type": "double",
             "traveler_ids": [
-              "dana",
-              "itai"
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "yael"
             ]
           }
         ]
@@ -103,7 +119,7 @@
     "last_activity_until": "15:30"
   },
   "money_left": {
-    "group": 6620,
+    "group": 3465,
     "personal": {
       "ran": 1905
     }

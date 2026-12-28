@@ -11,6 +11,7 @@ Usage, from the root of the repo:
 import json
 import shutil
 import sys
+import time
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -22,6 +23,7 @@ from handoff import build_plan, find_package, planner_input  # noqa: E402
 RUNS = ROOT / "your_solution" / "yourProjectCode" / "runs"
 OUTPUTS = ROOT / "your_solution" / "outputs"
 MAX_ROUNDS = 3
+WRITE_ATTEMPTS = 5
 MAX_ALTERNATIVES = 3
 RELAX_NAMES = {"budget": "הגדלת התקציב", "passport": "חידוש דרכון", "abroad_only": "ויתור על חו\"ל",
                "everyone_travels": "לא כולם נוסעים"}
@@ -37,6 +39,10 @@ AGENTS = {"compare": "budget-destinations", "revise": "budget-destinations", "mo
 
 def shekels(amount):
     return f"{amount:,.0f} ש\"ח"
+
+
+def join(names):
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} ו{names[-1]}"
 
 
 def city(dest):
@@ -55,7 +61,15 @@ class Desk:
 
     def write(self, path, data):
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+        for attempt in range(WRITE_ATTEMPTS):
+            try:
+                path.write_text(text, encoding="utf-8", newline="\n")
+                return
+            except OSError:  # on Windows another program can hold a file for a moment
+                if attempt == WRITE_ATTEMPTS - 1:
+                    raise
+                time.sleep(0.5)
 
     def log(self, agent, action, summary, round_number=1, track=None):
         if track and track["relaxes"]:
@@ -103,22 +117,45 @@ class Desk:
                                   for c in budget["comparison"])
             rows.append({"issue": "היה צריך לבחור יעד אחד", "decision": f"נבחרה {city(track['destination'])}",
                          "reason": f"{budget['recommendation']['reason']} ההשוואה המלאה: {compared}"})
-        if len(package["lodging"]) > 1:
-            where, per_person = [], {}
-            for stay in package["lodging"]:
-                hotel = WORLD.hotels[stay["hotel_id"]]
-                guests = [i for r in stay["rooms"] for i in r["traveler_ids"]]
-                where.append(f"{', '.join(self.names[i] for i in guests)} ב-{stay['hotel_id']}")
-                nights = (v.d_of(stay["check_out"]) - v.d_of(stay["check_in"])).days
-                for r in stay["rooms"]:
-                    for i in r["traveler_ids"]:
-                        per_person[i] = hotel["room_price_per_night"][r["room_type"]] * nights / len(r["traveler_ids"])
+        if "passport" in track["relaxes"]:
+            blocked = compare(self.scenario)["destinations"][track["destination"]]["without_blocked_travelers"]
+            total = build_plan(self.scenario, track["package_id"], track["proposal"], track["relaxes"])["budget"]["total"]
+            rows.append({"issue": f"חידוש הדרכון של {join([self.names[i] for i in blocked['staying_home']])} לא נכלל בעלות",
+                         "decision": f"נשארים {shekels(self.scenario['group_budget_ils'] - total)} מתקציב הקבוצה",
+                         "reason": "אין בנתונים מחיר לחידוש, וצריך לבדוק אותו לפני שמזמינים"})
+        return rows + self.lodging_tradeoffs(package)
+
+    def lodging_tradeoffs(self, package):
+        """Who sleeps where, with whom and for how much. The planner never sees hotel prices, so the script writes it."""
+        rows, rooms, per_person, places = [], [], {}, []
+        for stay in package["lodging"]:
+            hotel = WORLD.hotels[stay["hotel_id"]]
+            nights = (v.d_of(stay["check_out"]) - v.d_of(stay["check_in"])).days
+            for r in stay["rooms"]:
+                rooms.append((stay["hotel_id"], r["room_type"], join([self.names[i] for i in r["traveler_ids"]])))
+                for i in r["traveler_ids"]:
+                    per_person[i] = hotel["room_price_per_night"][r["room_type"]] * nights / len(r["traveler_ids"])
+            places.append((hotel["name"].split(" - ")[0], hotel, [i for r in stay["rooms"] for i in r["traveler_ids"]]))
+        if len(places) > 1:
             goals = package["lodging_goals"]
             why = ("זו החלוקה הזולה ביותר שבה מי שביקש שקט ישן במלון שקט" if "cheapest_quiet" in goals or
                    "cheapest_quiet_nobody_alone" in goals else "זו החלוקה הזולה ביותר שמתאימה למגבלות של כולם")
-            rows.append({"issue": "הקבוצה מתפצלת בין מלונות, והמחיר לאדם לא שווה", "decision": "; ".join(where),
-                         "reason": f"{why}. הלינה עולה בין {shekels(min(per_person.values()))} "
-                                   f"ל-{shekels(max(per_person.values()))} לאדם"})
+            rows.append({"issue": "הקבוצה מתפצלת בין מלונות",
+                         "decision": "; ".join(f"{join([self.names[i] for i in guests])} ב{name}" for name, _, guests in places),
+                         "reason": f"{why}. " + ". ".join(f"{name}: {h['stars']} כוכבים, {h['notes']}" for name, h, _ in places)})
+        doubles = [hotel_id for hotel_id, kind, _ in rooms if kind == "double"]
+        if len(rooms) > 1:
+            swap = ". החלפה בין החדרים הזוגיים באותו מלון לא משנה את המחיר" if len(doubles) > len(set(doubles)) else ""
+            rows.append({"issue": "התרחיש לא אומר מי מעדיף לחלוק חדר עם מי",
+                         "decision": "; ".join(who + (" בחדר ליחיד" if kind == "single" else " בחדר זוגי") for _, kind, who in rooms),
+                         "reason": f"החדרים חולקו לפי הסדר ברשימת המטיילים{swap}"})
+        if len(set(per_person.values())) > 1:
+            single = [who for _, kind, who in rooms if kind == "single"]
+            causes = [f"{join(single)} בחדר ליחיד, כי מספר האנשים במלון לא זוגי"] if single else []
+            causes += ["המלונות במחירים שונים"] if len(places) > 1 else []
+            rows.append({"issue": "הלינה לא עולה אותו דבר לכולם",
+                         "decision": ", ".join(f"{self.names[i]} {shekels(per_person[i])}" for i in self.names if i in per_person),
+                         "reason": ". ".join(causes)})
         return rows
 
     def review(self, track):
@@ -211,11 +248,14 @@ class Desk:
         must = []
         for agent, answer in (("budget", money), ("advocate", people)):
             blocking = [i for i in answer["issues"] if i.get("must_fix")]
-            for issue in blocking:
-                self.log(agent, "veto", issue["issue"], track["round"], track)
+            comments = "; ".join(i["issue"] for i in answer["issues"] if not i.get("must_fix"))
+            notes = f". הערות: {comments}" if comments else ""
+            for n, issue in enumerate(blocking, 1):
+                # Comments never cause a veto, but they are written next to it so that they aren't lost.
+                last = n == len(blocking)
+                self.log(agent, "veto", issue["issue"].rstrip(".") + (notes if last else ""), track["round"], track)
             if not blocking:
-                comments = "; ".join(i["issue"] for i in answer["issues"])
-                self.log(agent, "approve", "מאשר" + (f". הערות: {comments}" if comments else ""), track["round"], track)
+                self.log(agent, "approve", f"מאשר{notes}", track["round"], track)
             must += blocking
         if track["violations"] and not must:
             # Safety net: a broken rule never gets through, even if both reviewers missed it.

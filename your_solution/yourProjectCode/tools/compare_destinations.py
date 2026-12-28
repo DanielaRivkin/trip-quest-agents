@@ -68,8 +68,12 @@ def lodging_options(scenario, dest, ids):
                 continue
             if len(guests) == 1:
                 alone += guests
-            # A traveler with a personal cap shares a room whenever possible.
-            guests.sort(key=lambda i: (people[i]["personal_budget_ils"] is None, ids.index(i)))
+            # Rooms follow the order of the scenario. With an odd number someone is alone in a room, and that
+            # isn't a traveler with a personal cap whenever somebody else can take it.
+            free = [i for i in guests if people[i]["personal_budget_ils"] is None]
+            if len(guests) % 2 and guests[-1] not in free and free:
+                guests.remove(free[-1])
+                guests.append(free[-1])
             rooms = [guests[n:n + 2] for n in range(0, len(guests), 2)]
             rooms = [{"room_type": "double" if len(r) == 2 else "single", "traveler_ids": r} for r in rooms]
             nightly += sum(hotel["room_price_per_night"][r["room_type"]] for r in rooms)

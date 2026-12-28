@@ -15,7 +15,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_plan import ROOT, check  # noqa: E402
-from compare_destinations import WORLD, v  # noqa: E402
+from compare_destinations import WORLD, compare, v  # noqa: E402
 from desk import RELAX_NAMES  # noqa: E402
 
 DATA = ROOT / "instructions_and_data"
@@ -30,6 +30,8 @@ KINDS = {"nature": "טבע", "culture": "תרבות", "relax": "רוגע", "nigh
 AGENTS = {"travel_agent": "סוכן הנסיעות", "budget": "תקציב ויעדים", "itinerary": "מתכנן המסלול", "advocate": "נציג המטיילים"}
 ACTIONS = {"propose": "הצעה", "veto": "פסילה", "revise": "תיקון", "approve": "אישור", "escalate": "פנייה לנועה"}
 NIS = 'ש"ח'
+PACKAGE = r"[A-Z]{3}(?:-PART)?-T\d-L\d"
+PACKAGE_HOTELS = {}  # package code: the hotels in it, for the scenario on the page
 
 
 def money(amount):
@@ -44,7 +46,9 @@ def clean(text):
     """The agents' text as it is, with hotel names instead of ids and with readable dates and sums."""
     text = re.sub(r"(מלון(?: השקט)? )(H-[A-Z]{3}-\d)", lambda m: m[1] + hotel(m[2]).removeprefix("מלון "), text)
     text = re.sub(r"(?:(?<!\w)([בלמ])-)?(H-[A-Z]{3}-\d)", lambda m: (m[1] or "") + hotel(m[2]), text)
-    text = re.sub(r", [A-Z]{3}-T\d-L\d,", ",", text)
+    text = re.sub(rf" \({PACKAGE}\)|(?<=,) {PACKAGE},", "", text)
+    text = re.sub(rf"(?:([בלמ])-)?(?:החבילה )?({PACKAGE})",
+                  lambda m: f"{'ה' if not m[1] else m[1]}חבילה עם {PACKAGE_HOTELS.get(m[2], m[2])}", text)
     text = re.sub(r"(\d{4})-(\d\d)-(\d\d)", lambda m: f"{int(m[3])}.{int(m[2])}.{m[1]}", text)
     text = re.sub(r"(?<![\d.,])\d{4,6}(?![\d.,]*\d)", lambda m: f"{int(m[0]):,}", text)
     return re.sub(r"(?<=\s)-[\d,]*\d", lambda m: f'<bdi dir="ltr">{m[0]}</bdi>', escape(text, quote=False))
@@ -158,6 +162,12 @@ def section(sid):
     scenario, plan = v.load(DATA / "scenarios" / f"{sid}.json"), v.load(OUTPUTS / f"trip_plan_{sid}.json")
     trace = v.load(OUTPUTS / f"trace_{sid}.json")
     names = {t["id"]: t["name"] for t in scenario["travelers"]}
+    PACKAGE_HOTELS.clear()
+    for d in compare(scenario)["destinations"].values():
+        for group in filter(None, (d, d.get("without_blocked_travelers"))):
+            for row in group["packages"]:
+                stays = group["lodging_options"][row["package_id"].split("-")[-1]]["lodging"]
+                PACKAGE_HOTELS[row["package_id"]] = join([hotel(s["hotel_id"]) for s in stays])
     start, end = (date.fromisoformat(scenario["trip"][k]) for k in ("start_date", "end_date"))
     when = f"{start.day} עד {end.day} ב{MONTHS[end.month - 1]} {end.year}"
     title = scenario["title"].split(": ")[-1]
@@ -170,10 +180,12 @@ def section(sid):
                 + (f'<div class="ask"><h3>שאלה לנועה</h3><p>{clean(question)}</p></div>' if question else "")
                 + plan_article(scenario, plan, names, f"{sid}-plan"))
     else:
-        intro, *parts = re.split(r"\(\d\) ", plan["question_for_human"])
+        intro, *parts = re.split(r"\((?:\d|[א-ג])\) ", plan["question_for_human"])
         parts = [re.sub(r"[;?]?\s*(או)?\s*$", "", p.strip()) for p in parts]
         options = plan["alternatives"]
-        if len(parts) != len(options):  # the question isn't a numbered list: show it whole
+        in_order = len(parts) == len(options) and all(
+            str(o["budget"]["total"]) in text.replace(",", "") for o, text in zip(options, parts))
+        if not in_order:  # the question isn't a list in the order of the plans: show it whole
             intro, parts = plan["question_for_human"], [""] * len(options)
         buttons = "".join(
             f'<button type="button" data-plan="{sid}-{n}" aria-pressed="{"true" if n == 1 else "false"}">'

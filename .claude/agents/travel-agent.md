@@ -42,6 +42,8 @@ If `next` returns the same calls with `answer_arrived: true` for some of them, t
 
 { "violated_constraints": ["one sentence for each constraint that can't be met, with the numbers or dates that prove it"], "question_for_human": "one clear question that names the alternatives, what each one costs and what it gives up" }
 
+In `violated_constraints`, cover every destination in `destinations`, each with the reason it isn't possible, also when that destination is one of the alternatives.
+
 `not_ideal` lists what the final plan of each alternative doesn't fully give. Don't write that all the wishes are met when something there says otherwise. Keep the question short: for each alternative, only its cost and the one or two main things it gives up. Noa can read the rest in the plans.
 
 **`question_for_open_issues`**: the plan is valid, but after 3 rounds the team still disagrees. Write, in Hebrew:

@@ -4,36 +4,36 @@
     {
       "type": "comment",
       "must_fix": false,
-      "traveler_ids": ["yael"],
-      "date": null,
-      "item_ids": ["H-ETH-1"],
-      "send_to": "itinerary",
-      "issue": "יעל לבדה בחדר יחיד ומשלמת 4745 ש\"ח לעומת 3695 ש\"ח לנועה, 4095 ש\"ח לדנה ו-4145 ש\"ח לאיתי ולרן, והדבר מוסבר כעת ב-tradeoffs."
-    },
-    {
-      "type": "comment",
-      "must_fix": false,
       "traveler_ids": ["noa"],
       "date": null,
       "item_ids": ["A-ETH-02", "A-ETH-06"],
       "send_to": "itinerary",
-      "issue": "המשאלה של נועה לשקט אינה מתקיימת במלואה בגלל טיול הג'יפים והמסעדה המשותפת, והדבר מוסבר ב-tradeoffs."
+      "issue": "משאלת השקט של נועה אינה מתמלאת במלואה, כי טיול הג'יפים והמסעדה הצמחונית אינם שקטים, והדבר מוסבר ב-tradeoffs."
     },
     {
       "type": "comment",
       "must_fix": false,
       "traveler_ids": ["noa", "dana", "itai", "ran", "yael"],
       "date": null,
-      "item_ids": ["A-ETH-01", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
+      "item_ids": ["A-ETH-01", "A-ETH-02", "A-ETH-04", "A-ETH-06", "A-ETH-07", "A-ETH-10"],
       "send_to": "itinerary",
-      "issue": "השנורקלינג, המסעדה המשותפת ושני מקומות הבילוי חוזרים בימים שונים, והדבר מוסבר ב-tradeoffs."
+      "issue": "פעילויות חוזרות על עצמן במהלך הטיול, ובראשן המסעדה הצמחונית בכל חמשת הימים, והחזרות מוסברות ב-tradeoffs."
+    },
+    {
+      "type": "comment",
+      "must_fix": false,
+      "traveler_ids": ["yael"],
+      "date": null,
+      "item_ids": ["H-ETH-1"],
+      "send_to": "itinerary",
+      "issue": "יעל משלמת על הלינה 2,400 ש\"ח לעומת 1,800 ש\"ח לכל אחד מהאחרים, כי היא בחדר ליחיד, והדבר מוסבר ב-tradeoffs."
     }
   ],
   "travelers_checked": [
-    { "traveler_id": "noa", "summary": "יש לה פעילות בכל יום, מלון שקט וטבע, והפגיעות בשקט מוסברות." },
-    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון שלה עומדים במגבלת המדרגות, ויש לה פעילות בכל יום." },
-    { "traveler_id": "itai", "summary": "יש לו אוכל צמחוני וחיי לילה בארבעה ערבים, ופעילות בכל יום." },
-    { "traveler_id": "ran", "summary": "יש לו פעילות בכל יום, והוא נשאר בתוך התקציב האישי שלו עם עודף של 3855 ש\"ח." },
-    { "traveler_id": "yael", "summary": "יש לה פעילות בכל יום, והתשלום הגבוה יותר בגלל חדר היחיד מוסבר כעת." }
+    { "traveler_id": "noa", "summary": "יש לה טבע בכל יום ומלון שקט, ובכל ערב בר מישהו נשאר איתה, כך שהבעיה מהסבב הקודם תוקנה." },
+    { "traveler_id": "dana", "summary": "כל הפעילויות והמלון שלה בתוך מגבלת 10 המדרגות, ויש לה תוכן בכל יום." },
+    { "traveler_id": "itai", "summary": "יש לו אוכל צמחוני ובר בארבעה ערבים, עם חברה בכל אחד מהם." },
+    { "traveler_id": "ran", "summary": "יש לו תוכן בכל יום והוא נשאר בתוך התקציב האישי שלו." },
+    { "traveler_id": "yael", "summary": "יש לה תוכן בכל יום, והתשלום הגבוה יותר על חדר ליחיד מוסבר." }
   ]
 }

@@ -1,15 +1,82 @@
-# The Trip Quest: צוות סוכנים שמתכנן טיול קבוצתי
+# The Trip Quest
+
+### צוות סוכני AI שמתכנן טיול קבוצתי
+
+**In short:** a team of four AI agents plans a trip for five people who want different things. One agent compares destinations, one plans the days, one speaks for each traveler and can veto the plan, and a travel agent runs the team. When no plan fits everyone, it stops and asks a human. Built with Claude Code subagents and Python.
 
 **מה בנינו:** צוות של ארבעה סוכנים. סוכן הנסיעות מנהל שלושה מומחים: תקציב ויעדים, מתכנן המסלול ונציג המטיילים. הם מציעים, פוסלים ומתקנים עד 3 סבבים, וכשאין פתרון הם פונים לנועה עם חלופות ושאלה.
 
 **כלי ומודל:** Claude Code (subagents) עם Claude Sonnet 5.6, וסקריפטים ב-Python לחישובים, לבדיקת כללים ולניהול הסבבים.
 
-**איך מריצים:** פותחים את תיקיית הריפו ב-Claude Code וכותבים `Use the travel-agent to plan scenario s1`. התוכנית והיומן נשמרים ב-`your_solution/outputs/`. לא צריך מפתח API. פרטים ב-[`your_solution/yourProjectCode/README.md`](your_solution/yourProjectCode/README.md).
+**איך מריצים:** פותחים את תיקיית הריפו ב-Claude Code וכותבים `Use the travel-agent to plan scenario s1`. התוכנית והיומן נשמרים ב-`your_solution/outputs/`. לא צריך מפתח API. [הוראות מלאות](your_solution/yourProjectCode/README.md)
 
-**איפה מה:** שלבים 1 עד 4 ב-`your_solution/stage1-single-agent` עד `stage4-travel-agent`, התוצרים ב-`your_solution/outputs`, והקוד ב-`your_solution/yourProjectCode`. השוואה בין הסוכן היחיד לצוות: [`your_solution/before-after.md`](your_solution/before-after.md). שלוש הרצות של כל תרחיש: [`your_solution/stability`](your_solution/stability/README.md).
+[![עמוד התוכנית לנועה: טבלה שמראה מי משתתף בכל פעילות](your_solution/trip-page/preview.png)](your_solution/trip-page/index.html)
 
-**עמוד קריא לנועה:** [`your_solution/trip-page/index.html`](your_solution/trip-page/index.html) מראה את ארבע התוצאות. מורידים את הקובץ ופותחים בדפדפן.
+*התוצאה כפי שנועה רואה אותה: מי משתתף בכל פעילות, כמה כל אחד משלם, על מה ויתרו ולמה. כדי לפתוח את [העמוד המלא](your_solution/trip-page/index.html) מורידים את הקובץ.*
 
-![עמוד התוכנית לנועה: טבלה שמראה מי משתתף בכל פעילות](your_solution/trip-page/preview.png)
+## הבעיה
 
-חומרי האתגר ב-`instructions_and_data/` הם קניינה של Place IL.
+נועה מארגנת טיול של 5 ימים לחמישה אנשים. היא רוצה שקט וטבע, איתי צמחוני ורוצה חיי לילה, דנה לא יכולה לעלות יותר מ-10 מדרגות, לרן יש תקרה אישית, והדרכון של יעל עומד לפוג.
+
+סוכן AI אחד החזיר תוכניות שעמדו בכל הכללים של הבודק הרשמי. ובכל זאת, שני מטיילים נשארו יום שלם עם ארוחת צהריים בלבד, ולונדון נפסלה בלי שמישהו חישב כמה היא עולה. [ארבעת הכשלים שמצאנו](your_solution/stage1-single-agent/failure-log.md)
+
+## איך זה עובד
+
+```mermaid
+flowchart TD
+    S["תרחיש"] --> B["תקציב ויעדים<br/>משווה את העלות של כל יעד"]
+    B --> P["מתכנן המסלול<br/>בונה את הימים של כל מטייל"]
+    P --> C[["סקריפט<br/>בודק כללים וסכומים"]]
+    C --> R["נציג המטיילים ותקציב ויעדים<br/>בודקים, ורשאים לפסול"]
+    R -->|"פסילה, עד 3 סבבים"| P
+    R -->|"אישור"| O["תוכנית מוכנה<br/>עם כל הוויתורים"]
+    B -->|"אין יעד אפשרי"| N["שאלה לנועה<br/>עם חלופות מלאות"]
+```
+
+כל הודעה עוברת דרך סוכן הנסיעות. [התרשים המלא](your_solution/stage4-travel-agent/flow.md)
+
+**דוגמה מתרחיש 1:** המתכנן שלח ארבעה אנשים לבלות בכל ערב, ונועה, שביקשה שקט, נשארה לבד במלון. אף כלל לא נשבר, אבל נציג המטיילים פסל את התוכנית. בסבב השני מישהו נשאר איתה בכל ערב: דנה, רן, יעל ושוב דנה. [יומן הריצה](your_solution/outputs/trace_s1.json)
+
+## ההחלטות שמובילות את התכנון
+
+- **מי שמתכנן לא מאשר את עצמו.** בשלב 1 סוכן אחד גם הציע וגם אישר, ולכן אף אחד לא עצר את הכשלים.
+- **החלטות לסוכנים, חישובים לקוד.** סכומים, מדרגות, דרכונים וספירת הסבבים נמצאים בסקריפטים, כדי שסוכן לא יטעה בהם ולא ידלג עליהם.
+- **קודם מנסים לתקן, ורק אז מסבירים.** יום כמעט ריק נפסל בפעם הראשונה, גם אם יש לו הסבר טוב.
+- **לא מסתפקים ב"עבר".** הגרסה הראשונה של הצוות עמדה בכל הכללים. ביקורת עצמאית מצאה בה ארבע בעיות, ותיקנו אותן. [מה מצאנו](your_solution/before-after.md#מה-מצאנו-כשביקרנו-את-התוצאות-שלנו)
+- **יודעים לעצור.** תוכנית ששוברת כלל לא יוצאת. נועה מקבלת חלופות מלאות ושאלה אחת, ולא פתרון מומצא.
+
+## מה יצא
+
+<div dir="rtl">
+
+| תרחיש | התוצאה | עלות | תקציב |
+|---|---|---|---|
+| יוצאים לדרך | אילת | 22,125 ש"ח | 38,000 ש"ח |
+| סוף שבוע עמוס | אילת | 16,020 ש"ח | 17,500 ש"ח |
+| האותיות הקטנות | אילת, אחרי השוואה מלאה ללונדון | 21,225 ש"ח | 30,000 ש"ח |
+| דרישות ההנהלה | אין פתרון: שלוש חלופות ושאלה לנועה | 16,560 עד 16,900 ש"ח | 17,000 ש"ח |
+
+</div>
+
+- **לעומת הסוכן היחיד:** בסוף השבוע העמוס, ימים של מטייל בלי שום פעילות ירדו מ-7 (מתוך 25) ל-0, והטיול עולה 1,250 ש"ח פחות. [לפני ואחרי](your_solution/before-after.md)
+- **יציב:** 12 הרצות, שלוש לכל תרחיש, בלי אף הפרה של כלל, ועם אותן החלטות על יעד, טיסות ומלונות. [מה נשאר זהה ומה משתנה](your_solution/stability/README.md)
+- **ניתן לבדיקה:** מהתשובות השמורות של הסוכנים אפשר לבנות מחדש בדיוק את אותן תוצאות. [הבדיקה](your_solution/yourProjectCode/tests/test_rounds.py)
+
+מה שעדיין לא מושלם כתוב בגלוי בשני המסמכים האלה.
+
+## מה יש בריפו
+
+<div dir="rtl">
+
+| שלב | מה יש שם |
+|---|---|
+| [1. סוכן אחד](your_solution/stage1-single-agent) | ההוראות, הפלטים ויומן הכשלים |
+| [2. תכנון הצוות](your_solution/stage2-team-design) | תפקידים, גבולות, מי רשאי לפסול ולמה |
+| [3. הסוכנים](your_solution/stage3-agents) | הגדרה ובדיקה נפרדת לכל סוכן |
+| [4. סוכן הנסיעות](your_solution/stage4-travel-agent) | סדר העבודה, תרשים הזרימה וכללי העצירה |
+| [התוצרים](your_solution/outputs) | ארבע תוכניות וארבעה יומני ריצה |
+| [הקוד](your_solution/yourProjectCode) | הסקריפטים, הבדיקות וכל ההודעות בין הסוכנים |
+
+</div>
+
+נבנה על ידי [Daniela Rivkin](https://github.com/DanielaRivkin) יחד עם Claude Code, במסגרת Place-IL Academy. חומרי האתגר ב-`instructions_and_data/` הם קניינה של Place IL.

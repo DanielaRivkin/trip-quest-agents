@@ -37,6 +37,7 @@ def measure(scenario, plan):
         ("ימים של מטייל בלי פעילות מלבד ארוחה", f"{len(idle)} מתוך {len(active)}"),
         ("מתוכם, ימים שבהם לאחרים הייתה פעילות", len(forgotten)),
         ("פעמים שמטייל לבד, אף שמישהו יכול להצטרף", sum(1 for a in result["alone"] if a["could_join"])),
+        ("ערבים שמטייל אחד נשאר לבד, וכל השאר יוצאים", len(result["evenings_alone"])),
     ]
     variety = {i: len({a for date in dates for a in active[i, date]}) for i in schedule}
     rows.append(("פעילויות שונות לכל מטייל", ", ".join(f"{names[i]} {n}" for i, n in variety.items())))

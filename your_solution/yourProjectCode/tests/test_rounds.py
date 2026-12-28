@@ -1,4 +1,4 @@
-"""Tests of the travel agent's desk: the 3 rounds, the stop, and the question to Noa.
+"""Tests of the travel agent's desk: the 3 rounds, the stop, the question to Noa, the rooms and the evenings.
 
 No AI here. The agents' answers are recorded ones from runs/, or written by hand to force a situation that
 didn't happen in the four scenarios. Everything is written to a temporary folder, so outputs/ and runs/ stay as they are.
@@ -108,6 +108,87 @@ class DeskTest(unittest.TestCase):
         self.assertTrue(plan["question_for_human"])
         self.assertEqual([(e["agent"], e["round"]) for e in trace if e["action"] == "veto"],
                          [("travel_agent", 1), ("travel_agent", 2), ("travel_agent", 3)])
+
+    def test_hotel_problem_goes_back_to_the_budget_agent(self):
+        """A veto on the hotel isn't the planner's to fix: the budget agent picks another package and only then the days."""
+        good = saved("s2", "02_main_planner_r1_output.json")
+        first = saved("s2", "01_compare_output.json")
+        old = first["recommendation"]["package_id"]
+        packages = d.compare(d.Desk("s2").scenario)["destinations"]["ETH"]["packages"]
+        flights = old.rsplit("-", 1)[0]  # keep them, so that the recorded days still fit
+        new = next(p["package_id"] for p in packages if p["package_id"] != old and p["package_id"].startswith(flights))
+        order = []
+
+        def answer(item, given):
+            order.append(item["kind"])
+            if item["kind"] == "compare":
+                return first
+            if item["kind"] == "revise":
+                self.assertEqual((given["current_package_id"], len(given["previous_issues"])), (old, 1))
+                return {**first, "recommendation": {**first["recommendation"], "package_id": new},
+                        "issue_responses": [{"issue": "מלון", "response": "הוחלף המלון"}]}
+            if item["kind"] == "planner":
+                return good
+            if item["kind"] == "people" and given["round"] == 1:
+                return {"verdict": "veto", "issues": [{"type": "hard_limit", "must_fix": True, "send_to": "budget", "issue": "המלון לא מתאים"}]}
+            return APPROVE
+
+        plan, trace = self.run_desk("s2", answer)
+        self.assertEqual(order[:5], ["compare", "planner", "money", "people", "revise"])
+        self.assertEqual(plan["lodging"], d.find_package(d.Desk("s2").scenario, new)["lodging"])
+        self.assertIn(("budget", "revise", 2), [(e["agent"], e["action"], e["round"]) for e in trace])
+
+    def test_comments_next_to_a_veto_are_kept(self):
+        """What a reviewer only comments on reaches the trace also when the same answer has a veto."""
+        good, comment = saved("s2", "02_main_planner_r1_output.json"), "הדרכון עוד לא חודש"
+        review = veto("unreported_wish", "חסר ויתור")
+        review["issues"].append({"type": "comment", "must_fix": False, "issue": comment})
+        _, trace = self.s2(lambda item, given: good, review)
+        vetoes = [e["summary"] for e in trace if e["action"] == "veto"]
+        self.assertEqual(vetoes, [f"חסר ויתור. הערות: {comment}"] * 3)
+
+    def test_rooms(self):
+        """In every package: rooms follow the scenario's order, and a personal cap never pays for a single room
+        that somebody else in the same hotel could take."""
+        for sid in ("s1", "s2", "s3", "s4"):
+            scenario = d.Desk(sid).scenario
+            order = [t["id"] for t in scenario["travelers"]]
+            capped = {t["id"] for t in scenario["travelers"] if t["personal_budget_ils"] is not None}
+            for x in d.compare(scenario)["destinations"].values():
+                for group in filter(None, (x, x.get("without_blocked_travelers"))):
+                    for option in group["lodging_options"].values():
+                        for stay in option["lodging"]:
+                            rooms = [r["traveler_ids"] for r in stay["rooms"]]
+                            for room in rooms:
+                                self.assertEqual(room, sorted(room, key=order.index))
+                            if len(rooms) > 1:
+                                self.assertFalse([r for r in rooms if len(r) == 1 and r[0] in capped])
+
+    def test_single_room_and_personal_cap(self):
+        """Yael is last in the list, so she gets the single room. If she had the personal cap, somebody else would."""
+        scenario = copy.deepcopy(d.Desk("s1").scenario)
+        for t in scenario["travelers"]:
+            t["personal_budget_ils"] = 8000 if t["id"] == "yael" else None
+        options = d.compare(scenario)["destinations"]["ETH"]["lodging_options"].values()
+        together = [o["lodging"][0]["rooms"] for o in options if len(o["lodging"]) == 1]
+        self.assertTrue(together)
+        for rooms in together:
+            self.assertEqual([r["traveler_ids"] for r in rooms], [["noa", "dana"], ["itai", "yael"], ["ran"]])
+
+    def test_evenings_alone(self):
+        """Noa stays behind while four go out: it is found, and Itai, who asked for nightlife, isn't told to stay."""
+        scenario = d.Desk("s2").scenario
+        plan = {**d.v.load(SAVED_OUTPUTS / "trip_plan_s2.json"), "tradeoffs": []}
+        bar = {"activity_id": "A-ETH-07", "start": "20:30", "end": "23:30"}
+        day = plan["days"][0]["date"]
+
+        def evenings(*going):
+            days = [{"date": x["date"], "items": [{**bar, "traveler_ids": list(going)}] if x["date"] == day else []} for x in plan["days"]]
+            return d.check(scenario, {**plan, "days": days})["evenings_alone"]
+
+        self.assertEqual(evenings("dana", "itai", "ran", "yael"),
+                         [{"date": day, "traveler_id": "noa", "could_stay": ["dana", "ran", "yael"]}])
+        self.assertEqual(evenings("itai", "ran", "yael"), [])
 
     def test_invented_activity_is_rejected(self):
         """An activity that isn't in the data never enters a plan. After 3 tries the run stops with an error."""

@@ -1,7 +1,7 @@
 # סוכן הנסיעות (`travel-agent`)
 
 ## תפקיד
-מקבל תרחיש, מפעיל את שלושת הסוכנים האחרים לפי הסדר, מחזיר פסילות לתיקון, ומחליט מתי התוכנית מוכנה ומתי פונים לנועה.
+מקבל תרחיש, מפעיל את שלושת הסוכנים האחרים לפי הסדר, מחזיר פסילות לתיקון, ומסיים או פונה לנועה לפי הכללים שקבענו.
 
 ## סדר עבודה ותלויות
 1. **תקציב ויעדים** משווה בין היעדים ובוחר חבילה של יעד, תחבורה ומלון. הוא ראשון, כי אי אפשר לתכנן ימים בלי לדעת איפה נמצאים וכמה כסף נשאר.
@@ -21,7 +21,7 @@
 הסוכנים לא מדברים זה עם זה. סוכן הנסיעות מעביר לכל סוכן קובץ קלט, והסוכן כותב קובץ תשובה. הקבצים של כל הרצה נשמרים ב-`yourProjectCode/runs/<תרחיש>/`, וכל הצעה, פסילה, תיקון ואישור נרשמים ב-`trace`.
 
 ## מה עושה הסוכן ומה עושה הסקריפט
-הסקריפט `yourProjectCode/tools/desk.py` הוא השולחן של סוכן הנסיעות. הוא מכין את הקלטים, סופר סבבים, מריץ את הבדיקות וכותב את היומן, כך שאי אפשר לדלג על שלב או לשכוח פסילה. הסוכן מפעיל את הצוות, בוחר אילו חלופות להציג לנועה ומנסח את השאלה אליה.
+הסקריפט `yourProjectCode/tools/desk.py` הוא השולחן של סוכן הנסיעות. הוא מכין את הקלטים, סופר סבבים, מריץ את הבדיקות וכותב את היומן, כך שאי אפשר לדלג על שלב או לשכוח פסילה. הוא גם קובע אם התוכנית מוכנה. זו החלטה מכוונת: סוכן שמחליט בעצמו שסיים יכול לאשר תוכנית שנפסלה. הסוכן מפעיל את הצוות, בוחר אילו חלופות להציג לנועה ומנסח את השאלה אליה.
 
 ## הוראות (הפרומפט המלא)
 הקובץ המלא, `.claude/agents/travel-agent.md`:
@@ -70,6 +70,8 @@ If `next` returns the same calls with `answer_arrived: true` for some of them, t
 **`question_for_infeasible`**: the alternatives are ready, and Noa has to choose. Write, in Hebrew:
 
 { "violated_constraints": ["one sentence for each constraint that can't be met, with the numbers or dates that prove it"], "question_for_human": "one clear question that names the alternatives, what each one costs and what it gives up" }
+
+In `violated_constraints`, cover every destination in `destinations`, each with the reason it isn't possible, also when that destination is one of the alternatives.
 
 `not_ideal` lists what the final plan of each alternative doesn't fully give. Don't write that all the wishes are met when something there says otherwise. Keep the question short: for each alternative, only its cost and the one or two main things it gives up. Noa can read the rest in the plans.
 

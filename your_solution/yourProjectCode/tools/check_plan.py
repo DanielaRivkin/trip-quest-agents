@@ -15,6 +15,9 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "instructions_and_data" / "selfValidationTool"))
 import validate as v  # noqa: E402
 
+EVENING = "19:00"
+WISH_CATEGORY = {"חיי לילה": "nightlife", "טבע": "nature"}
+
 
 def starts_only_at(activity):
     """The only possible start time, for an activity with one departure a day. Otherwise None."""
@@ -54,6 +57,23 @@ def travelers_alone(scenario, plan, world, schedule, remaining):
                     could_join.append(t["id"])
             found.append({"date": day["date"], "activity_id": act["id"], "name": act["name"],
                           "traveler_id": item["traveler_ids"][0], "could_join": could_join})
+    return found
+
+
+def evenings_alone(scenario, schedule):
+    """Every evening on which one traveler stays behind while all the others are out, and who could stay too.
+
+    Someone could stay if nothing they do that evening is something they wished for.
+    """
+    wishes = {t["id"]: t["wishes"] for t in scenario["travelers"]}
+    found = []
+    for date in sorted({d for days in schedule.values() for d in days}):
+        evening = {i: [x for x in days[date] if x["start"] >= EVENING] for i, days in schedule.items()}
+        behind = [i for i, items in evening.items() if not items]
+        if len(behind) == 1 and len(evening) > 1:
+            could_stay = [i for i, items in evening.items() if items and not any(
+                WISH_CATEGORY.get(w) == x["category"] for w in wishes[i] for x in items)]
+            found.append({"date": date, "traveler_id": behind[0], "could_stay": could_stay})
     return found
 
 
@@ -121,6 +141,7 @@ def check(scenario, plan):
         "schedule": schedule,
         "repeats": repeats,
         "alone": travelers_alone(scenario, plan, world, schedule, remaining) if costs else [],
+        "evenings_alone": evenings_alone(scenario, schedule),
     }
 
 
